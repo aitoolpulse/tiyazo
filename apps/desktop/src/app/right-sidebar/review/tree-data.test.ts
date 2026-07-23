@@ -1,10 +1,10 @@
 import { describe, expect, it } from 'vitest'
 
-import type { HermesReviewFile } from '@/global'
+import type { TiyazoReviewFile } from '@/global'
 
 import { buildReviewTree } from './tree-data'
 
-const file = (path: string, added = 1, removed = 0): HermesReviewFile => ({
+const file = (path: string, added = 1, removed = 0): TiyazoReviewFile => ({
   path,
   added,
   removed,

@@ -2,7 +2,7 @@
 
 Two behaviours are covered:
 
-1. ``load_hermes_dotenv()`` auto-loads ``~/.hermes/.op.env`` so the
+1. ``load_hermes_dotenv()`` auto-loads ``~/.tiyazo/.op.env`` so the
    ``OP_SERVICE_ACCOUNT_TOKEN`` bootstrap token is available to
    ``apply_onepassword_secrets()`` in cron / subprocess / macOS / Docker
    contexts that inherit no shell state (no systemd EnvironmentFile, no
@@ -33,7 +33,7 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from hermes_cli import env_loader  # noqa: E402
+from tiyazo_cli import env_loader  # noqa: E402
 import agent.credential_pool as credential_pool  # noqa: E402
 
 
@@ -121,7 +121,7 @@ def _seed_openrouter_token(monkeypatch, dotenv_value, environ_value):
         monkeypatch.setenv("OPENROUTER_API_KEY", environ_value)
     # Never treat the synthetic source as suppressed.
     monkeypatch.setattr(
-        "hermes_cli.auth.is_source_suppressed", lambda _p, _s: False
+        "tiyazo_cli.auth.is_source_suppressed", lambda _p, _s: False
     )
 
     entries: list = []

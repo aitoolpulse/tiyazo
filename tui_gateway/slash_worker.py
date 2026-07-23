@@ -63,7 +63,7 @@ def _prepare_slash_worker_runtime() -> None:
     """
     import logging
 
-    from hermes_cli.mcp_startup import (
+    from tiyazo_cli.mcp_startup import (
         start_background_mcp_discovery,
         wait_for_mcp_discovery,
     )

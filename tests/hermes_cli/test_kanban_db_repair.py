@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from hermes_cli import kanban_db as kb
+from tiyazo_cli import kanban_db as kb
 
 
 # ---------------------------------------------------------------------------
@@ -126,7 +126,7 @@ def test_connect_auto_repairs_index_only_corruption(tmp_path, caplog):
     assert any(m.startswith("wrong # of entries in index") for m in messages)
     assert kb._repairable_index_names(messages) == ["idx_tasks_status"]
 
-    with caplog.at_level(logging.WARNING, logger="hermes_cli.kanban_db"):
+    with caplog.at_level(logging.WARNING, logger="tiyazo_cli.kanban_db"):
         conn = kb.connect(db_path=db_path)
     try:
         # DB is clean again and data survived.
@@ -387,7 +387,7 @@ def _run_kanban_cli(argv: list[str]) -> int:
     """Drive the real argparse surface exactly like `hermes kanban …`."""
     import argparse
 
-    from hermes_cli import kanban as kc
+    from tiyazo_cli import kanban as kc
 
     parser = argparse.ArgumentParser()
     sub = parser.add_subparsers(dest="command")
@@ -398,10 +398,10 @@ def _run_kanban_cli(argv: list[str]) -> int:
 
 @pytest.fixture
 def cli_home(tmp_path, monkeypatch):
-    """Isolated HERMES_HOME so kanban_db_path() resolves inside tmp_path."""
+    """Isolated TIYAZO_HOME so kanban_db_path() resolves inside tmp_path."""
     home = tmp_path / ".hermes"
     home.mkdir()
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("TIYAZO_HOME", str(home))
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     return home
 

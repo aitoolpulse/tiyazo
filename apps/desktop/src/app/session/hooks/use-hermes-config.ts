@@ -1,6 +1,6 @@
 import { type MutableRefObject, useCallback, useRef, useState } from 'react'
 
-import { getHermesConfig, getHermesConfigDefaults } from '@/hermes'
+import { getTiyazoConfig, getTiyazoConfigDefaults } from '@/hermes'
 import { BUILTIN_PERSONALITIES, normalizePersonalityValue, personalityNamesFromConfig } from '@/lib/chat-runtime'
 import { normalize } from '@/lib/text'
 import {
@@ -41,17 +41,17 @@ function normalizeConfigEffort(value: unknown): string {
   return effort === 'false' || effort === 'disabled' ? 'none' : effort
 }
 
-interface HermesConfigOptions {
+interface TiyazoConfigOptions {
   activeSessionIdRef: MutableRefObject<string | null>
   refreshProjectBranch: (cwd: string) => Promise<void>
 }
 
-export function useHermesConfig({ activeSessionIdRef, refreshProjectBranch }: HermesConfigOptions) {
+export function useTiyazoConfig({ activeSessionIdRef, refreshProjectBranch }: TiyazoConfigOptions) {
   const [voiceMaxRecordingSeconds, setVoiceMaxRecordingSeconds] = useState(DEFAULT_VOICE_SECONDS)
   const [sttEnabled, setSttEnabled] = useState(true)
   const profileRefreshEpochRef = useRef(0)
 
-  const refreshHermesConfig = useCallback(
+  const refreshTiyazoConfig = useCallback(
     async (force = false) => {
       if (force) {
         profileRefreshEpochRef.current += 1
@@ -61,7 +61,7 @@ export function useHermesConfig({ activeSessionIdRef, refreshProjectBranch }: He
       const selectionGeneration = getComposerSelectionGeneration()
 
       try {
-        const [config, defaults] = await Promise.all([getHermesConfig(), getHermesConfigDefaults().catch(() => ({}))])
+        const [config, defaults] = await Promise.all([getTiyazoConfig(), getTiyazoConfigDefaults().catch(() => ({}))])
 
         if (profileRefreshEpochRef.current !== profileRefreshEpoch) {
           return
@@ -118,5 +118,5 @@ export function useHermesConfig({ activeSessionIdRef, refreshProjectBranch }: He
     [activeSessionIdRef, refreshProjectBranch]
   )
 
-  return { refreshHermesConfig, sttEnabled, voiceMaxRecordingSeconds }
+  return { refreshTiyazoConfig, sttEnabled, voiceMaxRecordingSeconds }
 }

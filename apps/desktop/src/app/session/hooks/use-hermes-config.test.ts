@@ -2,7 +2,7 @@
 import { act, renderHook } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
 
-import { getHermesConfig } from '@/hermes'
+import { getTiyazoConfig } from '@/hermes'
 import { persistString } from '@/lib/storage'
 import {
   $currentCwd,
@@ -15,11 +15,11 @@ import {
   setCurrentReasoningEffort
 } from '@/store/session'
 
-import { useHermesConfig } from './use-hermes-config'
+import { useTiyazoConfig } from './use-hermes-config'
 
 vi.mock('@/hermes', () => ({
-  getHermesConfig: vi.fn(),
-  getHermesConfigDefaults: vi.fn().mockResolvedValue({})
+  getTiyazoConfig: vi.fn(),
+  getTiyazoConfigDefaults: vi.fn().mockResolvedValue({})
 }))
 
 const WORKSPACE_CWD_KEY = 'hermes.desktop.workspace-cwd'
@@ -35,9 +35,9 @@ function deferred<T>() {
 }
 
 const mockConfig = (config: Record<string, unknown>) =>
-  vi.mocked(getHermesConfig).mockResolvedValue(config as Awaited<ReturnType<typeof getHermesConfig>>)
+  vi.mocked(getTiyazoConfig).mockResolvedValue(config as Awaited<ReturnType<typeof getTiyazoConfig>>)
 
-describe('useHermesConfig refreshHermesConfig', () => {
+describe('useTiyazoConfig refreshTiyazoConfig', () => {
   beforeEach(() => {
     // Reset atoms and localStorage between tests
     setCurrentCwd('')
@@ -55,14 +55,14 @@ describe('useHermesConfig refreshHermesConfig', () => {
     mockConfig({ terminal: { cwd: '/Users/example/new-workspace' } })
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: null },
         refreshProjectBranch: vi.fn().mockResolvedValue(undefined)
       })
     )
 
     await act(async () => {
-      await result.current.refreshHermesConfig()
+      await result.current.refreshTiyazoConfig()
     })
 
     // The configured terminal.cwd must override the stale localStorage value
@@ -75,14 +75,14 @@ describe('useHermesConfig refreshHermesConfig', () => {
     mockConfig({ terminal: { cwd: '/Users/example/new-workspace' } })
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: 'session-1' },
         refreshProjectBranch: vi.fn().mockResolvedValue(undefined)
       })
     )
 
     await act(async () => {
-      await result.current.refreshHermesConfig()
+      await result.current.refreshTiyazoConfig()
     })
 
     // Config refreshes mid-session must not yank the workspace out from
@@ -94,14 +94,14 @@ describe('useHermesConfig refreshHermesConfig', () => {
     mockConfig({})
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: null },
         refreshProjectBranch: vi.fn().mockResolvedValue(undefined)
       })
     )
 
     await act(async () => {
-      await result.current.refreshHermesConfig()
+      await result.current.refreshTiyazoConfig()
     })
 
     expect($currentCwd.get()).toBe('')
@@ -111,14 +111,14 @@ describe('useHermesConfig refreshHermesConfig', () => {
     mockConfig({ terminal: { cwd: '.' } })
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: null },
         refreshProjectBranch: vi.fn().mockResolvedValue(undefined)
       })
     )
 
     await act(async () => {
-      await result.current.refreshHermesConfig()
+      await result.current.refreshTiyazoConfig()
     })
 
     expect($currentCwd.get()).toBe('')
@@ -131,14 +131,14 @@ describe('useHermesConfig refreshHermesConfig', () => {
     mockConfig({ terminal: { cwd: '/workspace/project-a' } })
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: null },
         refreshProjectBranch
       })
     )
 
     await act(async () => {
-      await result.current.refreshHermesConfig()
+      await result.current.refreshTiyazoConfig()
     })
 
     expect(refreshProjectBranch).toHaveBeenCalledWith('/workspace/project-a')
@@ -151,25 +151,25 @@ describe('useHermesConfig refreshHermesConfig', () => {
     mockConfig({ terminal: { cwd: '/Users/example/new-workspace' } })
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: 'session-1' },
         refreshProjectBranch
       })
     )
 
     await act(async () => {
-      await result.current.refreshHermesConfig()
+      await result.current.refreshTiyazoConfig()
     })
 
     expect(refreshProjectBranch).toHaveBeenCalledWith('/workspace/attached-project')
   })
 
   it('does not let a stale forced config refresh overwrite newer draft selector intent', async () => {
-    const profileConfig = deferred<Awaited<ReturnType<typeof getHermesConfig>>>()
-    vi.mocked(getHermesConfig).mockReturnValueOnce(profileConfig.promise)
+    const profileConfig = deferred<Awaited<ReturnType<typeof getTiyazoConfig>>>()
+    vi.mocked(getTiyazoConfig).mockReturnValueOnce(profileConfig.promise)
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: null },
         refreshProjectBranch: vi.fn().mockResolvedValue(undefined)
       })
@@ -177,9 +177,9 @@ describe('useHermesConfig refreshHermesConfig', () => {
 
     let pendingRefresh!: Promise<void>
     act(() => {
-      pendingRefresh = result.current.refreshHermesConfig(true)
+      pendingRefresh = result.current.refreshTiyazoConfig(true)
     })
-    expect(getHermesConfig).toHaveBeenCalled()
+    expect(getTiyazoConfig).toHaveBeenCalled()
 
     // The user turns Fast off and chooses a different effort while the profile
     // defaults are still loading. That newer picker intent owns the composer.
@@ -188,7 +188,7 @@ describe('useHermesConfig refreshHermesConfig', () => {
     setCurrentFastMode(false)
     profileConfig.resolve({
       agent: { reasoning_effort: 'low', service_tier: 'priority' }
-    } as Awaited<ReturnType<typeof getHermesConfig>>)
+    } as Awaited<ReturnType<typeof getTiyazoConfig>>)
 
     await act(async () => {
       await pendingRefresh
@@ -199,12 +199,12 @@ describe('useHermesConfig refreshHermesConfig', () => {
   })
 
   it('does not let an older profile config overwrite a newer profile', async () => {
-    const profileB = deferred<Awaited<ReturnType<typeof getHermesConfig>>>()
-    const profileC = deferred<Awaited<ReturnType<typeof getHermesConfig>>>()
-    vi.mocked(getHermesConfig).mockReturnValueOnce(profileB.promise).mockReturnValueOnce(profileC.promise)
+    const profileB = deferred<Awaited<ReturnType<typeof getTiyazoConfig>>>()
+    const profileC = deferred<Awaited<ReturnType<typeof getTiyazoConfig>>>()
+    vi.mocked(getTiyazoConfig).mockReturnValueOnce(profileB.promise).mockReturnValueOnce(profileC.promise)
 
     const { result } = renderHook(() =>
-      useHermesConfig({
+      useTiyazoConfig({
         activeSessionIdRef: { current: null },
         refreshProjectBranch: vi.fn().mockResolvedValue(undefined)
       })
@@ -213,8 +213,8 @@ describe('useHermesConfig refreshHermesConfig', () => {
     let refreshB!: Promise<void>
     let refreshC!: Promise<void>
     act(() => {
-      refreshB = result.current.refreshHermesConfig(true)
-      refreshC = result.current.refreshHermesConfig(true)
+      refreshB = result.current.refreshTiyazoConfig(true)
+      refreshC = result.current.refreshTiyazoConfig(true)
     })
 
     profileC.resolve({ agent: { reasoning_effort: 'low', service_tier: 'normal' } })

@@ -1014,8 +1014,8 @@ class ShellFileOperations(FileOperations):
             "set -e; "
             f"d={q_parent}; t={q_path}; "
             'tmp="$(mktemp -p "$d" ' + tmpl + ' 2>/dev/null '
-            '|| mktemp "$d/.hermes-tmp.$$.XXXXXX" 2>/dev/null '
-            '|| { tmp="$d/.hermes-tmp.$$"; : > "$tmp" && echo "$tmp"; })"; '
+            '|| mktemp "$d/.tiyazo-tmp.$$.XXXXXX" 2>/dev/null '
+            '|| { tmp="$d/.tiyazo-tmp.$$"; : > "$tmp" && echo "$tmp"; })"; '
             '[ -n "$tmp" ] || { echo "atomic write: could not create temp file" >&2; exit 1; }; '
             "trap 'rm -f \"$tmp\"' EXIT; "
             # preserve mode of an existing target (best-effort, never fatal)

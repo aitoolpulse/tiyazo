@@ -106,7 +106,7 @@ def parse_blueprint(skill_md_text: str) -> Optional[BlueprintSpec]:
     name = str(fm.get("name", "")).strip()
 
     meta = fm.get("metadata")
-    hermes = meta.get("hermes") if isinstance(meta, dict) else None
+    tiyazo = meta.get("hermes") if isinstance(meta, dict) else None
     blueprint = hermes.get("blueprint") if isinstance(hermes, dict) else None
     if blueprint is None:
         return None

@@ -6,8 +6,8 @@ The whole point is that changing one token never disturbs the rest of the look
 
 import yaml
 
-from hermes_cli import skin_cmd
-from hermes_constants import get_hermes_home
+from tiyazo_cli import skin_cmd
+from tiyazo_constants import get_hermes_home
 
 
 def _skins():

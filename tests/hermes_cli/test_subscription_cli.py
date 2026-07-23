@@ -14,7 +14,7 @@ import pytest
 
 import agent.billing_usage as bu
 import agent.subscription_view as sv
-import hermes_cli.nous_billing as nb
+import tiyazo_cli.nous_billing as nb
 from agent.subscription_view import CurrentSubscription, SubscriptionState, SubscriptionTier
 from cli import HermesCLI
 
@@ -173,7 +173,7 @@ def test_open_url_in_browser_refuses_remote_session(cli, monkeypatch):
     # (4): a remote/SSH session must NOT auto-open — webbrowser.open is never called.
     import webbrowser
 
-    import hermes_cli.auth as auth
+    import tiyazo_cli.auth as auth
 
     monkeypatch.setattr(auth, "_is_remote_session", lambda: True, raising=False)
     called = {"n": 0}
@@ -187,7 +187,7 @@ def test_open_url_in_browser_refuses_console_browser(cli, monkeypatch):
     # (4): a console/text-mode browser (w3m/lynx) must NOT hijack the TTY.
     import webbrowser
 
-    import hermes_cli.auth as auth
+    import tiyazo_cli.auth as auth
 
     monkeypatch.setattr(auth, "_is_remote_session", lambda: False, raising=False)
     monkeypatch.setattr(auth, "_can_open_graphical_browser", lambda: False, raising=False)
@@ -202,7 +202,7 @@ def test_open_url_in_browser_opens_when_graphical(cli, monkeypatch):
     # (4): a real graphical browser → open and report True.
     import webbrowser
 
-    import hermes_cli.auth as auth
+    import tiyazo_cli.auth as auth
 
     monkeypatch.setattr(auth, "_is_remote_session", lambda: False, raising=False)
     monkeypatch.setattr(auth, "_can_open_graphical_browser", lambda: True, raising=False)
@@ -350,7 +350,7 @@ def test_insufficient_scope_triggers_stepup_then_replays(cli, monkeypatch, capsy
         return {"message": "Scheduled."}
 
     monkeypatch.setattr(nb, "put_subscription_pending_change", _put)
-    import hermes_cli.auth as auth
+    import tiyazo_cli.auth as auth
 
     monkeypatch.setattr(auth, "step_up_nous_billing_scope", lambda **kw: True, raising=False)
 
@@ -374,7 +374,7 @@ def test_stepup_declined_grant_does_not_replay(cli, monkeypatch, capsys):
         raise nb.BillingScopeRequired("remote spending required")
 
     monkeypatch.setattr(nb, "put_subscription_pending_change", _put)
-    import hermes_cli.auth as auth
+    import tiyazo_cli.auth as auth
 
     monkeypatch.setattr(auth, "step_up_nous_billing_scope", lambda **kw: False, raising=False)
 
@@ -415,7 +415,7 @@ def test_bounded_stepup_does_not_loop_on_repeat_denial(cli, monkeypatch, capsys)
         raise nb.BillingScopeRequired("still no scope")
 
     monkeypatch.setattr(nb, "put_subscription_pending_change", _put)
-    import hermes_cli.auth as auth
+    import tiyazo_cli.auth as auth
 
     monkeypatch.setattr(auth, "step_up_nous_billing_scope", lambda **kw: True, raising=False)
 

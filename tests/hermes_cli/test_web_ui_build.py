@@ -1,12 +1,12 @@
 """Tests for _web_ui_build_needed — staleness check for the web UI dist.
 
 The freshness check uses a SHA-256 content hash of the web source tree
-(mirroring the desktop build), recorded in a stamp file under $HERMES_HOME,
+(mirroring the desktop build), recorded in a stamp file under $TIYAZO_HOME,
 NOT mtime comparison — so ``git pull`` / ``hermes update`` that rewrite
 source mtimes without changing content no longer fool it.
 
-Critical invariant: the dashboard Vite build outputs to hermes_cli/web_dist/
-(vite.config.ts: outDir: "../../hermes_cli/web_dist"), NOT web/dist/.
+Critical invariant: the dashboard Vite build outputs to tiyazo_cli/web_dist/
+(vite.config.ts: outDir: "../../tiyazo_cli/web_dist"), NOT web/dist/.
 The sentinel must be checked in the correct output directory or the
 freshness check is a no-op and the OOM rebuild always runs.
 """
@@ -18,7 +18,7 @@ from unittest.mock import patch
 
 import pytest
 
-from hermes_cli.main import (
+from tiyazo_cli.main import (
     _web_ui_build_needed,
     _build_web_ui,
     _run_npm_install_deterministic,
@@ -31,7 +31,7 @@ from hermes_cli.main import (
 @pytest.fixture(autouse=True)
 def _isolated_hermes_home(tmp_path, monkeypatch):
     """Keep web-build-stamp writes inside the test's tmp dir, never the real home."""
-    monkeypatch.setenv("HERMES_HOME", str(tmp_path / "_hermes_home"))
+    monkeypatch.setenv("TIYAZO_HOME", str(tmp_path / "_hermes_home"))
 
 
 def _touch(path: Path, offset: float = 0.0) -> None:
@@ -47,7 +47,7 @@ def _make_web_dir(tmp_path: Path) -> tuple[Path, Path]:
     web_dir = tmp_path / "web"
     web_dir.mkdir(parents=True)
     (web_dir / "package.json").touch()
-    dist_dir = tmp_path / "hermes_cli" / "web_dist"
+    dist_dir = tmp_path / "tiyazo_cli" / "web_dist"
     return web_dir, dist_dir
 
 
@@ -102,7 +102,7 @@ class TestWebUIBuildNeeded:
         assert _web_ui_build_needed(web_dir) is False
 
     def test_web_dist_dir_not_web_dist_subdir(self, tmp_path):
-        """Regression: sentinel must be in hermes_cli/web_dist/, NOT web/dist/."""
+        """Regression: sentinel must be in tiyazo_cli/web_dist/, NOT web/dist/."""
         web_dir, _ = _make_web_dir(tmp_path)
         (web_dir / "src").mkdir(parents=True, exist_ok=True)
         (web_dir / "src" / "App.tsx").write_text("x\n")
@@ -111,7 +111,7 @@ class TestWebUIBuildNeeded:
         wrong = web_dir / "dist" / ".vite" / "manifest.json"
         wrong.parent.mkdir(parents=True, exist_ok=True)
         wrong.write_text("{}")
-        # Correct location (hermes_cli/web_dist/) is empty -> still needs build.
+        # Correct location (tiyazo_cli/web_dist/) is empty -> still needs build.
         assert _web_ui_build_needed(web_dir) is True
 
     def test_returns_true_when_source_content_changes(self, tmp_path):
@@ -212,8 +212,8 @@ class TestBuildWebUISkipsWhenFresh:
         root = web_dir.parent.parent if web_dir.parent.name == "apps" else web_dir.parent
         _write_web_ui_build_stamp(root, web_dir)
 
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run") as mock_run:
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run") as mock_run:
             result = _build_web_ui(web_dir)
 
         assert result is True
@@ -224,9 +224,9 @@ class TestBuildWebUISkipsWhenFresh:
 
         mock_cp = __import__("subprocess").CompletedProcess([], 0, stdout=b"", stderr=b"")
         build_ok = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run", return_value=mock_cp) as mock_run, \
-             patch("hermes_cli.main._run_with_idle_timeout", return_value=build_ok) as mock_idle:
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=mock_cp) as mock_run, \
+             patch("tiyazo_cli.main._run_with_idle_timeout", return_value=build_ok) as mock_idle:
             result = _build_web_ui(web_dir)
 
         assert result is True
@@ -240,7 +240,7 @@ class TestBuildWebUISkipsWhenFresh:
         (web_dir / "package-lock.json").write_text("{}", encoding="utf-8")
 
         mock_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.subprocess.run", return_value=mock_cp) as mock_run:
+        with patch("tiyazo_cli.main.subprocess.run", return_value=mock_cp) as mock_run:
             result = _run_npm_install_deterministic("/usr/bin/npm", web_dir)
 
         assert result.returncode == 0
@@ -254,7 +254,7 @@ class TestBuildWebUISkipsWhenFresh:
         (web_dir / "package-lock.json").write_text("{}", encoding="utf-8")
 
         mock_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.subprocess.run", return_value=mock_cp) as mock_run:
+        with patch("tiyazo_cli.main.subprocess.run", return_value=mock_cp) as mock_run:
             _run_npm_install_deterministic(
                 "/usr/bin/npm",
                 web_dir,
@@ -276,7 +276,7 @@ class TestBuildWebUISkipsWhenFresh:
         (web_dir / "package-lock.json").write_text("{}", encoding="utf-8")
 
         mock_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.subprocess.run", return_value=mock_cp) as mock_run:
+        with patch("tiyazo_cli.main.subprocess.run", return_value=mock_cp) as mock_run:
             _run_npm_install_deterministic("/usr/bin/npm", web_dir)
 
         args, _ = mock_run.call_args
@@ -295,7 +295,7 @@ class TestBuildWebUISkipsWhenFresh:
 
         ci_fail = __import__("subprocess").CompletedProcess([], 1, stdout="", stderr="lockfile out of sync")
         install_ok = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.subprocess.run", side_effect=[ci_fail, install_ok]) as mock_run:
+        with patch("tiyazo_cli.main.subprocess.run", side_effect=[ci_fail, install_ok]) as mock_run:
             result = _run_npm_install_deterministic("/usr/bin/npm", web_dir)
 
         assert result.returncode == 0
@@ -315,9 +315,9 @@ class TestBuildWebUISkipsWhenFresh:
         (tmp_path / "package-lock.json").write_text("{}", encoding="utf-8")
         mock_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
         build_ok = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run", return_value=mock_cp) as mock_run, \
-             patch("hermes_cli.main._run_with_idle_timeout", return_value=build_ok):
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=mock_cp) as mock_run, \
+             patch("tiyazo_cli.main._run_with_idle_timeout", return_value=build_ok):
             result = _build_web_ui(web_dir)
         assert result is True
         install_cmd = mock_run.call_args[0][0]
@@ -343,9 +343,9 @@ class TestBuildWebUISkipsWhenFresh:
 
         install_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
         build_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run", return_value=install_cp) as mock_run, \
-             patch("hermes_cli.main._run_with_idle_timeout", return_value=build_cp):
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_cp) as mock_run, \
+             patch("tiyazo_cli.main._run_with_idle_timeout", return_value=build_cp):
             result = _build_web_ui(web_dir)
 
         assert result is True
@@ -365,9 +365,9 @@ class TestBuildWebUISkipsWhenFresh:
 
         install_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
         build_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run", return_value=install_cp), \
-             patch("hermes_cli.main._run_with_idle_timeout", return_value=build_cp) as mock_idle:
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_cp), \
+             patch("tiyazo_cli.main._run_with_idle_timeout", return_value=build_cp) as mock_idle:
             result = _build_web_ui(web_dir)
 
         assert result is True
@@ -385,9 +385,9 @@ class TestBuildWebUISkipsWhenFresh:
 
         install_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
         build_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run", return_value=install_cp) as mock_run, \
-             patch("hermes_cli.main._run_with_idle_timeout", return_value=build_cp):
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_cp) as mock_run, \
+             patch("tiyazo_cli.main._run_with_idle_timeout", return_value=build_cp):
             result = _build_web_ui(web_dir)
 
         assert result is True
@@ -413,9 +413,9 @@ class TestBuildWebUISkipsWhenFresh:
 
         install_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
         build_cp = __import__("subprocess").CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main.subprocess.run", return_value=install_cp) as mock_run, \
-             patch("hermes_cli.main._run_with_idle_timeout", return_value=build_cp):
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_cp) as mock_run, \
+             patch("tiyazo_cli.main._run_with_idle_timeout", return_value=build_cp):
             result = _build_web_ui(web_dir)
 
         assert result is True
@@ -434,10 +434,10 @@ class TestBuildWebUIRetryAndStaleFallback:
         # build attempt 1: fail; build attempt 2: success.
         build_fail = Subprocess.CompletedProcess([], 1, stdout="EPERM", stderr="")
         build_ok = Subprocess.CompletedProcess([], 0, stdout="", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main._time.sleep") as mock_sleep, \
-             patch("hermes_cli.main.subprocess.run", return_value=install_ok), \
-             patch("hermes_cli.main._run_with_idle_timeout",
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main._time.sleep") as mock_sleep, \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_ok), \
+             patch("tiyazo_cli.main._run_with_idle_timeout",
                    side_effect=[build_fail, build_ok]) as mock_idle:
             result = _build_web_ui(web_dir)
 
@@ -454,10 +454,10 @@ class TestBuildWebUIRetryAndStaleFallback:
         Subprocess = __import__("subprocess")
         install_ok = Subprocess.CompletedProcess([], 0, stdout="", stderr="")
         build_fail = Subprocess.CompletedProcess([], 1, stdout="vite ENOMEM", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main._time.sleep"), \
-             patch("hermes_cli.main.subprocess.run", return_value=install_ok), \
-             patch("hermes_cli.main._run_with_idle_timeout",
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main._time.sleep"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_ok), \
+             patch("tiyazo_cli.main._run_with_idle_timeout",
                    side_effect=[build_fail, build_fail]):
             result = _build_web_ui(web_dir, fatal=True)
 
@@ -474,10 +474,10 @@ class TestBuildWebUIRetryAndStaleFallback:
         Subprocess = __import__("subprocess")
         install_ok = Subprocess.CompletedProcess([], 0, stdout="", stderr="")
         build_fail = Subprocess.CompletedProcess([], 1, stdout="vite ENOMEM", stderr="")
-        with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-             patch("hermes_cli.main._time.sleep"), \
-             patch("hermes_cli.main.subprocess.run", return_value=install_ok), \
-             patch("hermes_cli.main._run_with_idle_timeout",
+        with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+             patch("tiyazo_cli.main._time.sleep"), \
+             patch("tiyazo_cli.main.subprocess.run", return_value=install_ok), \
+             patch("tiyazo_cli.main._run_with_idle_timeout",
                    side_effect=[build_fail, build_fail]):
             result = _build_web_ui(web_dir, fatal=True)
 
@@ -500,7 +500,7 @@ class TestBuildWebUIFlock:
 
     def test_contended_lock_with_dist_serves_stale_without_building(self, tmp_path):
         import fcntl
-        from hermes_cli.main import _build_web_ui as build
+        from tiyazo_cli.main import _build_web_ui as build
 
         web_dir, dist_dir = _make_web_dir(tmp_path)
         _touch(dist_dir / "index.html")
@@ -509,7 +509,7 @@ class TestBuildWebUIFlock:
         holder = open(lock_path, "a")
         try:
             fcntl.flock(holder.fileno(), fcntl.LOCK_EX)
-            with patch("hermes_cli.main._do_build_web_ui") as mock_do:
+            with patch("tiyazo_cli.main._do_build_web_ui") as mock_do:
                 result = build(web_dir)
         finally:
             holder.close()
@@ -518,10 +518,10 @@ class TestBuildWebUIFlock:
         mock_do.assert_not_called()  # served existing dist, no second build
 
     def test_uncontended_lock_builds_and_creates_lock_file(self, tmp_path):
-        from hermes_cli.main import _build_web_ui as build
+        from tiyazo_cli.main import _build_web_ui as build
 
         web_dir, _ = _make_web_dir(tmp_path)
-        with patch("hermes_cli.main._do_build_web_ui", return_value=True) as mock_do:
+        with patch("tiyazo_cli.main._do_build_web_ui", return_value=True) as mock_do:
             result = build(web_dir)
 
         assert result is True
@@ -534,7 +534,7 @@ class TestBuildWebUIFlock:
         the winner's output and skips a duplicate build."""
         import fcntl
         import threading
-        from hermes_cli.main import _build_web_ui as build
+        from tiyazo_cli.main import _build_web_ui as build
 
         web_dir, dist_dir = _make_web_dir(tmp_path)
         # No dist yet — contender must take the blocking-wait path.
@@ -551,8 +551,8 @@ class TestBuildWebUIFlock:
         t = threading.Timer(0.2, release_after_building)
         t.start()
         try:
-            with patch("hermes_cli.main.shutil.which", return_value="/usr/bin/npm"), \
-                 patch("hermes_cli.main.subprocess.run") as mock_run:
+            with patch("tiyazo_cli.main.shutil.which", return_value="/usr/bin/npm"), \
+                 patch("tiyazo_cli.main.subprocess.run") as mock_run:
                 result = build(web_dir)
         finally:
             t.join()

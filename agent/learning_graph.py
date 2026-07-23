@@ -22,7 +22,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Optional
 
-from hermes_constants import get_hermes_home
+from tiyazo_constants import get_hermes_home
 
 
 @dataclass
@@ -52,7 +52,7 @@ def _hermes_meta(fm: dict[str, Any]) -> dict[str, Any]:
     """``metadata.hermes`` as a dict, tolerant of the string-valued frontmatter
     that ``parse_frontmatter``'s malformed-YAML fallback produces."""
     meta = fm.get("metadata")
-    hermes = meta.get("hermes") if isinstance(meta, dict) else None
+    tiyazo = meta.get("hermes") if isinstance(meta, dict) else None
     return hermes if isinstance(hermes, dict) else {}
 
 

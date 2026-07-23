@@ -75,7 +75,7 @@ function buildDesktopBackendPath({
   return appendUniquePathEntries([hermesNodeBin, venvBin, currentPath, saneEntries], { delimiter })
 }
 
-function normalizeHermesHomeRoot(hermesHome, { pathModule = pathModuleForPlatform(process.platform) }: any = {}) {
+function normalizeTiyazoHomeRoot(hermesHome, { pathModule = pathModuleForPlatform(process.platform) }: any = {}) {
   if (!hermesHome) {
     return hermesHome
   }
@@ -119,7 +119,7 @@ export {
   buildDesktopBackendEnv,
   buildDesktopBackendPath,
   delimiterForPlatform,
-  normalizeHermesHomeRoot,
+  normalizeTiyazoHomeRoot,
   pathEnvKey,
   POSIX_SANE_PATH_ENTRIES
 }

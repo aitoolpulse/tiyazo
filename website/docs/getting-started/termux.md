@@ -51,7 +51,7 @@ That does not stop Hermes from working well as a phone-native CLI agent — it j
 Hermes now ships a Termux-aware installer path:
 
 ```bash
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://tiyazo-agent.nousresearch.com/install.sh | bash
 ```
 
 On Termux, the installer automatically:
@@ -87,8 +87,8 @@ Why these packages?
 ### 2. Clone Hermes
 
 ```bash
-git clone https://github.com/NousResearch/hermes-agent.git
-cd hermes-agent
+git clone https://github.com/aitoolpulse/tiyazo.git
+cd tiyazo-agent
 ```
 
 ### 3. Create a virtual environment
@@ -145,7 +145,7 @@ hermes
 hermes model
 ```
 
-Or set keys directly in `~/.hermes/.env`.
+Or set keys directly in `~/.tiyazo/.env`.
 
 ### Re-run the full interactive setup wizard later
 

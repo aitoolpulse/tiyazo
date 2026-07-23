@@ -17,7 +17,7 @@ import pytest
 
 @pytest.fixture()
 def main_mod():
-    import hermes_cli.main as main
+    import tiyazo_cli.main as main
     return main
 
 
@@ -37,23 +37,23 @@ def _args(**over):
 
 def _wire_common(main_mod, monkeypatch):
     monkeypatch.setattr(
-        "hermes_cli.profiles.get_active_profile_name", lambda: "default"
+        "tiyazo_cli.profiles.get_active_profile_name", lambda: "default"
     )
     monkeypatch.setattr(main_mod, "_sync_bundled_skills_quietly", lambda: None)
     monkeypatch.setitem(sys.modules, "fastapi", types.SimpleNamespace())
     monkeypatch.setitem(sys.modules, "uvicorn", types.SimpleNamespace())
     monkeypatch.setitem(
         sys.modules,
-        "hermes_logging",
+        "tiyazo_logging",
         types.SimpleNamespace(setup_logging=lambda **_k: None),
     )
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.plugins",
+        "tiyazo_cli.plugins",
         types.SimpleNamespace(discover_plugins=lambda: None),
     )
     monkeypatch.setattr(
-        "hermes_cli.mcp_startup.start_background_mcp_discovery",
+        "tiyazo_cli.mcp_startup.start_background_mcp_discovery",
         lambda **_k: None,
     )
 
@@ -69,7 +69,7 @@ def test_env_dist_without_index_exits(main_mod, monkeypatch, tmp_path, capsys):
     started = []
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.web_server",
+        "tiyazo_cli.web_server",
         types.SimpleNamespace(start_server=lambda **k: started.append(k)),
     )
     builds = []
@@ -99,7 +99,7 @@ def test_env_dist_with_index_starts_server(main_mod, monkeypatch, tmp_path):
     started = []
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.web_server",
+        "tiyazo_cli.web_server",
         types.SimpleNamespace(start_server=lambda **k: started.append(k)),
     )
     builds = []
@@ -126,7 +126,7 @@ def test_env_dist_tilde_expanded_for_web_server(main_mod, monkeypatch, tmp_path)
 
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.web_server",
+        "tiyazo_cli.web_server",
         types.SimpleNamespace(start_server=lambda **k: None),
     )
 
@@ -151,14 +151,14 @@ def test_skip_build_missing_dist_attempts_one_recovery_build(
     _wire_common(main_mod, monkeypatch)
     monkeypatch.delenv("HERMES_WEB_DIST", raising=False)
     project_root = tmp_path / "proj"
-    dist = project_root / "hermes_cli" / "web_dist"
+    dist = project_root / "tiyazo_cli" / "web_dist"
     dist.mkdir(parents=True)
     monkeypatch.setattr(main_mod, "PROJECT_ROOT", project_root)
 
     started = []
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.web_server",
+        "tiyazo_cli.web_server",
         types.SimpleNamespace(start_server=lambda **k: started.append(k)),
     )
 
@@ -188,13 +188,13 @@ def test_skip_build_recovery_build_failure_preserves_fatal_exit(
     _wire_common(main_mod, monkeypatch)
     monkeypatch.delenv("HERMES_WEB_DIST", raising=False)
     project_root = tmp_path / "proj"
-    (project_root / "hermes_cli" / "web_dist").mkdir(parents=True)
+    (project_root / "tiyazo_cli" / "web_dist").mkdir(parents=True)
     monkeypatch.setattr(main_mod, "PROJECT_ROOT", project_root)
 
     started = []
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.web_server",
+        "tiyazo_cli.web_server",
         types.SimpleNamespace(start_server=lambda **k: started.append(k)),
     )
 
@@ -230,7 +230,7 @@ def test_skip_build_custom_env_dist_missing_does_not_attempt_recovery(
     started = []
     monkeypatch.setitem(
         sys.modules,
-        "hermes_cli.web_server",
+        "tiyazo_cli.web_server",
         types.SimpleNamespace(start_server=lambda **k: started.append(k)),
     )
     builds = []

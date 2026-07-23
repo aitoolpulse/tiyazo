@@ -147,15 +147,15 @@ def test_built_sdist_ships_locale_catalogs(tmp_path):
 @pytest.mark.integration
 @pytest.mark.timeout(300)
 def test_built_sdist_ships_web_dist(tmp_path):
-    """The sdist must carry hermes_cli/web_dist/ too.
+    """The sdist must carry tiyazo_cli/web_dist/ too.
 
-    MANIFEST.in `graft hermes_cli/web_dist` is what puts the frontend assets
+    MANIFEST.in `graft tiyazo_cli/web_dist` is what puts the frontend assets
     in the source distribution tarball. This test builds the sdist and asserts
     that index.html exists inside it.
     """
-    # Create a dummy index.html in hermes_cli/web_dist if it doesn't exist
+    # Create a dummy index.html in tiyazo_cli/web_dist if it doesn't exist
     # so that the sdist build actually has files to bundle.
-    web_dist_dir = REPO_ROOT / "hermes_cli" / "web_dist"
+    web_dist_dir = REPO_ROOT / "tiyazo_cli" / "web_dist"
     dummy_index = web_dist_dir / "index.html"
     created_dummy = False
     if not dummy_index.exists():
@@ -179,10 +179,10 @@ def test_built_sdist_ships_web_dist(tmp_path):
 
         with tarfile.open(tarballs[0]) as tf:
             names = tf.getnames()
-            web_assets = [m for m in names if "hermes_cli/web_dist/" in m]
+            web_assets = [m for m in names if "tiyazo_cli/web_dist/" in m]
 
-        assert any(m.endswith("/hermes_cli/web_dist/index.html") for m in web_assets), (
-            f"sdist missing hermes_cli/web_dist/index.html; shipped files in web_dist: {web_assets}"
+        assert any(m.endswith("/tiyazo_cli/web_dist/index.html") for m in web_assets), (
+            f"sdist missing tiyazo_cli/web_dist/index.html; shipped files in web_dist: {web_assets}"
         )
     finally:
         if created_dummy and dummy_index.exists():

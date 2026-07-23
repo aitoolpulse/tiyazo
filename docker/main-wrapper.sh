@@ -6,7 +6,7 @@
 # stderr from the container.
 #
 # Shebang note: /init scrubs env before invoking CMD, so a plain
-# `#!/bin/sh` wrapper sees an empty environ and `ENV HERMES_HOME=/opt/data`
+# `#!/bin/sh` wrapper sees an empty environ and `ENV TIYAZO_HOME=/opt/data`
 # from the Dockerfile never reaches `hermes`. with-contenv repopulates
 # the env from /run/s6/container_environment before exec'ing, which is
 # what s6-supervised services use too (see main-hermes/run).
@@ -31,7 +31,7 @@ drop() { [ "$(id -u)" = 0 ] && set -- s6-setuidgid hermes "$@"; exec "$@"; }
 cur_uid="$(id -u)"
 if [ "$cur_uid" != 0 ] && [ "$cur_uid" != "$(id -u hermes)" ]; then
     cat >&2 <<EOF
-[hermes] ERROR: container started with --user $cur_uid (an arbitrary, non-hermes UID) — not supported.
+[tiyazo] ERROR: container started with --user $cur_uid (an arbitrary, non-hermes UID) — not supported.
 
 To make container-written files match your HOST user, don't use --user.
 Start as root (the default) and pass your host UID/GID instead:

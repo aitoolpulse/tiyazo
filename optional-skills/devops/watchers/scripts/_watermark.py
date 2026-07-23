@@ -32,8 +32,8 @@ def _state_dir() -> Path:
     override = os.environ.get("WATCHER_STATE_DIR")
     if override:
         return Path(override)
-    # Default: $HERMES_HOME/watcher-state/, falling back to ~/.hermes/watcher-state/.
-    hermes_home = os.environ.get("HERMES_HOME") or str(Path.home() / ".hermes")
+    # Default: $TIYAZO_HOME/watcher-state/, falling back to ~/.tiyazo/watcher-state/.
+    hermes_home = os.environ.get("TIYAZO_HOME") or str(Path.home() / ".hermes")
     return Path(hermes_home) / "watcher-state"
 
 

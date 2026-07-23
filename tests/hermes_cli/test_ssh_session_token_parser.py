@@ -2,10 +2,10 @@ import argparse
 import os
 
 import pytest
-from hermes_constants import set_hermes_home_override, reset_hermes_home_override
+from tiyazo_constants import set_hermes_home_override, reset_hermes_home_override
 
-from hermes_cli.main import _read_ssh_session_token_file, cmd_dashboard
-from hermes_cli.subcommands.dashboard import build_dashboard_parser
+from tiyazo_cli.main import _read_ssh_session_token_file, cmd_dashboard
+from tiyazo_cli.subcommands.dashboard import build_dashboard_parser
 
 
 def dashboard_parser():

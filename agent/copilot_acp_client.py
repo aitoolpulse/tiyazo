@@ -94,7 +94,7 @@ def _resolve_home_dir() -> str:
         pass
 
     # Last resort: /tmp (writable on any POSIX system). Avoids crashing the
-    # subprocess with no HOME; callers can set HERMES_HOME explicitly if they
+    # subprocess with no HOME; callers can set TIYAZO_HOME explicitly if they
     # need a different writable dir.
     return "/tmp"
 
@@ -106,7 +106,7 @@ def _build_subprocess_env() -> dict[str, str]:
     env = hermes_subprocess_env(inherit_credentials=True)
     home = _resolve_home_dir()
     env["HOME"] = home
-    from hermes_constants import apply_subprocess_home_env
+    from tiyazo_constants import apply_subprocess_home_env
     apply_subprocess_home_env(env)
     return env
 
@@ -624,7 +624,7 @@ class CopilotACPClient:
                         }
                     },
                     "clientInfo": {
-                        "name": "hermes-agent",
+                        "name": "tiyazo-agent",
                         "title": "Hermes Agent",
                         "version": "0.0.0",
                     },

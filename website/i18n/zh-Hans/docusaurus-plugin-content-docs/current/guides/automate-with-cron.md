@@ -30,14 +30,14 @@ Cron 任务在全新的 agent 会话中运行，不保留当前对话的任何�
 创建监控脚本：
 
 ```bash
-mkdir -p ~/.hermes/scripts
+mkdir -p ~/.tiyazo/scripts
 ```
 
-```python title="~/.hermes/scripts/watch-site.py"
+```python title="~/.tiyazo/scripts/watch-site.py"
 import hashlib, json, os, urllib.request
 
 URL = "https://example.com/pricing"
-STATE_FILE = os.path.expanduser("~/.hermes/scripts/.watch-site-state.json")
+STATE_FILE = os.path.expanduser("~/.tiyazo/scripts/.watch-site-state.json")
 
 # Fetch current content
 req = urllib.request.Request(URL, headers={"User-Agent": "Hermes-Monitor/1.0"})
@@ -67,7 +67,7 @@ else:
 设置 cron 任务：
 
 ```bash
-/cron add "every 1h" "If the script output says CHANGE DETECTED, summarize what changed on the page and why it might matter. If it says NO_CHANGE, respond with just [SILENT]." --script ~/.hermes/scripts/watch-site.py --name "Pricing monitor" --deliver telegram
+/cron add "every 1h" "If the script output says CHANGE DETECTED, summarize what changed on the page and why it might matter. If it says NO_CHANGE, respond with just [SILENT]." --script ~/.tiyazo/scripts/watch-site.py --name "Pricing monitor" --deliver telegram
 ```
 
 :::tip `[SILENT]` 技巧
@@ -109,14 +109,14 @@ hermes cron create "0 9 * * 1" \
 监控某个仓库的新 issue、PR 或 release。
 
 ```bash
-/cron add "every 6h" "Check the GitHub repository NousResearch/hermes-agent for:
+/cron add "every 6h" "Check the GitHub repository aitoolpulse/tiyazo for:
 - New issues opened in the last 6 hours
 - New PRs opened or merged in the last 6 hours
 - Any new releases
 
 Use the terminal to run gh commands:
-  gh issue list --repo NousResearch/hermes-agent --state open --json number,title,author,createdAt --limit 10
-  gh pr list --repo NousResearch/hermes-agent --state all --json number,title,author,createdAt,mergedAt --limit 10
+  gh issue list --repo aitoolpulse/tiyazo --state open --json number,title,author,createdAt --limit 10
+  gh pr list --repo aitoolpulse/tiyazo --state all --json number,title,author,createdAt,mergedAt --limit 10
 
 Filter to only items from the last 6 hours. If nothing new, respond with [SILENT].
 Otherwise, provide a concise summary of the activity." --name "Repo watcher" --deliver discord
@@ -132,11 +132,11 @@ Otherwise, provide a concise summary of the activity." --name "Repo watcher" --d
 
 定期抓取数据、保存到文件，并随时间检测趋势。此模式将脚本（用于采集）与 agent（用于分析）结合使用。
 
-```python title="~/.hermes/scripts/collect-prices.py"
+```python title="~/.tiyazo/scripts/collect-prices.py"
 import json, os, urllib.request
 from datetime import datetime
 
-DATA_DIR = os.path.expanduser("~/.hermes/data/prices")
+DATA_DIR = os.path.expanduser("~/.tiyazo/data/prices")
 os.makedirs(DATA_DIR, exist_ok=True)
 
 # Fetch current data (example: crypto prices)
@@ -169,7 +169,7 @@ for r in recent[-6:]:
 
 If prices are flat and nothing notable, respond with [SILENT].
 If there's a significant move, explain what happened." \
-  --script ~/.hermes/scripts/collect-prices.py \
+  --script ~/.tiyazo/scripts/collect-prices.py \
   --name "Price tracker" \
   --deliver telegram
 ```

@@ -59,8 +59,8 @@ _STREAM_BUFFER_FLUSH_CHARS = 4000
 
 
 def live_transcript_root() -> Path:
-    """Root directory for live transcripts (profile-safe, never ~/.hermes)."""
-    from hermes_constants import get_hermes_dir
+    """Root directory for live transcripts (profile-safe, never ~/.tiyazo)."""
+    from tiyazo_constants import get_hermes_dir
 
     return get_hermes_dir("cache/delegation", "delegation_cache") / "live"
 

@@ -10,16 +10,16 @@ from unittest.mock import MagicMock, patch
 
 import pytest
 
-from hermes_cli import profiles as profiles_mod
-from hermes_cli import profile_describer as describer
+from tiyazo_cli import profiles as profiles_mod
+from tiyazo_cli import profile_describer as describer
 
 
 @pytest.fixture
 def profile_env(tmp_path, monkeypatch):
-    """Set up an isolated HERMES_HOME with a default profile dir."""
+    """Set up an isolated TIYAZO_HOME with a default profile dir."""
     home = tmp_path / ".hermes"
     home.mkdir()
-    monkeypatch.setenv("HERMES_HOME", str(home))
+    monkeypatch.setenv("TIYAZO_HOME", str(home))
     monkeypatch.setattr(Path, "home", lambda: tmp_path)
     return home
 

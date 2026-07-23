@@ -80,7 +80,7 @@ from gateway.platforms.base import (
 )
 from gateway.platforms.whatsapp_common import WhatsAppBehaviorMixin
 from gateway import rich_sent_store
-from hermes_constants import get_hermes_dir
+from tiyazo_constants import get_hermes_dir
 
 logger = logging.getLogger(__name__)
 
@@ -182,7 +182,7 @@ def check_whatsapp_cloud_requirements() -> bool:
     """Return whether transport dependencies are available.
 
     aiohttp is needed for the webhook server (inbound). httpx is needed
-    for Graph API calls (outbound). Both ship with hermes-agent's default
+    for Graph API calls (outbound). Both ship with tiyazo-agent's default
     dependency set, so this should always be True in normal installs.
     """
     return AIOHTTP_AVAILABLE and HTTPX_AVAILABLE
@@ -407,7 +407,7 @@ class WhatsAppCloudAdapter(WhatsAppBehaviorMixin, BasePlatformAdapter):
             self._set_fatal_error(
                 "whatsapp_cloud_deps_missing",
                 "aiohttp and httpx are required for whatsapp_cloud — "
-                "reinstall hermes-agent.",
+                "reinstall tiyazo-agent.",
                 retryable=False,
             )
             return False

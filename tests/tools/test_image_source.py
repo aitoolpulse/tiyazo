@@ -20,9 +20,9 @@ JPEG = b"\xff\xd8\xff" + b"\x00" * 64
 
 
 def _reload(monkeypatch, hermes_home: Path):
-    monkeypatch.setenv("HERMES_HOME", str(hermes_home))
-    import hermes_constants
-    importlib.reload(hermes_constants)
+    monkeypatch.setenv("TIYAZO_HOME", str(hermes_home))
+    import tiyazo_constants
+    importlib.reload(tiyazo_constants)
     import tools.image_source as isrc
     importlib.reload(isrc)
     return isrc

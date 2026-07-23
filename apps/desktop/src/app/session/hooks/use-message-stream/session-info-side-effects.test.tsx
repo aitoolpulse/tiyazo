@@ -17,7 +17,7 @@ import { useMessageStream } from './index'
 
 const ACTIVE_SID = 'session-active'
 let handleEvent: ((event: RpcEvent) => void) | null = null
-let refreshHermesConfig: ReturnType<typeof vi.fn<() => Promise<void>>>
+let refreshTiyazoConfig: ReturnType<typeof vi.fn<() => Promise<void>>>
 let refreshSessions: ReturnType<typeof vi.fn<() => Promise<void>>>
 let queryClient: QueryClient
 
@@ -29,7 +29,7 @@ function Harness() {
     activeSessionIdRef,
     hydrateFromStoredSession: vi.fn(async () => undefined),
     queryClient,
-    refreshHermesConfig,
+    refreshTiyazoConfig,
     refreshSessions,
     sessionStateByRuntimeIdRef,
     updateSessionState: (sessionId, updater) => {
@@ -58,7 +58,7 @@ const sessionInfo = (sessionId: string, payload: Record<string, unknown>) =>
 
 beforeEach(() => {
   handleEvent = null
-  refreshHermesConfig = vi.fn<() => Promise<void>>(async () => undefined)
+  refreshTiyazoConfig = vi.fn<() => Promise<void>>(async () => undefined)
   refreshSessions = vi.fn<() => Promise<void>>(async () => undefined)
   queryClient = new QueryClient()
   setCurrentModel('')
@@ -83,13 +83,13 @@ describe('session.info config refetch gating', () => {
     sessionInfo(ACTIVE_SID, { model: 'm1', running: false })
     sessionInfo(ACTIVE_SID, { model: 'm1', title: 't' })
 
-    expect(refreshHermesConfig).not.toHaveBeenCalled()
+    expect(refreshTiyazoConfig).not.toHaveBeenCalled()
 
     await act(async () => {
       await vi.advanceTimersByTimeAsync(400)
     })
 
-    expect(refreshHermesConfig).toHaveBeenCalledTimes(1)
+    expect(refreshTiyazoConfig).toHaveBeenCalledTimes(1)
   })
 
   it('never fetches config for a background session heartbeat', async () => {
@@ -103,7 +103,7 @@ describe('session.info config refetch gating', () => {
       await vi.advanceTimersByTimeAsync(400)
     })
 
-    expect(refreshHermesConfig).not.toHaveBeenCalled()
+    expect(refreshTiyazoConfig).not.toHaveBeenCalled()
   })
 })
 

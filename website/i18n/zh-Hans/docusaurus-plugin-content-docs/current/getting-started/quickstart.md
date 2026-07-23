@@ -50,7 +50,7 @@ description: "与 Hermes Agent 的第一次对话——从安装到开始聊天�
 
 ### 在 macOS 或 Windows 上使用 Hermes Desktop 安装器（推荐）
 
-如需同时安装命令行与桌面应用，请从我们的官网[下载 Hermes Desktop 安装器](https://hermes-agent.nousresearch.com/)并运行。
+如需同时安装命令行与桌面应用，请从我们的官网[下载 Hermes Desktop 安装器](https://tiyazo-agent.nousresearch.com/)并运行。
 
 ### 不使用 Hermes Desktop：
 
@@ -58,10 +58,10 @@ description: "与 Hermes Agent 的第一次对话——从安装到开始聊天�
 
 ```bash
 # Linux / macOS / WSL2 / Android (Termux)
-curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+curl -fsSL https://tiyazo-agent.nousresearch.com/install.sh | bash
 ```
 
-安装脚本会在 `~/.hermes/hermes-agent` 创建一个受管理的隔离环境（独立的 uv 托管解释器和 venv），这是唯一受支持的安装方式 —— 包括开发用途。请勿使用 `pip install hermes-agent`。
+安装脚本会在 `~/.tiyazo/tiyazo-agent` 创建一个受管理的隔离环境（独立的 uv 托管解释器和 venv），这是唯一受支持的安装方式 —— 包括开发用途。请勿使用 `pip install tiyazo-agent`。
 
 :::tip Android / Termux
 如果你在手机上安装，请参阅专门的 [Termux 指南](./termux.md)，其中包含经过测试的手动安装步骤、支持的扩展功能以及当前 Android 特有的限制。
@@ -139,8 +139,8 @@ Hermes Agent 要求模型至少具备 **64,000 个 token** 的上下文窗口。
 
 Hermes 将密钥与普通配置分开存储：
 
-- **密钥和 token** → `~/.hermes/.env`
-- **非密钥配置** → `~/.hermes/config.yaml`
+- **密钥和 token** → `~/.tiyazo/.env`
+- **非密钥配置** → `~/.tiyazo/config.yaml`
 
 通过 CLI 设置值是最简便的方式，系统会自动将值写入正确的文件：
 
@@ -256,8 +256,8 @@ hermes config set terminal.backend ssh       # 远程服务器
 
 ```bash
 # 在 Hermes 安装目录下运行（curl 安装器在 Linux/macOS 上将其放置于
-# ~/.hermes/hermes-agent，在 Windows 上为 %LOCALAPPDATA%\hermes\hermes-agent）：
-cd ~/.hermes/hermes-agent
+# ~/.tiyazo/tiyazo-agent，在 Windows 上为 %LOCALAPPDATA%\hermes\tiyazo-agent）：
+cd ~/.tiyazo/tiyazo-agent
 uv pip install -e ".[voice]"
 # 包含 faster-whisper，用于免费的本地语音转文字
 ```
@@ -276,7 +276,7 @@ hermes skills install openai/skills/k8s
 ### MCP 服务器
 
 ```yaml
-# 添加到 ~/.hermes/config.yaml
+# 添加到 ~/.tiyazo/config.yaml
 mcp_servers:
   github:
     command: npx
@@ -293,7 +293,7 @@ ACP 支持已包含在标准 `[all]` 扩展中，因此 curl 安装器已默认�
 hermes acp
 ```
 
-（如果安装时未包含 `[all]`，请先运行 `cd ~/.hermes/hermes-agent && uv pip install -e ".[acp]"`。）
+（如果安装时未包含 `[all]`，请先运行 `cd ~/.tiyazo/tiyazo-agent && uv pip install -e ".[acp]"`。）
 
 参阅 [ACP 编辑器集成](../user-guide/features/acp.md)。
 

@@ -9,7 +9,7 @@ from typing import Any
 
 import pytest
 
-from hermes_cli.nous_account import (
+from tiyazo_cli.nous_account import (
     NousPaidServiceAccessInfo,
     NousPortalAccountInfo,
     format_nous_portal_entitlement_message,
@@ -86,14 +86,14 @@ def test_valid_jwt_with_paid_access_true(monkeypatch):
             "sub": "user_123",
             "org_id": "org_123",
             "client_id": "hermes-cli",
-            "product_id": "nous-hermes-agent",
-            "nous_client": "hermes-agent",
+            "product_id": "nous-tiyazo-agent",
+            "nous_client": "tiyazo-agent",
             "exp": int(time.time()) + 900,
             "paid_access": True,
             "subscription_tier": 2,
         }
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
 
     info = get_nous_portal_account_info()
 
@@ -102,7 +102,7 @@ def test_valid_jwt_with_paid_access_true(monkeypatch):
     assert info.logged_in is True
     assert info.user_id == "user_123"
     assert info.org_id == "org_123"
-    assert info.product_id == "nous-hermes-agent"
+    assert info.product_id == "nous-tiyazo-agent"
     assert info.paid_service_access is True
     assert info.is_paid is True
     assert info.is_free_tier is False
@@ -117,7 +117,7 @@ def test_valid_jwt_with_paid_access_false(monkeypatch):
             "paid_access": False,
         }
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
 
     info = get_nous_portal_account_info()
 
@@ -135,7 +135,7 @@ def test_valid_jwt_missing_paid_access_is_unknown_not_paid(monkeypatch):
             "exp": int(time.time()) + 900,
         }
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
 
     info = get_nous_portal_account_info()
 
@@ -167,9 +167,9 @@ def test_expired_jwt_falls_back_to_fresh_account(monkeypatch):
         subscription_credits=12.25,
         purchased_credits=7.75,
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
-    monkeypatch.setattr("hermes_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
-    monkeypatch.setattr("hermes_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
+    monkeypatch.setattr("tiyazo_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
 
     info = get_nous_portal_account_info()
 
@@ -239,9 +239,9 @@ def test_expired_jwt_falls_back_to_fresh_account(monkeypatch):
 )
 def test_fresh_account_payload_normalization(monkeypatch, payload, expected_paid):
     token = _jwt({"sub": "user_123", "org_id": "org_123", "exp": int(time.time()) + 900})
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
-    monkeypatch.setattr("hermes_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
-    monkeypatch.setattr("hermes_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
+    monkeypatch.setattr("tiyazo_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
 
     info = get_nous_portal_account_info(force_fresh=True)
 
@@ -271,9 +271,9 @@ def test_force_fresh_uses_account_api_even_when_jwt_is_valid(monkeypatch):
         subscription_credits=0,
         purchased_credits=5,
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
-    monkeypatch.setattr("hermes_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
-    monkeypatch.setattr("hermes_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
+    monkeypatch.setattr("tiyazo_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
 
     info = get_nous_portal_account_info(force_fresh=True)
 
@@ -282,7 +282,7 @@ def test_force_fresh_uses_account_api_even_when_jwt_is_valid(monkeypatch):
 
 
 def test_no_oauth_token_reports_inference_key_present(monkeypatch):
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: {})
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: {})
 
     class _Entry:
         label = "manual-nous"
@@ -330,7 +330,7 @@ def test_pool_oauth_entry_uses_jwt_snapshot(monkeypatch):
             "paid_access": True,
         }
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: {})
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: {})
 
     class _Entry:
         label = "dashboard device_code"
@@ -385,8 +385,8 @@ def test_pool_oauth_entry_force_fresh_uses_account_api(monkeypatch):
         subscription_credits=0,
         purchased_credits=3,
     )
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: {})
-    monkeypatch.setattr("hermes_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: {})
+    monkeypatch.setattr("tiyazo_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
 
     class _Entry:
         label = "dashboard device_code"
@@ -558,9 +558,9 @@ def test_account_payload_parses_org_slug_and_name(monkeypatch):
         "organisation": {"id": "org_123", "slug": "acme", "name": "Acme Inc"},
         "paid_service_access": {"allowed": True, "paid_access": True},
     }
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
-    monkeypatch.setattr("hermes_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
-    monkeypatch.setattr("hermes_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
+    monkeypatch.setattr("tiyazo_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
 
     info = get_nous_portal_account_info(force_fresh=True)
 
@@ -577,9 +577,9 @@ def test_account_payload_org_without_slug_leaves_fields_none(monkeypatch):
         "organisation": {"id": "org_123"},
         "paid_service_access": {"allowed": True, "paid_access": True},
     }
-    monkeypatch.setattr("hermes_cli.auth.get_provider_auth_state", lambda provider: _state(token))
-    monkeypatch.setattr("hermes_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
-    monkeypatch.setattr("hermes_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
+    monkeypatch.setattr("tiyazo_cli.auth.get_provider_auth_state", lambda provider: _state(token))
+    monkeypatch.setattr("tiyazo_cli.auth.resolve_nous_access_token", lambda: "fresh-token")
+    monkeypatch.setattr("tiyazo_cli.nous_account._fetch_nous_account_info", lambda *a, **kw: payload)
 
     info = get_nous_portal_account_info(force_fresh=True)
 

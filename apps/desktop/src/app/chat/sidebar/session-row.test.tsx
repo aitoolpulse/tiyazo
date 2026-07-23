@@ -137,12 +137,12 @@ describe('SidebarSessionRow', () => {
         onDelete={noop}
         onPin={noop}
         onResume={noop}
-        session={makeSession({ title: 'Hermes doctor health check results' })}
+        session={makeSession({ title: 'Tiyazo doctor health check results' })}
       />
     )
 
     expect(screen.getByTestId('session-actions-menu').getAttribute('data-tooltip')).toBe(
-      'Actions for Hermes doctor health check results'
+      'Actions for Tiyazo doctor health check results'
     )
   })
 
