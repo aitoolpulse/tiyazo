@@ -239,14 +239,10 @@ if (REMOTE_DISPLAY_REASON) {
   )
 }
 
-// WSLg: Chromium blocklists the Mesa vGPU → software compositing → typing lag.
-// /dev/dxg means a real GPU is available; un-blocklist it. Skipped when a remote
-// display already forced software (SSH'd-into-WSL).
-if (IS_WSL && !REMOTE_DISPLAY_REASON && fs.existsSync('/dev/dxg')) {
+if (!REMOTE_DISPLAY_REASON) {
   app.commandLine.appendSwitch('ignore-gpu-blocklist')
   app.commandLine.appendSwitch('enable-gpu-rasterization')
   app.commandLine.appendSwitch('enable-zero-copy')
-  console.log('[tiyazo] WSL GPU passthrough (/dev/dxg) detected; enabling GPU acceleration')
 }
 
 // Windows sandbox / GPU breakpoint crash recovery (#38216).
