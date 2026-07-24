@@ -2014,7 +2014,7 @@ def list_authenticated_providers(
             continue
 
         # Resolve Hermes slug — e.g. "github-copilot" → "copilot"
-        hermes_slug = _mdev_to_hermes.get(pid, pid)
+        hermes_slug = _mdev_to_tiyazo.get(pid, pid)
         if hermes_slug.lower() in seen_slugs:
             continue
         if pid.lower() in _excluded or hermes_slug.lower() in _excluded:

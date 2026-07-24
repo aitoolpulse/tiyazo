@@ -48,7 +48,7 @@ Responsibilities:
 - expose age and staleness checks
 
 Storage path:
-- `~/.tiyazo/plugins/hermes-achievements/scan_snapshot.json`
+- `~/.tiyazo/plugins/tiyazo-achievements/scan_snapshot.json`
 
 Methods (conceptual):
 - `get()` -> snapshot | null
@@ -125,7 +125,7 @@ Compatibility guidance:
 - Add metadata keys without breaking old callers.
 
 Checkpoint file (new):
-- `~/.tiyazo/plugins/hermes-achievements/scan_checkpoint.json`
+- `~/.tiyazo/plugins/tiyazo-achievements/scan_checkpoint.json`
 
 Suggested checkpoint shape:
 ```json
@@ -204,9 +204,9 @@ Notes:
 - frontend request hygiene: `dashboard/dist/index.js` (or source if available)
 - plugin metadata: `dashboard/manifest.json`
 - persisted runtime files:
-  - `~/.tiyazo/plugins/hermes-achievements/state.json` (existing unlock state)
-  - `~/.tiyazo/plugins/hermes-achievements/scan_snapshot.json` (new)
-  - `~/.tiyazo/plugins/hermes-achievements/scan_checkpoint.json` (new)
+  - `~/.tiyazo/plugins/tiyazo-achievements/state.json` (existing unlock state)
+  - `~/.tiyazo/plugins/tiyazo-achievements/scan_snapshot.json` (new)
+  - `~/.tiyazo/plugins/tiyazo-achievements/scan_checkpoint.json` (new)
 
 ---
 
