@@ -310,8 +310,11 @@ all = [
 
 [project.scripts]
 tiyazo = "tiyazo_cli.main:main"
+hermes = "tiyazo_cli.main:main"
 tiyazo-agent = "run_agent:main"
+hermes-agent = "run_agent:main"
 tiyazo-acp = "acp_adapter.entry:main"
+hermes-acp = "acp_adapter.entry:main"
 
 [tool.setuptools]
 py-modules = ["run_agent", "model_tools", "toolsets", "batch_runner", "trajectory_compressor", "toolset_distributions", "cli", "tiyazo_bootstrap", "tiyazo_constants", "tiyazo_state", "tiyazo_time", "tiyazo_logging", "utils", "mcp_serve"]
