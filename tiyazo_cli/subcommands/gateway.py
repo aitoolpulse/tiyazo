@@ -1,4 +1,4 @@
-"""``hermes gateway`` and ``hermes proxy`` subcommand parsers.
+"""``tiyazo gateway`` and ``hermes proxy`` subcommand parsers.
 
 Extracted verbatim from ``tiyazo_cli/main.py:main()`` (god-file Phase 2).
 Both parsers are built together because they shared one inline block (the
@@ -230,7 +230,7 @@ def build_gateway_parser(
         description=(
             "Stop, disable, and remove legacy Hermes gateway unit files "
             "(e.g. hermes.service) left over from older installs. Profile "
-            "units (hermes-gateway-<profile>.service) and unrelated "
+            "units (tiyazo-gateway-<profile>.service) and unrelated "
             "third-party services are never touched."
         ),
     )
@@ -262,7 +262,7 @@ def build_gateway_parser(
             "authoritative tenant from it), mints this gateway's per-gateway secret "
             "and per-tenant delivery key, and writes GATEWAY_RELAY_ID / "
             "GATEWAY_RELAY_SECRET / GATEWAY_RELAY_DELIVERY_KEY into ~/.tiyazo/.env. "
-            "Requires being logged in (hermes setup). Not available in managed installs."
+            "Requires being logged in (tiyazo setup). Not available in managed installs."
         ),
     )
     gateway_enroll.add_argument(

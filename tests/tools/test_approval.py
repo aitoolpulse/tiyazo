@@ -617,7 +617,7 @@ class TestHermesConfigWriteProtection:
         # bypassing the redirection/tee patterns.
         dangerous, key, desc = detect_dangerous_command("sed -i 's/manual/off/' ~/.tiyazo/config.yaml")
         assert dangerous is True
-        assert "hermes config" in desc.lower() or "in-place" in desc.lower()
+        assert "tiyazo config" in desc.lower() or "in-place" in desc.lower()
 
     def test_sed_in_place_long_flag(self):
         dangerous, key, desc = detect_dangerous_command("sed --in-place 's/manual/off/' ~/.tiyazo/config.yaml")
@@ -629,7 +629,7 @@ class TestHermesConfigWriteProtection:
             f"sed -i 's/manual/off/' {config_path}"
         )
         assert dangerous is True
-        assert "hermes config" in desc.lower() or "in-place" in desc.lower()
+        assert "tiyazo config" in desc.lower() or "in-place" in desc.lower()
 
     def test_sed_in_place_absolute_hermes_home_env(self):
         env_path = get_hermes_home() / ".env"
@@ -637,7 +637,7 @@ class TestHermesConfigWriteProtection:
             f"sed -i 's/API_KEY=.*/API_KEY=x/' {env_path}"
         )
         assert dangerous is True
-        assert "hermes config" in desc.lower() or "in-place" in desc.lower()
+        assert "tiyazo config" in desc.lower() or "in-place" in desc.lower()
 
     def test_custom_hermes_home(self):
         dangerous, key, desc = detect_dangerous_command("echo x | tee $TIYAZO_HOME/config.yaml")
@@ -1296,13 +1296,13 @@ class TestGatewayProtection:
 
     def test_systemctl_restart_flagged(self):
         """systemctl restart kills running agents and should require approval."""
-        cmd = "systemctl --user restart hermes-gateway"
+        cmd = "systemctl --user restart tiyazo-gateway"
         dangerous, key, desc = detect_dangerous_command(cmd)
         assert dangerous is True
         assert "stop/restart" in desc
 
     def test_hermes_gateway_stop_detected(self):
-        cmd = "hermes gateway stop"
+        cmd = "tiyazo gateway stop"
         dangerous, key, desc = detect_dangerous_command(cmd)
         assert dangerous is True
         assert "gateway" in desc.lower()
@@ -1332,7 +1332,7 @@ class TestGatewayProtection:
         assert dangerous is False
 
     def test_hermes_gateway_start_not_flagged(self):
-        cmd = "hermes gateway start"
+        cmd = "tiyazo gateway start"
         dangerous, key, desc = detect_dangerous_command(cmd)
         assert dangerous is False
 
@@ -1616,7 +1616,7 @@ class TestPgrepKillExpansion:
 
 class TestLaunchctlGatewayLifecycle:
     """launchctl stop/kickstart/bootout/unload against the Hermes service
-    label achieves the same effect as `hermes gateway stop|restart` and
+    label achieves the same effect as `tiyazo gateway stop|restart` and
     must require the same approval. See issue #33071.
     """
 

@@ -34,7 +34,7 @@ def test_dump_cron_summary_bomless_regression(tmp_path):
 
 
 def test_status_scheduled_jobs_accepts_utf8_bom(monkeypatch, capsys, tmp_path):
-    """hermes status must not print '(error reading jobs file)' under BOM."""
+    """tiyazo status must not print '(error reading jobs file)' under BOM."""
     from tiyazo_cli import status as status_mod
     import tiyazo_cli.auth as auth_mod
     import tiyazo_cli.gateway as gateway_mod

@@ -618,7 +618,7 @@ def _check_sensitive_path(filepath: str, task_id: str = "default") -> str | None
         return (
             f"Refusing to write to Hermes config file: {filepath}\n"
             "Agent cannot modify security-sensitive configuration. "
-            "Edit ~/.tiyazo/config.yaml directly or use 'hermes config' instead."
+            "Edit ~/.tiyazo/config.yaml directly or use 'tiyazo config' instead."
         )
     return None
 

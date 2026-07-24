@@ -31,7 +31,7 @@ def _state(token: str) -> dict[str, Any]:
     return {
         "access_token": token,
         "portal_base_url": "https://portal.example.test",
-        "client_id": "hermes-cli",
+        "client_id": "tiyazo-cli",
     }
 
 
@@ -85,7 +85,7 @@ def test_valid_jwt_with_paid_access_true(monkeypatch):
         {
             "sub": "user_123",
             "org_id": "org_123",
-            "client_id": "hermes-cli",
+            "client_id": "tiyazo-cli",
             "product_id": "nous-tiyazo-agent",
             "nous_client": "tiyazo-agent",
             "exp": int(time.time()) + 900,
@@ -325,7 +325,7 @@ def test_pool_oauth_entry_uses_jwt_snapshot(monkeypatch):
         {
             "sub": "user_123",
             "org_id": "org_123",
-            "client_id": "hermes-cli",
+            "client_id": "tiyazo-cli",
             "exp": int(time.time()) + 900,
             "paid_access": True,
         }
@@ -456,7 +456,7 @@ def test_entitlement_message_for_inference_key_without_portal_login():
     assert message is not None
     assert "Nous inference credentials are configured" in message
     assert "cannot verify your Nous Portal paid access" in message
-    assert "Log in with `hermes model`" in message
+    assert "Log in with `tiyazo model`" in message
 
 
 def test_entitlement_message_for_active_paid_subscription_with_no_credits():
@@ -527,7 +527,7 @@ def test_entitlement_message_for_unknown_entitlement_is_explicit():
     assert message is not None
     assert "could not verify" in message
     assert "account_api_timeout" in message
-    assert "Run `hermes model`" in message
+    assert "Run `tiyazo model`" in message
 
 
 def test_entitlement_message_for_account_missing():

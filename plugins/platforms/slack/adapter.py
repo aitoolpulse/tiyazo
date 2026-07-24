@@ -5042,7 +5042,7 @@ def interactive_setup() -> None:
             # new commands (e.g. /btw, /stop, ...) get registered in Slack.
             if prompt_yes_no(
                 "Regenerate the Slack app manifest with the latest command "
-                "list? (recommended after `hermes update`)",
+                "list? (recommended after `tiyazo update`)",
                 True,
             ):
                 _write_slack_manifest_and_instruct()

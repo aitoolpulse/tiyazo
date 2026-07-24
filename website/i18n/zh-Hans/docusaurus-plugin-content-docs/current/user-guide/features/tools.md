@@ -1,7 +1,7 @@
 ---
 sidebar_position: 1
 title: "工具与工具集"
-description: "Hermes Agent 工具概览——可用工具、工具集工作方式及终端后端"
+description: "Tiyazo Agent 工具概览——可用工具、工具集工作方式及终端后端"
 ---
 
 # 工具与工具集
@@ -21,10 +21,10 @@ Hermes 内置了丰富的工具注册表，涵盖网页搜索、浏览器自动�
 | 分类 | 示例 | 描述 |
 |----------|----------|-------------|
 | **Web** | `web_search`, `web_extract` | 搜索网页并提取页面内容。 |
-| **X 搜索** | `x_search` | 通过 xAI 内置的 `x_search` Responses 工具搜索 X（Twitter）帖子和话题——需要 xAI 凭据（SuperGrok OAuth 或 `XAI_API_KEY`）；默认关闭，可通过 `hermes tools` → 🐦 X (Twitter) Search 启用。 |
+| **X 搜索** | `x_search` | 通过 xAI 内置的 `x_search` Responses 工具搜索 X（Twitter）帖子和话题——需要 xAI 凭据（SuperGrok OAuth 或 `XAI_API_KEY`）；默认关闭，可通过 `tiyazo tools` → 🐦 X (Twitter) Search 启用。 |
 | **终端与文件** | `terminal`, `process`, `read_file`, `patch` | 执行命令并操作文件。 |
 | **浏览器** | `browser_navigate`, `browser_snapshot`, `browser_vision` | 支持文本和视觉的交互式浏览器自动化。 |
-| **媒体** | `vision_analyze`, `image_generate`, `video_generate`, `video_analyze`, `text_to_speech` | 多模态分析与生成。`video_generate` 和 `video_analyze` 需手动启用（通过 `hermes tools` 或 `--toolsets` 添加 `video_gen` / `video` 工具集）。 |
+| **媒体** | `vision_analyze`, `image_generate`, `video_generate`, `video_analyze`, `text_to_speech` | 多模态分析与生成。`video_generate` 和 `video_analyze` 需手动启用（通过 `tiyazo tools` 或 `--toolsets` 添加 `video_gen` / `video` 工具集）。 |
 | **Agent 编排** | `todo`, `clarify`, `execute_code`, `delegate_task` | 规划、澄清、代码执行及子 Agent 委托。 |
 | **记忆与召回** | `memory`, `session_search` | 持久化记忆与会话搜索。 |
 | **自动化与投递** | `cronjob`, `send_message` | 支持创建/列出/更新/暂停/恢复/运行/删除操作的定时任务，以及出站消息投递。 |
@@ -33,7 +33,7 @@ Hermes 内置了丰富的工具注册表，涵盖网页搜索、浏览器自动�
 如需查看由代码派生的权威注册表，请参阅 [内置工具参考](/reference/tools-reference) 和 [工具集参考](/reference/toolsets-reference)。
 
 :::tip Nous Tool Gateway
-付费 [Nous Portal](https://portal.nousresearch.com) 订阅者可通过 **[Tool Gateway](tool-gateway.md)** 使用网页搜索、图像生成、TTS 和浏览器自动化——无需单独配置 API 密钥。运行 `hermes model` 启用，或通过 `hermes tools` 配置各工具。
+付费 [Nous Portal](https://portal.nousresearch.com) 订阅者可通过 **[Tool Gateway](tool-gateway.md)** 使用网页搜索、图像生成、TTS 和浏览器自动化——无需单独配置 API 密钥。运行 `tiyazo model` 启用，或通过 `tiyazo tools` 配置各工具。
 :::
 
 ## 使用工具集
@@ -43,15 +43,15 @@ Hermes 内置了丰富的工具注册表，涵盖网页搜索、浏览器自动�
 hermes chat --toolsets "web,terminal"
 
 # 查看所有可用工具
-hermes tools
+tiyazo tools
 
 # 按平台交互式配置工具
-hermes tools
+tiyazo tools
 ```
 
 常用工具集包括 `web`、`search`、`terminal`、`file`、`browser`、`vision`、`image_gen`、`moa`、`skills`、`tts`、`todo`、`memory`、`session_search`、`cronjob`、`code_execution`、`delegation`、`clarify`、`homeassistant`、`messaging`、`spotify`、`discord`、`discord_admin`、`debugging` 和 `safe`。
 
-完整列表（包括 `hermes-cli`、`hermes-telegram` 等平台预设以及 `mcp-<server>` 等动态 MCP 工具集）请参阅 [工具集参考](/reference/toolsets-reference)。
+完整列表（包括 `tiyazo-cli`、`tiyazo-telegram` 等平台预设以及 `mcp-<server>` 等动态 MCP 工具集）请参阅 [工具集参考](/reference/toolsets-reference)。
 
 ## 终端后端
 
@@ -110,8 +110,8 @@ TERMINAL_SSH_KEY=~/.ssh/id_rsa
 apptainer build ~/python.sif docker://python:3.11-slim
 
 # 配置
-hermes config set terminal.backend singularity
-hermes config set terminal.singularity_image ~/python.sif
+tiyazo config set terminal.backend singularity
+tiyazo config set terminal.singularity_image ~/python.sif
 ```
 
 ### Modal（无服务器云）
@@ -119,7 +119,7 @@ hermes config set terminal.singularity_image ~/python.sif
 ```bash
 uv pip install modal
 modal setup
-hermes config set terminal.backend modal
+tiyazo config set terminal.backend modal
 ```
 
 ### 容器资源

@@ -93,19 +93,19 @@ to the specific keys the managed layer specifies.
 ## Seeing what's managed
 
 ```bash
-hermes config        # shows a header naming the managed source + the pinned keys
+tiyazo config        # shows a header naming the managed source + the pinned keys
 hermes doctor        # reports the resolved managed dir + pinned key counts
 ```
 
 If you try to change a managed value, Hermes refuses and names the source:
 
 ```bash
-$ hermes config set model.default my/model
+$ tiyazo config set model.default my/model
 Cannot set 'model.default': it is managed by your administrator
 (/etc/hermes/config.yaml) and cannot be changed.
 ```
 
-The same applies to managed secrets — `hermes config set` / setup will not write
+The same applies to managed secrets — `tiyazo config set` / setup will not write
 a user value for an env key pinned by the managed `.env`.
 
 ## Setting up a managed scope (administrators)

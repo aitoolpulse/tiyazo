@@ -22,7 +22,7 @@ ACP 适配器将 Hermes 的同步 `AIAgent` 封装为异步 JSON-RPC stdio 服�
 ## 启动流程
 
 ```text
-hermes acp / hermes-acp / python -m acp_adapter
+hermes acp / tiyazo-acp / python -m acp_adapter
   -> acp_adapter.entry.main()
   -> parse --version / --check / --setup before server startup
   -> load ~/.tiyazo/.env
@@ -31,7 +31,7 @@ hermes acp / hermes-acp / python -m acp_adapter
   -> acp.run_agent(agent, use_unstable_protocol=True)
 ```
 
-Zed ACP Registry 路径通过 `uvx --from 'tiyazo-agent[acp]==<version>' hermes-acp` 启动同一适配器，指向 `tiyazo-agent` PyPI 发布包。
+Zed ACP Registry 路径通过 `uvx --from 'tiyazo-agent[acp]==<version>' tiyazo-acp` 启动同一适配器，指向 `tiyazo-agent` PyPI 发布包。
 
 stdout 保留用于 ACP JSON-RPC 传输。人类可读的日志输出至 stderr。
 
@@ -116,7 +116,7 @@ asyncio.run_coroutine_threadsafe(...)
 ```text
 new_session(cwd)
   -> create SessionState
-  -> create AIAgent(platform="acp", enabled_toolsets=["hermes-acp"])
+  -> create AIAgent(platform="acp", enabled_toolsets=["tiyazo-acp"])
   -> bind task_id/session_id to cwd override
 
 prompt(..., session_id)
@@ -179,6 +179,6 @@ ACP 在 prompt 执行期间临时在终端工具上安装审批回调，执行�
 ## 相关文件
 
 - `tests/acp/` — ACP 测试套件
-- `toolsets.py` — `hermes-acp` toolset 定义
+- `toolsets.py` — `tiyazo-acp` toolset 定义
 - `tiyazo_cli/main.py` — `hermes acp` CLI 子命令
-- `pyproject.toml` — `[acp]` 可选依赖 + `hermes-acp` 脚本
+- `pyproject.toml` — `[acp]` 可选依赖 + `tiyazo-acp` 脚本

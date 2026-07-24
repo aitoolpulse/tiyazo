@@ -37,40 +37,40 @@ hermes [global-options] <command> [subcommand/options]
 | 命令 | 用途 |
 |---------|---------|
 | `hermes chat` | 与 agent 进行交互式或单次聊天。 |
-| `hermes model` | 交互式选择默认 provider 和模型。 |
-| `hermes fallback` | 管理主模型出错时依次尝试的 fallback provider。 |
-| `hermes gateway` | 运行或管理消息 gateway 服务。 |
+| `tiyazo model` | 交互式选择默认 provider 和模型。 |
+| `tiyazo fallback` | 管理主模型出错时依次尝试的 fallback provider。 |
+| `tiyazo gateway` | 运行或管理消息 gateway 服务。 |
 | `hermes proxy` | 本地 OpenAI 兼容代理，附加 OAuth provider 凭据。参见 [订阅代理](../user-guide/features/subscription-proxy.md)。 |
 | `hermes lsp` | 管理 Language Server Protocol 集成（为 write_file/patch 提供语义诊断）。 |
-| `hermes setup` | 全部或部分配置的交互式设置向导。 |
+| `tiyazo setup` | 全部或部分配置的交互式设置向导。 |
 | `hermes whatsapp` | 配置并配对 WhatsApp 桥接。 |
 | `hermes slack` | Slack 辅助工具（当前功能：生成将每条命令注册为原生斜杠命令的 app manifest）。 |
-| `hermes auth` | 管理凭据——添加、列出、删除、重置、设置策略。处理 Codex/Nous/Anthropic 的 OAuth 流程。 |
-| `hermes login` / `logout` | **已弃用** — 请改用 `hermes auth`。 |
-| `hermes status` | 显示 agent、auth 和平台状态。 |
-| `hermes cron` | 检查并触发 cron 调度器。 |
+| `tiyazo auth` | 管理凭据——添加、列出、删除、重置、设置策略。处理 Codex/Nous/Anthropic 的 OAuth 流程。 |
+| `hermes login` / `logout` | **已弃用** — 请改用 `tiyazo auth`。 |
+| `tiyazo status` | 显示 agent、auth 和平台状态。 |
+| `tiyazo cron` | 检查并触发 cron 调度器。 |
 | `hermes kanban` | 多 profile 协作看板（任务、链接、调度器）。 |
 | `hermes webhook` | 管理用于事件驱动激活的动态 webhook 订阅。 |
 | `hermes hooks` | 检查、审批或删除 `config.yaml` 中声明的 shell 脚本 hook。 |
 | `hermes doctor` | 诊断配置和依赖问题。 |
-| `hermes security audit` | 对 venv、plugin 依赖和固定 MCP 服务器进行按需供应链审计（OSV.dev）。 |
+| `tiyazo security audit` | 对 venv、plugin 依赖和固定 MCP 服务器进行按需供应链审计（OSV.dev）。 |
 | `hermes dump` | 可直接复制粘贴的设置摘要，用于支持/调试。 |
 | `hermes debug` | 调试工具——上传日志和系统信息以获取支持。 |
 | `hermes backup` | 将 Hermes 主目录备份为 zip 文件。 |
 | `hermes checkpoints` | 检查/修剪/清除 `~/.tiyazo/checkpoints/`（`/rollback` 使用的影子存储）。不带参数运行可查看状态概览。 |
 | `hermes import` | 从 zip 文件恢复 Hermes 备份。 |
 | `hermes logs` | 查看、跟踪和过滤 agent/gateway/错误日志文件。 |
-| `hermes config` | 显示、编辑、迁移和查询配置文件。 |
+| `tiyazo config` | 显示、编辑、迁移和查询配置文件。 |
 | `hermes pairing` | 审批或撤销消息配对码。 |
-| `hermes skills` | 浏览、安装、发布、审计和配置 skill。 |
+| `tiyazo skills` | 浏览、安装、发布、审计和配置 skill。 |
 | `hermes bundles` | 将多个 skill 归组到单个 `/<name>` 斜杠命令下。参见 [Skill Bundles](../user-guide/features/skills.md#skill-bundles)。 |
 | `hermes curator` | 后台 skill 维护——状态、运行、暂停、固定。参见 [Curator](../user-guide/features/curator.md)。 |
 | `hermes memory` | 配置外部 memory provider。当对应 provider 激活时，特定于 plugin 的子命令（如 `hermes honcho`）会自动注册。 |
 | `hermes acp` | 将 Hermes 作为 ACP 服务器运行，用于编辑器集成。 |
-| `hermes mcp` | 管理 MCP 服务器配置，并将 Hermes 作为 MCP 服务器运行。 |
-| `hermes plugins` | 管理 Hermes Agent plugin（安装、启用、禁用、删除）。 |
+| `tiyazo mcp` | 管理 MCP 服务器配置，并将 Hermes 作为 MCP 服务器运行。 |
+| `hermes plugins` | 管理 Tiyazo Agent plugin（安装、启用、禁用、删除）。 |
 | `hermes portal` | Nous Portal 状态、订阅链接和 Tool Gateway 路由。参见 [Tool Gateway](../user-guide/features/tool-gateway.md)。 |
-| `hermes tools` | 按平台配置已启用的工具。 |
+| `tiyazo tools` | 按平台配置已启用的工具。 |
 | `hermes computer-use` | 安装或检查 cua-driver 后端（macOS Computer Use）。 |
 | `hermes sessions` | 浏览、导出、修剪、重命名和删除会话。 |
 | `hermes insights` | 显示 token/费用/活动分析。 |
@@ -79,7 +79,7 @@ hermes [global-options] <command> [subcommand/options]
 | `hermes profile` | 管理 profile——多个隔离的 Hermes 实例。 |
 | `hermes completion` | 打印 shell 补全脚本（bash/zsh/fish）。 |
 | `hermes version` | 显示版本信息。 |
-| `hermes update` | 拉取最新代码并重新安装依赖。`--check` 预览而不安装；`--backup` 在拉取前对 `TIYAZO_HOME` 进行快照。 |
+| `tiyazo update` | 拉取最新代码并重新安装依赖。`--check` 预览而不安装；`--backup` 在拉取前对 `TIYAZO_HOME` 进行快照。 |
 | `hermes uninstall` | 从系统中删除 Hermes。 |
 
 ## `hermes chat`
@@ -149,12 +149,12 @@ HERMES_INFERENCE_MODEL=anthropic/claude-sonnet-4.6 hermes -z "…"
 
 相同的 agent、相同的工具、相同的 skill——只是剥离了所有交互式/装饰性层。如果你还需要在记录中包含工具输出，请改用 `hermes chat -q`；`-z` 专门用于"我只需要最终答案"的场景。
 
-## `hermes model`
+## `tiyazo model`
 
 交互式 provider + 模型选择器。**这是添加新 provider、设置 API 密钥和运行 OAuth 流程的命令。** 从终端运行——不要在活跃的 Hermes 聊天会话内部运行。
 
 ```bash
-hermes model
+tiyazo model
 ```
 
 在以下情况使用此命令：
@@ -165,12 +165,12 @@ hermes model
 - 配置自定义/自托管端点
 - 将新默认值保存到 config
 
-:::warning hermes model 与 /model——了解区别
-**`hermes model`**（从终端运行，在任何 Hermes 会话外部）是**完整的 provider 设置向导**。它可以添加新 provider、运行 OAuth 流程、提示输入 API 密钥并配置端点。
+:::warning tiyazo model 与 /model——了解区别
+**`tiyazo model`**（从终端运行，在任何 Hermes 会话外部）是**完整的 provider 设置向导**。它可以添加新 provider、运行 OAuth 流程、提示输入 API 密钥并配置端点。
 
 **`/model`**（在活跃的 Hermes 聊天会话中输入）只能**在已设置好的 provider 和模型之间切换**。它无法添加新 provider、运行 OAuth 或提示输入 API 密钥。
 
-**如果需要添加新 provider：** 先退出 Hermes 会话（`Ctrl+C` 或 `/quit`），然后从终端提示符运行 `hermes model`。
+**如果需要添加新 provider：** 先退出 Hermes 会话（`Ctrl+C` 或 `/quit`），然后从终端提示符运行 `tiyazo model`。
 :::
 
 ### `/model` 斜杠命令（会话中途）
@@ -194,15 +194,15 @@ hermes model
 ```
 
 :::info 如果我只看到 OpenRouter 模型怎么办？
-如果你只配置了 OpenRouter，`/model` 将只显示 OpenRouter 模型。要添加其他 provider（Anthropic、DeepSeek、Copilot 等），请退出会话并从终端运行 `hermes model`。
+如果你只配置了 OpenRouter，`/model` 将只显示 OpenRouter 模型。要添加其他 provider（Anthropic、DeepSeek、Copilot 等），请退出会话并从终端运行 `tiyazo model`。
 :::
 
 Provider 和 base URL 的更改会自动持久化到 `config.yaml`。从自定义端点切换走时，过时的 base URL 会被清除，以防止其泄漏到其他 provider。
 
-## `hermes gateway`
+## `tiyazo gateway`
 
 ```bash
-hermes gateway <subcommand>
+tiyazo gateway <subcommand>
 ```
 
 子命令：
@@ -223,11 +223,11 @@ hermes gateway <subcommand>
 
 | 选项 | 说明 |
 |--------|-------------|
-| `--all` | 在 `start` / `restart` / `stop` 时：对**每个 profile** 的 gateway 执行操作，而不仅限于活跃的 `TIYAZO_HOME`。当你并行运行多个 profile 并希望在 `hermes update` 后全部重启时很有用。 |
+| `--all` | 在 `start` / `restart` / `stop` 时：对**每个 profile** 的 gateway 执行操作，而不仅限于活跃的 `TIYAZO_HOME`。当你并行运行多个 profile 并希望在 `tiyazo update` 后全部重启时很有用。 |
 | `--no-supervise` | 在 `run` 时：在 s6-overlay Docker 镜像内部，跳过 s6 自动监管，退回到 pre-s6 前台语义——gateway 作为容器主进程运行，无自动重启。在 s6 镜像之外为空操作。等同于设置 `HERMES_GATEWAY_NO_SUPERVISE=1`。 |
 
 :::tip WSL 用户
-使用 `hermes gateway run` 而非 `hermes gateway start`——WSL 的 systemd 支持不稳定。用 tmux 包裹以保持持久运行：`tmux new -s hermes 'hermes gateway run'`。详见 [WSL FAQ](/reference/faq#wsl-gateway-keeps-disconnecting-or-hermes-gateway-start-fails)。
+使用 `tiyazo gateway run` 而非 `tiyazo gateway start`——WSL 的 systemd 支持不稳定。用 tmux 包裹以保持持久运行：`tmux new -s hermes 'tiyazo gateway run'`。详见 [WSL FAQ](/reference/faq#wsl-gateway-keeps-disconnecting-or-tiyazo-gateway-start-fails)。
 :::
 
 ## `hermes lsp`
@@ -251,10 +251,10 @@ hermes lsp <subcommand>
 
 完整指南、支持的语言和配置项，请参阅 [LSP — 语义诊断](/user-guide/features/lsp)。
 
-## `hermes setup`
+## `tiyazo setup`
 
 ```bash
-hermes setup [model|tts|terminal|gateway|tools|agent] [--non-interactive] [--reset] [--quick] [--reconfigure] [--portal]
+tiyazo setup [model|tts|terminal|gateway|tools|agent] [--non-interactive] [--reset] [--quick] [--reconfigure] [--portal]
 ```
 
 **首次运行：** 启动首次使用向导。
@@ -278,7 +278,7 @@ hermes setup [model|tts|terminal|gateway|tools|agent] [--non-interactive] [--res
 | `--quick` | 在已配置用户运行时：仅提示缺失或未设置的项目，跳过已配置的项目。 |
 | `--non-interactive` | 使用默认值/环境变量，不显示提示。 |
 | `--reset` | 在设置前将配置重置为默认值。 |
-| `--reconfigure` | 向后兼容别名——在已有安装上裸运行 `hermes setup` 现在默认执行此操作。 |
+| `--reconfigure` | 向后兼容别名——在已有安装上裸运行 `tiyazo setup` 现在默认执行此操作。 |
 | `--portal` | 一键 Nous Portal 设置：通过 OAuth 登录，将 Nous 设为推理 provider，并选择加入 [Tool Gateway](../user-guide/features/tool-gateway.md)。跳过向导其余部分。 |
 
 ## `hermes portal`
@@ -295,7 +295,7 @@ hermes portal [status|open|tools]
 | `open` | 在默认浏览器中打开 `portal.nousresearch.com/manage-subscription`。 |
 | `tools` | 列出每个 Tool Gateway 合作伙伴（Firecrawl、FAL、OpenAI TTS、Browser Use、Modal）及哪些通过 Nous 路由。 |
 
-关于 gateway 本身的配置，请参阅 [Tool Gateway](../user-guide/features/tool-gateway.md)。关于一键设置路径，请参阅上方的 `hermes setup --portal`。
+关于 gateway 本身的配置，请参阅 [Tool Gateway](../user-guide/features/tool-gateway.md)。关于一键设置路径，请参阅上方的 `tiyazo setup --portal`。
 
 ## `hermes whatsapp`
 
@@ -322,38 +322,38 @@ hermes slack manifest --slashes-only  # 仅输出 features.slash_commands 数组
 | `--description DESC` | 默认简介 | Slack app 目录中显示的机器人描述。 |
 | `--slashes-only` | 关闭 | 仅输出 `features.slash_commands`，用于合并到手动维护的 manifest 中。 |
 
-`hermes update` 后重新运行 `hermes slack manifest --write` 以获取新增命令。
+`tiyazo update` 后重新运行 `hermes slack manifest --write` 以获取新增命令。
 
 
 ## `hermes login` / `hermes logout` *（已弃用）*
 
 :::caution
-`hermes login` 已被移除。请使用 `hermes auth` 管理 OAuth 凭据，使用 `hermes model` 选择 provider，或使用 `hermes setup` 进行完整的交互式设置。
+`hermes login` 已被移除。请使用 `tiyazo auth` 管理 OAuth 凭据，使用 `tiyazo model` 选择 provider，或使用 `tiyazo setup` 进行完整的交互式设置。
 :::
 
-## `hermes auth`
+## `tiyazo auth`
 
 管理同一 provider 的密钥轮换凭据池。完整文档请参阅 [凭据池](/user-guide/features/credential-pools)。
 
 ```bash
-hermes auth                                              # 交互式向导
-hermes auth list                                         # 显示所有池
-hermes auth list openrouter                              # 显示特定 provider
-hermes auth add openrouter --api-key sk-or-v1-xxx        # 添加 API 密钥
-hermes auth add anthropic --type oauth                   # 添加 OAuth 凭据
-hermes auth remove openrouter 2                          # 按索引删除
-hermes auth reset openrouter                             # 清除冷却时间
-hermes auth status anthropic                             # 显示某 provider 的认证状态
-hermes auth logout anthropic                             # 登出并清除已存储的认证状态
-hermes auth spotify                                      # 通过 PKCE 将 Hermes 与 Spotify 认证
+tiyazo auth                                              # 交互式向导
+tiyazo auth list                                         # 显示所有池
+tiyazo auth list openrouter                              # 显示特定 provider
+tiyazo auth add openrouter --api-key sk-or-v1-xxx        # 添加 API 密钥
+tiyazo auth add anthropic --type oauth                   # 添加 OAuth 凭据
+tiyazo auth remove openrouter 2                          # 按索引删除
+tiyazo auth reset openrouter                             # 清除冷却时间
+tiyazo auth status anthropic                             # 显示某 provider 的认证状态
+tiyazo auth logout anthropic                             # 登出并清除已存储的认证状态
+tiyazo auth spotify                                      # 通过 PKCE 将 Hermes 与 Spotify 认证
 ```
 
 子命令：`add`、`list`、`remove`、`reset`、`status`、`logout`、`spotify`。不带子命令调用时，启动交互式管理向导。
 
-## `hermes status`
+## `tiyazo status`
 
 ```bash
-hermes status [--all] [--deep]
+tiyazo status [--all] [--deep]
 ```
 
 | 选项 | 说明 |
@@ -361,10 +361,10 @@ hermes status [--all] [--deep]
 | `--all` | 以可分享的脱敏格式显示所有详情。 |
 | `--deep` | 运行可能耗时更长的深度检查。 |
 
-## `hermes cron`
+## `tiyazo cron`
 
 ```bash
-hermes cron <list|create|edit|pause|resume|run|remove|status|tick>
+tiyazo cron <list|create|edit|pause|resume|run|remove|status|tick>
 ```
 
 | 子命令 | 说明 |
@@ -564,7 +564,7 @@ config_overrides:
 - 出现问题时快速进行健全性检查
 
 :::tip
-`hermes dump` 专为分享而设计。交互式诊断请使用 `hermes doctor`。可视化概览请使用 `hermes status`。
+`hermes dump` 专为分享而设计。交互式诊断请使用 `hermes doctor`。可视化概览请使用 `tiyazo status`。
 :::
 
 ## `hermes debug`
@@ -753,10 +753,10 @@ hermes logs --level WARNING --since 2h --session tg-12345
 
 Hermes 使用 Python 的 `RotatingFileHandler`。旧日志会自动轮转——查找 `agent.log.1`、`agent.log.2` 等。`hermes logs list` 子命令显示所有日志文件，包括已轮转的。
 
-## `hermes config`
+## `tiyazo config`
 
 ```bash
-hermes config <subcommand>
+tiyazo config <subcommand>
 ```
 
 子命令：
@@ -784,10 +784,10 @@ hermes pairing <list|approve|revoke|clear-pending>
 | `revoke <platform> <user-id>` | 撤销用户的访问权限。 |
 | `clear-pending` | 清除待处理的配对码。 |
 
-## `hermes skills`
+## `tiyazo skills`
 
 ```bash
-hermes skills <subcommand>
+tiyazo skills <subcommand>
 ```
 
 子命令：
@@ -812,21 +812,21 @@ hermes skills <subcommand>
 常用示例：
 
 ```bash
-hermes skills browse
-hermes skills browse --source official
-hermes skills search react --source skills-sh
-hermes skills search https://mintlify.com/docs --source well-known
-hermes skills inspect official/security/1password
-hermes skills inspect skills-sh/vercel-labs/json-render/json-render-react
-hermes skills install official/migration/openclaw-migration
-hermes skills install skills-sh/anthropics/skills/pdf --force
-hermes skills install https://sharethis.chat/SKILL.md                     # 直接 URL（含引用的支持文件）
-hermes skills install https://example.com/SKILL.md --name my-skill        # frontmatter 无名称时覆盖名称
-hermes skills check
-hermes skills update
-hermes skills config
-hermes skills reset google-workspace
-hermes skills reset google-workspace --restore --yes
+tiyazo skills browse
+tiyazo skills browse --source official
+tiyazo skills search react --source skills-sh
+tiyazo skills search https://mintlify.com/docs --source well-known
+tiyazo skills inspect official/security/1password
+tiyazo skills inspect skills-sh/vercel-labs/json-render/json-render-react
+tiyazo skills install official/migration/openclaw-migration
+tiyazo skills install skills-sh/anthropics/skills/pdf --force
+tiyazo skills install https://sharethis.chat/SKILL.md                     # 直接 URL（含引用的支持文件）
+tiyazo skills install https://example.com/SKILL.md --name my-skill        # frontmatter 无名称时覆盖名称
+tiyazo skills check
+tiyazo skills update
+tiyazo skills config
+tiyazo skills reset google-workspace
+tiyazo skills reset google-workspace --restore --yes
 ```
 
 注意：
@@ -899,14 +899,14 @@ Curator 是一个辅助模型后台任务，定期审查 agent 创建的 skill�
 | `prune` | 手动修剪 curator 通常会清理的 skill |
 | `list-archived` | 列出已归档的 skill（可通过 `restore` 恢复） |
 
-在全新安装时，第一次计划运行会延迟一个完整的 `interval_hours`（默认 7 天）——gateway 不会在 `hermes update` 后的第一次 tick 时立即执行 curator。使用 `hermes curator run --dry-run` 在此之前预览。
+在全新安装时，第一次计划运行会延迟一个完整的 `interval_hours`（默认 7 天）——gateway 不会在 `tiyazo update` 后的第一次 tick 时立即执行 curator。使用 `hermes curator run --dry-run` 在此之前预览。
 
 行为和配置请参阅 [Curator](../user-guide/features/curator.md)。
 
-## `hermes fallback`
+## `tiyazo fallback`
 
 ```bash
-hermes fallback <subcommand>
+tiyazo fallback <subcommand>
 ```
 
 管理 fallback provider 链。当主模型因速率限制、过载或连接错误而失败时，按顺序尝试 fallback provider。
@@ -914,7 +914,7 @@ hermes fallback <subcommand>
 | 子命令 | 说明 |
 |------------|-------------|
 | `list`（别名：`ls`） | 显示当前 fallback 链（不带子命令时的默认行为） |
-| `add` | 选择 provider + 模型（与 `hermes model` 相同的选择器）并追加到链末尾 |
+| `add` | 选择 provider + 模型（与 `tiyazo model` 相同的选择器）并追加到链末尾 |
 | `remove`（别名：`rm`） | 选择要从链中删除的条目 |
 | `clear` | 删除所有 fallback 条目 |
 
@@ -968,7 +968,7 @@ hermes acp
 相关入口：
 
 ```bash
-hermes-acp
+tiyazo-acp
 python -m acp_adapter
 ```
 
@@ -980,10 +980,10 @@ cd ~/.tiyazo/tiyazo-agent && uv pip install -e '.[acp]'
 
 参见 [ACP 编辑器集成](../user-guide/features/acp.md) 和 [ACP 内部原理](../developer-guide/acp-internals.md)。
 
-## `hermes mcp`
+## `tiyazo mcp`
 
 ```bash
-hermes mcp <subcommand>
+tiyazo mcp <subcommand>
 ```
 
 管理 MCP（Model Context Protocol）服务器配置，并将 Hermes 作为 MCP 服务器运行。
@@ -1029,10 +1029,10 @@ Provider plugin 选择保存到 `config.yaml`：
 
 参见 [Plugins](../user-guide/features/plugins.md) 和 [构建 Hermes Plugin](../developer-guide/plugins/index.md)。
 
-## `hermes tools`
+## `tiyazo tools`
 
 ```bash
-hermes tools [--summary]
+tiyazo tools [--summary]
 ```
 
 | 选项 | 说明 |
@@ -1055,9 +1055,9 @@ hermes computer-use <subcommand>
 | `install --upgrade` | 即使 cua-driver 已在 PATH 中也重新运行安装程序。上游脚本始终拉取最新版本，因此这会执行原地升级。 |
 | `status` | 打印 `cua-driver` 是否在 `$PATH` 中以及已安装的版本。 |
 
-`hermes computer-use install` 是安装 `computer_use` toolset 使用的 [cua-driver](https://github.com/trycua/cua) 二进制文件的稳定入口。它运行与首次启用 Computer Use 时 `hermes tools` 调用的相同上游安装程序，因此如果 toolset 切换未触发安装（例如在已配置用户的设置中），可以安全地用于重新运行安装。
+`hermes computer-use install` 是安装 `computer_use` toolset 使用的 [cua-driver](https://github.com/trycua/cua) 二进制文件的稳定入口。它运行与首次启用 Computer Use 时 `tiyazo tools` 调用的相同上游安装程序，因此如果 toolset 切换未触发安装（例如在已配置用户的设置中），可以安全地用于重新运行安装。
 
-`hermes update` 在更新结束时，如果 cua-driver 在 PATH 中，会自动重新运行上游安装程序，因此大多数用户不需要手动调用 `--upgrade`。当上游发布了你现在就想要的修复，而不想等待下次 Hermes 更新时，使用此选项。
+`tiyazo update` 在更新结束时，如果 cua-driver 在 PATH 中，会自动重新运行上游安装程序，因此大多数用户不需要手动调用 `--upgrade`。当上游发布了你现在就想要的修复，而不想等待下次 Hermes 更新时，使用此选项。
 
 ## `hermes sessions`
 
@@ -1222,10 +1222,10 @@ hermes completion zsh >> ~/.zshrc
 hermes completion fish > ~/.config/fish/completions/hermes.fish
 ```
 
-## `hermes update`
+## `tiyazo update`
 
 ```bash
-hermes update [--check] [--backup] [--restart-gateway]
+tiyazo update [--check] [--backup] [--restart-gateway]
 ```
 
 拉取最新的 `tiyazo-agent` 代码并在受管理的 venv 中重新安装依赖，然后重新运行安装后 hook（MCP 服务器、skill 同步、补全安装）。可在运行中的安装上安全执行。使用 `--check` 查看你的检出是否落后于 `origin/main`，而不安装。
@@ -1238,8 +1238,8 @@ hermes update [--check] [--backup] [--restart-gateway]
 
 附加行为：
 
-- **配对数据快照。** 即使 `--backup` 关闭，`hermes update` 也会在 `git pull` 前对 `~/.tiyazo/pairing/` 和 Feishu 评论规则进行轻量快照。如果拉取覆盖了你正在编辑的文件，可以用 `hermes backup restore --state pre-update` 回滚。
-- **旧版 `hermes.service` 警告。** 如果 Hermes 检测到预重命名的 `hermes.service` systemd 单元（而非当前的 `hermes-gateway.service`），会打印一次性迁移提示，帮助你避免循环重启问题。
+- **配对数据快照。** 即使 `--backup` 关闭，`tiyazo update` 也会在 `git pull` 前对 `~/.tiyazo/pairing/` 和 Feishu 评论规则进行轻量快照。如果拉取覆盖了你正在编辑的文件，可以用 `hermes backup restore --state pre-update` 回滚。
+- **旧版 `hermes.service` 警告。** 如果 Hermes 检测到预重命名的 `hermes.service` systemd 单元（而非当前的 `tiyazo-gateway.service`），会打印一次性迁移提示，帮助你避免循环重启问题。
 - **退出码。** 成功时为 `0`，拉取/安装/安装后错误时为 `1`，阻止 `git pull` 的意外工作树变更时为 `2`。
 
 ## 维护命令
@@ -1247,7 +1247,7 @@ hermes update [--check] [--backup] [--restart-gateway]
 | 命令 | 说明 |
 |---------|-------------|
 | `hermes version` | 打印版本信息。 |
-| `hermes update` | 拉取最新变更并重新安装依赖。 |
+| `tiyazo update` | 拉取最新变更并重新安装依赖。 |
 | `hermes uninstall [--full] [--yes]` | 删除 Hermes，可选择删除所有 config/数据。 |
 
 ## 另请参阅

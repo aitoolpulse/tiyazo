@@ -30,7 +30,7 @@ def test_agent_json_matches_official_registry_required_fields():
     assert FORBIDDEN_MANIFEST_KEYS.isdisjoint(data)
     assert data["id"] == "tiyazo-agent"
     assert re.fullmatch(r"[a-z][a-z0-9-]*", data["id"])
-    assert data["name"] == "Hermes Agent"
+    assert data["name"] == "Tiyazo Agent"
     assert data["description"]
     assert data["repository"] == "https://github.com/aitoolpulse/tiyazo"
     assert data["website"].startswith("https://tiyazo-agent.nousresearch.com/")
@@ -48,7 +48,7 @@ def test_agent_json_uses_uvx_distribution_without_local_command_fields():
     assert set(uvx) <= {"package", "args", "env"}
     assert "package" in uvx
     assert uvx["package"] == f"tiyazo-agent[acp]=={data['version']}"
-    assert uvx["args"] == ["hermes-acp"]
+    assert uvx["args"] == ["tiyazo-acp"]
     # Old command-shape fields must not leak back in.
     assert "type" not in data["distribution"]
     assert "command" not in data["distribution"]

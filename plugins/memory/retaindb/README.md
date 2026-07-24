@@ -15,7 +15,7 @@ hermes memory setup    # select "retaindb"
 
 Or manually:
 ```bash
-hermes config set memory.provider retaindb
+tiyazo config set memory.provider retaindb
 echo "RETAINDB_API_KEY=your-key" >> ~/.tiyazo/.env
 ```
 

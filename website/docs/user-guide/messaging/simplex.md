@@ -2,7 +2,7 @@
 
 [SimpleX Chat](https://simplex.chat/) is a private, decentralised messaging platform where users own their contacts and groups. Unlike other platforms, SimpleX assigns no persistent user IDs — every contact is identified by an opaque internal ID generated at connection time, which makes it one of the most private messengers available.
 
-> Run `hermes gateway setup` and pick **SimpleX** for a guided walk-through.
+> Run `tiyazo gateway setup` and pick **SimpleX** for a guided walk-through.
 
 ## Prerequisites
 
@@ -34,7 +34,7 @@ The daemon listens on WebSocket at `ws://127.0.0.1:5225` by default.
 ### Via setup wizard
 
 ```bash
-hermes gateway setup
+tiyazo gateway setup
 ```
 
 Select **SimpleX Chat** and follow the prompts.
@@ -83,7 +83,7 @@ SIMPLEX_GROUP_ALLOWED=*              # any group the bot is in
 ```
 
 Address groups by prefixing the chat ID with `group:`, e.g.
-`simplex:group:12` as a cron `deliver=` target or in a `hermes send` call.
+`simplex:group:12` as a cron `deliver=` target or in a `tiyazo send` call.
 
 ## Attachments
 
@@ -113,10 +113,10 @@ cronjob(
 )
 ```
 
-Or target a specific contact via the cron job's `deliver:` field, or from a shell script with the [`hermes send` CLI](/guides/pipe-script-output):
+Or target a specific contact via the cron job's `deliver:` field, or from a shell script with the [`tiyazo send` CLI](/guides/pipe-script-output):
 
 ```bash
-hermes send simplex:<contact-id> "Done!"
+tiyazo send simplex:<contact-id> "Done!"
 ```
 
 ## Privacy notes

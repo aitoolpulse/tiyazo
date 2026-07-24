@@ -26,7 +26,7 @@ be online at the same time. Common reasons:
 
 Every profile already gets its own per-platform LaunchAgent
 (`ai.hermes.gateway-<name>.plist`) or systemd user service
-(`hermes-gateway-<name>.service`). This guide adds the patterns for managing
+(`tiyazo-gateway-<name>.service`). This guide adds the patterns for managing
 them collectively.
 
 ## Quick start
@@ -85,8 +85,8 @@ Set the flag on the **default profile** (it owns the multiplexer) and restart
 its gateway:
 
 ```bash
-hermes config set gateway.multiplex_profiles true
-hermes gateway restart
+tiyazo config set gateway.multiplex_profiles true
+tiyazo gateway restart
 ```
 
 Equivalently, in the default profile's `~/.tiyazo/config.yaml`:
@@ -103,7 +103,7 @@ credentials, and routes each inbound message to the profile it belongs to. Each
 turn resolves the routed profile's config, skills, memory, SOUL, **and provider
 keys** — credentials are never shared across profiles.
 
-You do **not** run `hermes gateway start` for the secondary profiles — the
+You do **not** run `tiyazo gateway start` for the secondary profiles — the
 default gateway serves them. See the contract changes below.
 
 ### What changes when multiplexing is on
@@ -113,7 +113,7 @@ moment the flag is off.
 
 #### 1. Secondary profiles must not start their own gateway
 
-With a multiplexer running, a named-profile `hermes gateway start` / `run` is a
+With a multiplexer running, a named-profile `tiyazo gateway start` / `run` is a
 **hard error**, pointing you back at the multiplexer:
 
 ```
@@ -183,8 +183,8 @@ migration, no orphaned history.
 #### 5. One PID/lock and one status surface
 
 There is a single process-level PID and lock (the multiplexer, under the default
-home). `hermes status` reports the multiplexer and the profiles it serves;
-`hermes status -p <name>` slices to one profile. Each profile still writes its
+home). `tiyazo status` reports the multiplexer and the profiles it serves;
+`tiyazo status -p <name>` slices to one profile. Each profile still writes its
 own `runtime_status.json` under its own home, so existing per-profile readers
 keep working.
 
@@ -245,7 +245,7 @@ falls back to the default home.
 
 The CLI ships with single-profile lifecycle commands. To act across every
 profile, wrap them in a shell loop. Put the snippet below in
-`~/.local/bin/hermes-gateways` and `chmod +x` it:
+`~/.local/bin/tiyazo-gateways` and `chmod +x` it:
 
 ```sh
 #!/bin/sh
@@ -255,14 +255,14 @@ set -eu
 profiles="default coder personal-bot research"
 
 usage() {
-  echo "Usage: hermes-gateways {start|stop|restart|status|list}"
+  echo "Usage: tiyazo-gateways {start|stop|restart|status|list}"
 }
 
 run_for_profile() {
   profile="$1"
   action="$2"
   if [ "$profile" = "default" ]; then
-    hermes gateway "$action"
+    tiyazo gateway "$action"
   else
     hermes -p "$profile" gateway "$action"
   fi
@@ -277,7 +277,7 @@ case "$action" in
     done
     ;;
   list)
-    hermes gateway list
+    tiyazo gateway list
     ;;
   *)
     usage
@@ -289,15 +289,15 @@ esac
 Then:
 
 ```bash
-hermes-gateways start      # start every configured profile
-hermes-gateways stop       # stop every configured profile
-hermes-gateways restart    # restart all
-hermes-gateways status     # status across all
-hermes-gateways list       # delegates to `hermes gateway list`
+tiyazo-gateways start      # start every configured profile
+tiyazo-gateways stop       # stop every configured profile
+tiyazo-gateways restart    # restart all
+tiyazo-gateways status     # status across all
+tiyazo-gateways list       # delegates to `tiyazo gateway list`
 ```
 
 :::tip
-The `default` profile is targeted with `hermes gateway <action>` (no `-p`),
+The `default` profile is targeted with `tiyazo gateway <action>` (no `-p`),
 not `hermes -p default gateway <action>`. The wrapper above handles both forms.
 :::
 
@@ -327,10 +327,10 @@ never clash:
 | Platform | Path                                                              |
 | -------- | ----------------------------------------------------------------- |
 | macOS    | `~/Library/LaunchAgents/ai.hermes.gateway-<profile>.plist`        |
-| Linux    | `~/.config/systemd/user/hermes-gateway-<profile>.service`         |
+| Linux    | `~/.config/systemd/user/tiyazo-gateway-<profile>.service`         |
 
 The default profile keeps the historical names: `ai.hermes.gateway.plist` /
-`hermes-gateway.service`.
+`tiyazo-gateway.service`.
 
 ## Viewing logs
 
@@ -364,9 +364,9 @@ hermes logs --help              # filters, levels, JSON output
 
 ```bash
 hermes profile list             # profiles + model + gateway state
-hermes-gateways status          # full status across every profile
+tiyazo-gateways status          # full status across every profile
 launchctl list | grep hermes    # macOS — PIDs and labels
-systemctl --user list-units 'hermes-gateway-*'   # Linux — units
+systemctl --user list-units 'tiyazo-gateway-*'   # Linux — units
 ```
 
 ## Editing configuration
@@ -385,7 +385,7 @@ The default profile uses `~/.tiyazo/` directly with the same three files.
 Edit them with any editor or via the CLI:
 
 ```bash
-hermes config set model.model anthropic/claude-sonnet-4    # default profile
+tiyazo config set model.model anthropic/claude-sonnet-4    # default profile
 coder config set model.model openai/gpt-5                  # named profile
 ```
 
@@ -394,7 +394,7 @@ After editing `.env` or `config.yaml`, restart the affected gateway:
 ```bash
 coder gateway restart
 # or, for everything:
-hermes-gateways restart
+tiyazo-gateways restart
 ```
 
 ## Keeping the host awake
@@ -448,7 +448,7 @@ sudo loginctl enable-linger "$USER"
 ```
 
 After enabling lingering, your systemd user units (including
-`hermes-gateway-<profile>.service`) continue running across SSH disconnects
+`tiyazo-gateway-<profile>.service`) continue running across SSH disconnects
 and reboots.
 
 ## Token-conflict safety
@@ -466,12 +466,12 @@ grep -H 'TELEGRAM_BOT_TOKEN\|DISCORD_BOT_TOKEN' \
 
 ## Updating the code
 
-`hermes update` pulls the latest code once and syncs new bundled skills into
+`tiyazo update` pulls the latest code once and syncs new bundled skills into
 every profile:
 
 ```bash
-hermes update
-hermes-gateways restart
+tiyazo update
+tiyazo-gateways restart
 ```
 
 User-modified skills are never overwritten.
@@ -480,7 +480,7 @@ User-modified skills are never overwritten.
 
 ### "Could not find service in domain for user gui: 501"
 
-You ran `hermes gateway start` after a previous `hermes gateway stop`. The
+You ran `tiyazo gateway start` after a previous `tiyazo gateway stop`. The
 CLI's `stop` does a full `launchctl unload`, which removes the service from
 launchd's registry. The CLI catches this specific error on `start` and
 automatically re-loads the plist (`↻ launchd job was unloaded; reloading
@@ -506,7 +506,7 @@ launchctl unload ~/Library/LaunchAgents/ai.hermes.gateway-<profile>.plist
 launchctl load   ~/Library/LaunchAgents/ai.hermes.gateway-<profile>.plist
 
 # Linux
-systemctl --user restart hermes-gateway-<profile>.service
+systemctl --user restart tiyazo-gateway-<profile>.service
 ```
 
 ### Health check

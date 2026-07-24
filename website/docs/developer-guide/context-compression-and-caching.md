@@ -1,6 +1,6 @@
 # Context Compression and Caching
 
-Hermes Agent uses a dual compression system and Anthropic prompt caching to
+Tiyazo Agent uses a dual compression system and Anthropic prompt caching to
 manage context window usage efficiently across long conversations.
 
 Source files: `agent/context_engine.py` (ABC), `agent/context_compressor.py` (default engine),
@@ -124,13 +124,13 @@ gpt-5.5 on any other provider keeps your global `threshold`. To opt back down to
 the global value:
 
 ```bash
-hermes config set compression.codex_gpt55_autoraise false
+tiyazo config set compression.codex_gpt55_autoraise false
 ```
 
 To keep the 85% autoraise but hide only the one-time notice:
 
 ```bash
-hermes config set compression.codex_gpt55_autoraise_notice false
+tiyazo config set compression.codex_gpt55_autoraise_notice false
 ```
 
 ### Codex app-server thread compaction

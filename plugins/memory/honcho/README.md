@@ -24,7 +24,7 @@ next to the memory-provider dropdown.
 
 Or manually:
 ```bash
-hermes config set memory.provider honcho
+tiyazo config set memory.provider honcho
 echo "HONCHO_API_KEY=***" >> ~/.tiyazo/.env
 ```
 
@@ -64,7 +64,7 @@ generic dialectic prewarm is skipped so it cannot shadow the first user
 message.
 
 **Off by default** — the rewrite adds one auxiliary-model call per dialectic
-cycle (not per pass). Select a fast, inexpensive model under `hermes model`
+cycle (not per pass). Select a fast, inexpensive model under `tiyazo model`
 -> auxiliary models -> **Memory query rewrite**; its request timeout is
 `auxiliary.memory_query_rewrite.timeout` in config.yaml (default 8s). The
 task and module (`plugins/memory/query_rewrite.py`) are provider-agnostic —

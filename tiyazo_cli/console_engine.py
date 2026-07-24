@@ -89,7 +89,7 @@ def _strip_console_status_footer(text: str) -> str:
     prev = _strip_ansi(lines[-2]).strip()
     if not (
         prev.startswith("Run 'hermes doctor'")
-        and last.startswith("Run 'hermes setup'")
+        and last.startswith("Run 'tiyazo setup'")
     ):
         return text.rstrip()
 

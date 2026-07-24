@@ -1,7 +1,7 @@
 """Tests for hermes_bootstrap — Windows UTF-8 stdio shim.
 
 The bootstrap module is imported at the top of every Hermes entry point
-(hermes, tiyazo-agent, hermes-acp, gateway, batch_runner, cli.py).  It
+(hermes, tiyazo-agent, tiyazo-acp, gateway, batch_runner, cli.py).  It
 fixes Python's Windows UTF-8 defaults so print("café") doesn't crash and
 subprocess children inherit UTF-8 mode.
 
@@ -242,7 +242,7 @@ class TestEntryPointsImportBootstrap:
     ENTRY_POINTS = [
         "tiyazo_cli/main.py",   # hermes CLI (console_script)
         "run_agent.py",          # tiyazo-agent (console_script)
-        "acp_adapter/entry.py",  # hermes-acp (console_script)
+        "acp_adapter/entry.py",  # tiyazo-acp (console_script)
         "gateway/run.py",        # gateway
         "batch_runner.py",       # batch mode
         "cli.py",                # legacy direct-launch CLI
@@ -259,7 +259,7 @@ class TestEntryPointsImportBootstrap:
 
         Also lenient about a try/except wrapper around the import: entry
         points may guard the import against ``ModuleNotFoundError`` so a
-        half-finished ``hermes update`` (git-reset landed new code but
+        half-finished ``tiyazo update`` (git-reset landed new code but
         ``uv pip install -e .`` didn't finish re-registering
         ``hermes_bootstrap`` as a top-level module) leaves hermes
         recoverable instead of crashing on every invocation.  When the

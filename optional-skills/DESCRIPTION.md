@@ -6,10 +6,10 @@ These skills ship with the tiyazo-agent repository but are not copied to
 `~/.tiyazo/skills/` during setup. They are discoverable via the Skills Hub:
 
 ```bash
-hermes skills browse               # browse all skills, official shown first
-hermes skills browse --source official  # browse only official optional skills
-hermes skills search <query>       # finds optional skills labeled "official"
-hermes skills install <identifier> # copies to ~/.tiyazo/skills/ and activates
+tiyazo skills browse               # browse all skills, official shown first
+tiyazo skills browse --source official  # browse only official optional skills
+tiyazo skills search <query>       # finds optional skills labeled "official"
+tiyazo skills install <identifier> # copies to ~/.tiyazo/skills/ and activates
 ```
 
 ## Why optional?

@@ -3,7 +3,7 @@ name: blender-mcp
 description: Drive Blender via the catalog blender MCP, with bpy recipes.
 version: 2.1.0
 requires: Blender 3.0+ desktop instance (headless via xvfb-run)
-author: alireza78a + kshitijk4poor + Hermes Agent
+author: alireza78a + kshitijk4poor + Tiyazo Agent
 tags: [blender, 3d, animation, modeling, bpy, mcp]
 platforms: [linux, macos, windows]
 ---
@@ -26,7 +26,7 @@ connected.
 
 1. Install the MCP server from the Nous catalog (one-time):
 
-       hermes mcp install blender
+       tiyazo mcp install blender
 
    This configures the pinned `blender-mcp` stdio server with the curated
    tool set: `get_scene_info`, `get_object_info`, `get_viewport_screenshot`,
@@ -65,7 +65,7 @@ Deeper material lives in the reference files (load on demand):
 
 Optional asset-service tools (PolyHaven, Sketchfab, Hyper3D, Hunyuan3D) are
 disabled by default. If the user has enabled a service in the addon panel,
-opt into its tools with `hermes mcp configure blender`.
+opt into its tools with `tiyazo mcp configure blender`.
 
 ## Procedure
 
@@ -115,7 +115,7 @@ Render to file:
 ## Pitfalls
 
 - The blender MCP tools only exist if the server is installed and the session
-  started after install. If they're missing, run `hermes mcp install blender`
+  started after install. If they're missing, run `tiyazo mcp install blender`
   and start a new session.
 - The addon bridge must be (re)connected inside Blender each Blender session
   (N-panel > BlenderMCP > Connect). "Connection refused" from the tools means

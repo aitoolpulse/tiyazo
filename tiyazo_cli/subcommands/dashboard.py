@@ -71,7 +71,7 @@ def _add_server_runtime_args(parser) -> None:
     # because they exit before the server is started).  The server has no
     # service manager and no PID file, so these scan the process table for
     # `hermes dashboard` / `hermes serve` cmdlines and SIGTERM them directly —
-    # the same path `hermes update` uses to clean up stale servers.
+    # the same path `tiyazo update` uses to clean up stale servers.
     parser.add_argument(
         "--stop",
         action="store_true",
@@ -101,7 +101,7 @@ def build_dashboard_parser(
     dashboard_parser = subparsers.add_parser(
         "dashboard",
         help="Start the web UI dashboard",
-        description="Launch the Hermes Agent web dashboard for managing config, API keys, and sessions",
+        description="Launch the Tiyazo Agent web dashboard for managing config, API keys, and sessions",
     )
     _add_server_runtime_args(dashboard_parser)
     dashboard_parser.add_argument(
@@ -183,7 +183,7 @@ def build_dashboard_parser(
             "Register this install as a self-hosted dashboard with your Nous "
             "Portal account. Creates an OAuth client, writes "
             "HERMES_DASHBOARD_OAUTH_CLIENT_ID into ~/.tiyazo/.env, and prints "
-            "how to engage the login gate. Requires being logged in (hermes setup)."
+            "how to engage the login gate. Requires being logged in (tiyazo setup)."
         ),
     )
     dashboard_register_parser.add_argument(

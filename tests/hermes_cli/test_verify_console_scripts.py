@@ -22,7 +22,7 @@ def temp_pyproject(tmp_path, monkeypatch):
         [project.scripts]
         tiyazo = "tiyazo_cli.main:main"
         tiyazo-agent = "run_agent:main"
-        hermes-acp = "acp_adapter.entry:main"
+        tiyazo-acp = "acp_adapter.entry:main"
     """
         )
     )
@@ -41,7 +41,7 @@ def fake_scripts_dir(tmp_path):
 
 class TestVerifyConsoleScriptsInstalled:
     def test_no_action_when_all_shims_present(self, temp_pyproject, fake_scripts_dir):
-        for name in ("hermes", "tiyazo-agent", "hermes-acp"):
+        for name in ("hermes", "tiyazo-agent", "tiyazo-acp"):
             (fake_scripts_dir / f"{name}.exe").write_bytes(b"fake")
 
         with patch("tiyazo_cli.main._is_windows", return_value=True), \
@@ -57,7 +57,7 @@ class TestVerifyConsoleScriptsInstalled:
         self, temp_pyproject, fake_scripts_dir
     ):
         (fake_scripts_dir / "tiyazo-agent.exe").write_bytes(b"fake")
-        (fake_scripts_dir / "hermes-acp.exe").write_bytes(b"fake")
+        (fake_scripts_dir / "tiyazo-acp.exe").write_bytes(b"fake")
 
         with patch("tiyazo_cli.main._is_windows", return_value=True), \
              patch("tiyazo_cli.main._venv_scripts_dir", return_value=fake_scripts_dir), \
@@ -85,7 +85,7 @@ class TestVerifyConsoleScriptsInstalled:
         from tiyazo_cli.main import _load_console_script_names
 
         names = _load_console_script_names()
-        assert names == ["hermes", "tiyazo-agent", "hermes-acp"]
+        assert names == ["hermes", "tiyazo-agent", "tiyazo-acp"]
 
     def test_primary_install_success_still_verifies_scripts(self):
         import tiyazo_cli.main as main_mod
@@ -112,5 +112,5 @@ class TestVerifyConsoleScriptsInstalled:
         with patch("tiyazo_cli.main._is_windows", return_value=True):
             names = {path.name for path in main_mod._hermes_exe_shims(fake_scripts_dir)}
 
-        assert {"hermes.exe", "tiyazo-agent.exe", "hermes-acp.exe"} <= names
-        assert "hermes-gateway.exe" in names
+        assert {"hermes.exe", "tiyazo-agent.exe", "tiyazo-acp.exe"} <= names
+        assert "tiyazo-gateway.exe" in names

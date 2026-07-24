@@ -137,7 +137,7 @@ Slug 经过验证：小写字母数字 + 连字符 + 下划线，1-64 个字符�
 hermes kanban init
 
 # 2. 启动 gateway（托管内嵌调度器）
-hermes gateway start
+tiyazo gateway start
 
 # 3. 创建任务（你 —— 或编排器 agent 通过 kanban_create）
 hermes kanban create "research AI funding landscape" --assignee researcher
@@ -163,7 +163,7 @@ kanban:
   dispatch_interval_seconds: 60    # 默认
 ```
 
-通过 `HERMES_KANBAN_DISPATCH_IN_GATEWAY=0` 在运行时覆盖配置标志以进行调试。标准 gateway 监督适用：直接运行 `hermes gateway start`，或将 gateway 配置为 systemd 用户单元（参见 gateway 文档）。没有运行中的 gateway，`ready` 任务会保持原状，直到 gateway 启动 —— `hermes kanban create` 在创建时会对此发出警告。
+通过 `HERMES_KANBAN_DISPATCH_IN_GATEWAY=0` 在运行时覆盖配置标志以进行调试。标准 gateway 监督适用：直接运行 `tiyazo gateway start`，或将 gateway 配置为 systemd 用户单元（参见 gateway 文档）。没有运行中的 gateway，`ready` 任务会保持原状，直到 gateway 启动 —— `hermes kanban create` 在创建时会对此发出警告。
 
 将 `hermes kanban daemon` 作为单独进程运行已**弃用**；请使用 gateway。如果你确实无法运行 gateway（无头主机策略禁止长期运行的服务等），`--force` 逃生舱口在一个发布周期内保持旧的独立守护进程可用，但同时运行 gateway 内嵌调度器和针对同一 `kanban.db` 的独立守护进程会导致认领竞争，不受支持。
 
@@ -326,7 +326,7 @@ hermes kanban create "audit auth flow" \
 
 **从仪表盘**，在内联创建表单的 **skills** 字段中以逗号分隔输入 skill 名称。
 
-调度器为列出的每个 skill 发出一个 `--skills <name>` 标志，因此 worker 在自动注入的 kanban 指引之上加载了所有这些 skill。skill 名称必须与受让人配置文件上实际安装的 skill 匹配（运行 `hermes skills list` 查看可用内容）；没有运行时安装。
+调度器为列出的每个 skill 发出一个 `--skills <name>` 标志，因此 worker 在自动注入的 kanban 指引之上加载了所有这些 skill。skill 名称必须与受让人配置文件上实际安装的 skill 匹配（运行 `tiyazo skills list` 查看可用内容）；没有运行时安装。
 
 ### 编排器的行为方式
 
@@ -545,7 +545,7 @@ hermes kanban runs <id> [--json]                       # 尝试历史（每次�
 hermes kanban assignees [--json]                       # 磁盘上的配置文件 + 每受让人任务计数
 hermes kanban dispatch [--dry-run] [--max N]           # 单次扫描
         [--failure-limit N] [--json]
-hermes kanban daemon --force                           # 已弃用 —— 独立调度器（改用 `hermes gateway start`）
+hermes kanban daemon --force                           # 已弃用 —— 独立调度器（改用 `tiyazo gateway start`）
         [--failure-limit N] [--pidfile PATH] [-v]
 hermes kanban stats [--json]                           # 每状态 + 每受让人计数
 hermes kanban log <id> [--tail BYTES]                  # 来自 ~/.tiyazo/kanban/logs/ 的 worker 日志

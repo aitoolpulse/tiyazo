@@ -1,5 +1,5 @@
 """
-Baked-in build metadata for Hermes Agent.
+Baked-in build metadata for Tiyazo Agent.
 
 Source installs report their git revision live via ``git rev-parse`` (see
 ``tiyazo_cli/dump.py`` and ``tiyazo_cli/banner.py``).  That doesn't work inside

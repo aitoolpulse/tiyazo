@@ -1,14 +1,14 @@
 ---
-title: "Hermes Agent — Configure, extend, or contribute to Hermes Agent"
-sidebar_label: "Hermes Agent"
-description: "Configure, extend, or contribute to Hermes Agent"
+title: "Tiyazo Agent — Configure, extend, or contribute to Tiyazo Agent"
+sidebar_label: "Tiyazo Agent"
+description: "Configure, extend, or contribute to Tiyazo Agent"
 ---
 
 {/* This page is auto-generated from the skill's SKILL.md by website/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. */}
 
-# Hermes Agent
+# Tiyazo Agent
 
-Configure, extend, or contribute to Hermes Agent.
+Configure, extend, or contribute to Tiyazo Agent.
 
 ## Skill metadata
 
@@ -17,7 +17,7 @@ Configure, extend, or contribute to Hermes Agent.
 | Source | Bundled (installed by default) |
 | Path | `skills/autonomous-ai-agents/tiyazo-agent` |
 | Version | `2.1.0` |
-| Author | Hermes Agent + Teknium |
+| Author | Tiyazo Agent + Teknium |
 | License | MIT |
 | Platforms | linux, macos, windows |
 | Tags | `hermes`, `setup`, `configuration`, `multi-agent`, `spawning`, `cli`, `gateway`, `development` |
@@ -29,9 +29,9 @@ Configure, extend, or contribute to Hermes Agent.
 The following is the complete skill definition that Hermes loads when this skill is triggered. This is what the agent sees as instructions when the skill is active.
 :::
 
-# Hermes Agent
+# Tiyazo Agent
 
-Hermes Agent is an open-source AI agent framework by Nous Research that runs in your terminal, messaging platforms, and IDEs. It belongs to the same category as Claude Code (Anthropic), Codex (OpenAI), and OpenClaw — autonomous coding and task-execution agents that use tool calling to interact with your system. Hermes works with any LLM provider (OpenRouter, Anthropic, OpenAI, DeepSeek, local models, and 15+ others) and runs on Linux, macOS, and WSL.
+Tiyazo Agent is an open-source AI agent framework by Nous Research that runs in your terminal, messaging platforms, and IDEs. It belongs to the same category as Claude Code (Anthropic), Codex (OpenAI), and OpenClaw — autonomous coding and task-execution agents that use tool calling to interact with your system. Hermes works with any LLM provider (OpenRouter, Anthropic, OpenAI, DeepSeek, local models, and 15+ others) and runs on Linux, macOS, and WSL.
 
 What makes Hermes different:
 
@@ -44,7 +44,7 @@ What makes Hermes different:
 
 People use Hermes for software development, research, system administration, data analysis, content creation, home automation, and anything else that benefits from an AI agent with persistent context and full system access.
 
-**This skill helps you work with Hermes Agent effectively** — setting it up, configuring features, spawning additional agent instances, troubleshooting issues, finding the right commands and settings, and understanding how the system works when you need to extend or contribute to it.
+**This skill helps you work with Tiyazo Agent effectively** — setting it up, configuring features, spawning additional agent instances, troubleshooting issues, finding the right commands and settings, and understanding how the system works when you need to extend or contribute to it.
 
 **Docs:** https://tiyazo-agent.nousresearch.com/docs/
 
@@ -61,10 +61,10 @@ hermes
 hermes chat -q "What is the capital of France?"
 
 # Setup wizard
-hermes setup
+tiyazo setup
 
 # Change model/provider
-hermes model
+tiyazo model
 
 # Check health
 hermes doctor
@@ -108,68 +108,68 @@ hermes chat [flags]
 ### Configuration
 
 ```
-hermes setup [section]      Interactive wizard (model|terminal|gateway|tools|agent)
-hermes model                Interactive model/provider picker
-hermes config               View current config
-hermes config edit          Open config.yaml in $EDITOR
-hermes config set KEY VAL   Set a config value
-hermes config path          Print config.yaml path
-hermes config env-path      Print .env path
-hermes config check         Check for missing/outdated config
-hermes config migrate       Update config with new options
-hermes auth                 Interactive credential manager
-hermes auth add PROVIDER    Add OAuth or API-key credential (e.g. nous, openai-codex, qwen-oauth)
-hermes auth list            List stored credentials
-hermes auth remove PROVIDER Remove a stored credential
+tiyazo setup [section]      Interactive wizard (model|terminal|gateway|tools|agent)
+tiyazo model                Interactive model/provider picker
+tiyazo config               View current config
+tiyazo config edit          Open config.yaml in $EDITOR
+tiyazo config set KEY VAL   Set a config value
+tiyazo config path          Print config.yaml path
+tiyazo config env-path      Print .env path
+tiyazo config check         Check for missing/outdated config
+tiyazo config migrate       Update config with new options
+tiyazo auth                 Interactive credential manager
+tiyazo auth add PROVIDER    Add OAuth or API-key credential (e.g. nous, openai-codex, qwen-oauth)
+tiyazo auth list            List stored credentials
+tiyazo auth remove PROVIDER Remove a stored credential
 hermes doctor [--fix]       Check dependencies and config
-hermes status [--all]       Show component status
+tiyazo status [--all]       Show component status
 ```
 
 ### Tools & Skills
 
 ```
-hermes tools                Interactive tool enable/disable (curses UI)
-hermes tools list           Show all tools and status
-hermes tools enable NAME    Enable a toolset
-hermes tools disable NAME   Disable a toolset
+tiyazo tools                Interactive tool enable/disable (curses UI)
+tiyazo tools list           Show all tools and status
+tiyazo tools enable NAME    Enable a toolset
+tiyazo tools disable NAME   Disable a toolset
 
-hermes skills list          List installed skills
-hermes skills search QUERY  Search the skills hub
-hermes skills install ID    Install a skill (ID can be a hub identifier OR a direct https://…/SKILL.md URL; pass --name to override when frontmatter has no name)
-hermes skills inspect ID    Preview without installing
-hermes skills config        Enable/disable skills per platform
-hermes skills check         Check for updates
-hermes skills update        Update outdated skills
-hermes skills uninstall N   Remove a hub skill
-hermes skills publish PATH  Publish to registry
-hermes skills browse        Browse all available skills
-hermes skills tap add REPO  Add a GitHub repo as skill source
+tiyazo skills list          List installed skills
+tiyazo skills search QUERY  Search the skills hub
+tiyazo skills install ID    Install a skill (ID can be a hub identifier OR a direct https://…/SKILL.md URL; pass --name to override when frontmatter has no name)
+tiyazo skills inspect ID    Preview without installing
+tiyazo skills config        Enable/disable skills per platform
+tiyazo skills check         Check for updates
+tiyazo skills update        Update outdated skills
+tiyazo skills uninstall N   Remove a hub skill
+tiyazo skills publish PATH  Publish to registry
+tiyazo skills browse        Browse all available skills
+tiyazo skills tap add REPO  Add a GitHub repo as skill source
 ```
 
 ### MCP Servers
 
 ```
-hermes mcp serve            Run Hermes as an MCP server
-hermes mcp add NAME         Add an MCP server (--url or --command)
-hermes mcp remove NAME      Remove an MCP server
-hermes mcp list             List configured servers
-hermes mcp test NAME        Test connection
-hermes mcp configure NAME   Toggle tool selection
+tiyazo mcp serve            Run Hermes as an MCP server
+tiyazo mcp add NAME         Add an MCP server (--url or --command)
+tiyazo mcp remove NAME      Remove an MCP server
+tiyazo mcp list             List configured servers
+tiyazo mcp test NAME        Test connection
+tiyazo mcp configure NAME   Toggle tool selection
 ```
 
 How the built-in MCP client connects servers (stdio/HTTP), auto-discovers
 their tools, and exposes them as first-class tools, plus catalog install
-(`hermes mcp install <name>`): `skill_view(name="tiyazo-agent", file_path="references/native-mcp.md")`.
+(`tiyazo mcp install <name>`): `skill_view(name="tiyazo-agent", file_path="references/native-mcp.md")`.
 
 ### Gateway (Messaging Platforms)
 
 ```
-hermes gateway run          Start gateway foreground
-hermes gateway install      Install as background service
-hermes gateway start/stop   Control the service
-hermes gateway restart      Restart the service
-hermes gateway status       Check status
-hermes gateway setup        Configure platforms
+tiyazo gateway run          Start gateway foreground
+tiyazo gateway install      Install as background service
+tiyazo gateway start/stop   Control the service
+tiyazo gateway restart      Restart the service
+tiyazo gateway status       Check status
+tiyazo gateway setup        Configure platforms
 ```
 
 Supported platforms: Telegram, Discord, Slack, WhatsApp, Signal, Email, SMS, Matrix, Mattermost, Home Assistant, DingTalk, Feishu, WeCom, BlueBubbles (iMessage), Weixin (WeChat), API Server, Webhooks. Open WebUI connects via the API Server adapter.
@@ -191,13 +191,13 @@ hermes sessions stats       Session store statistics
 ### Cron Jobs
 
 ```
-hermes cron list            List jobs (--all for disabled)
-hermes cron create SCHED    Create: '30m', 'every 2h', '0 9 * * *'
-hermes cron edit ID         Edit schedule, prompt, delivery
-hermes cron pause/resume ID Control job state
-hermes cron run ID          Trigger on next tick
-hermes cron remove ID       Delete a job
-hermes cron status          Scheduler status
+tiyazo cron list            List jobs (--all for disabled)
+tiyazo cron create SCHED    Create: '30m', 'every 2h', '0 9 * * *'
+tiyazo cron edit ID         Edit schedule, prompt, delivery
+tiyazo cron pause/resume ID Control job state
+tiyazo cron run ID          Trigger on next tick
+tiyazo cron remove ID       Delete a job
+tiyazo cron status          Scheduler status
 ```
 
 ### Webhooks
@@ -229,17 +229,17 @@ hermes profile import FILE  Import from archive
 ### Credential Pools
 
 ```
-hermes auth add             Interactive credential wizard
-hermes auth list [PROVIDER] List pooled credentials
-hermes auth remove P INDEX  Remove by provider + index
-hermes auth reset PROVIDER  Clear exhaustion status
+tiyazo auth add             Interactive credential wizard
+tiyazo auth list [PROVIDER] List pooled credentials
+tiyazo auth remove P INDEX  Remove by provider + index
+tiyazo auth reset PROVIDER  Clear exhaustion status
 ```
 
 ### Other
 
 ```
 hermes insights [--days N]  Usage analytics
-hermes update               Update to latest version
+tiyazo update               Update to latest version
 hermes pairing list/approve/revoke  DM authorization
 hermes plugins list/install/remove  Plugin management
 hermes honcho setup/status  Honcho memory integration (requires honcho plugin)
@@ -372,7 +372,7 @@ Profiles use `~/.tiyazo/profiles/<name>/` with the same layout.
 
 ### Config Sections
 
-Edit with `hermes config edit` or `hermes config set section.key value`.
+Edit with `tiyazo config edit` or `tiyazo config set section.key value`.
 
 | Section | Key options |
 |---------|-------------|
@@ -392,14 +392,14 @@ Full config reference: https://tiyazo-agent.nousresearch.com/docs/user-guide/con
 
 ### Providers
 
-20+ providers supported. Set via `hermes model` or `hermes setup`.
+20+ providers supported. Set via `tiyazo model` or `tiyazo setup`.
 
 | Provider | Auth | Key env var |
 |----------|------|-------------|
 | OpenRouter | API key | `OPENROUTER_API_KEY` |
 | Anthropic | API key | `ANTHROPIC_API_KEY` |
-| Nous Portal | OAuth | `hermes auth` |
-| OpenAI Codex | OAuth | `hermes auth` |
+| Nous Portal | OAuth | `tiyazo auth` |
+| OpenAI Codex | OAuth | `tiyazo auth` |
 | GitHub Copilot | Token | `COPILOT_GITHUB_TOKEN` |
 | Google Gemini | API key | `GOOGLE_API_KEY` or `GEMINI_API_KEY` |
 | DeepSeek | API key | `DEEPSEEK_API_KEY` |
@@ -414,7 +414,7 @@ Full config reference: https://tiyazo-agent.nousresearch.com/docs/user-guide/con
 | Kilo Code | API key | `KILOCODE_API_KEY` |
 | OpenCode Zen | API key | `OPENCODE_ZEN_API_KEY` |
 | OpenCode Go | API key | `OPENCODE_GO_API_KEY` |
-| Qwen OAuth | OAuth | `hermes auth add qwen-oauth` |
+| Qwen OAuth | OAuth | `tiyazo auth add qwen-oauth` |
 | Custom endpoint | Config | `model.base_url` + `model.api_key` in config.yaml |
 | GitHub Copilot ACP | External | `COPILOT_CLI_PATH` or Copilot CLI |
 
@@ -422,7 +422,7 @@ Full provider docs: https://tiyazo-agent.nousresearch.com/docs/integrations/prov
 
 ### Toolsets
 
-Enable/disable via `hermes tools` (interactive) or `hermes tools enable/disable NAME`.
+Enable/disable via `tiyazo tools` (interactive) or `tiyazo tools enable/disable NAME`.
 
 | Toolset | What it provides |
 |---------|-----------------|
@@ -471,14 +471,14 @@ Common "why is Hermes doing X to my output / tool calls / commands?" toggles —
 Secret redaction is **on by default** — tool output (terminal stdout, `read_file`, web content, subagent summaries, etc.) is scanned for strings that look like API keys, tokens, and secrets before it enters the conversation context and logs. Leave it enabled for normal use:
 
 ```bash
-hermes config set security.redact_secrets true       # keep enabled globally
+tiyazo config set security.redact_secrets true       # keep enabled globally
 ```
 
 **Restart required.** `security.redact_secrets` is snapshotted at import time — toggling it mid-session (e.g. via `export HERMES_REDACT_SECRETS=false` from a tool call) will NOT take effect for the running process. Tell the user to change it in config from a terminal, then start a new session. This is deliberate — it prevents an LLM from flipping the toggle on itself mid-task.
 
 Disable only when you deliberately need raw credential-like strings for debugging or redactor development:
 ```bash
-hermes config set security.redact_secrets false
+tiyazo config set security.redact_secrets false
 ```
 
 ### PII redaction in gateway messages
@@ -486,8 +486,8 @@ hermes config set security.redact_secrets false
 Separate from secret redaction. When enabled, the gateway hashes user IDs and strips phone numbers from the session context before it reaches the model:
 
 ```bash
-hermes config set privacy.redact_pii true    # enable
-hermes config set privacy.redact_pii false   # disable (default)
+tiyazo config set privacy.redact_pii true    # enable
+tiyazo config set privacy.redact_pii false   # disable (default)
 ```
 
 ### Command approval prompts
@@ -499,8 +499,8 @@ By default (`approvals.mode: smart`), Hermes asks an auxiliary LLM to assess she
 - `off` — skip all approval prompts (equivalent to `--yolo`)
 
 ```bash
-hermes config set approvals.mode smart       # recommended middle ground
-hermes config set approvals.mode off         # bypass everything (not recommended)
+tiyazo config set approvals.mode smart       # recommended middle ground
+tiyazo config set approvals.mode off         # bypass everything (not recommended)
 ```
 
 Per-invocation bypass without changing config:
@@ -515,7 +515,7 @@ Some shell-hook integrations require explicit allowlisting before they fire. Man
 
 ### Disabling the web/browser/image-gen tools
 
-To keep the model away from network or media tools entirely, open `hermes tools` and toggle per-platform. Takes effect on next session (`/reset`). See the Tools & Skills section above.
+To keep the model away from network or media tools entirely, open `tiyazo tools` and toggle per-platform. Takes effect on next session (`/reset`). See the Tools & Skills section above.
 
 ---
 
@@ -661,7 +661,7 @@ Config: `delegation.*` in `config.yaml`.
 ### Cron (scheduled jobs)
 
 Durable scheduler — `cron/jobs.py` + `cron/scheduler.py`. Drive it via
-the `cronjob` tool, the `hermes cron` CLI (`list`, `add`, `edit`,
+the `cronjob` tool, the `tiyazo cron` CLI (`list`, `add`, `edit`,
 `pause`, `resume`, `run`, `remove`), or the `/cron` slash command.
 
 - **Schedules:** duration (`"30m"`, `"2h"`), "every" phrase
@@ -766,7 +766,7 @@ Ctrl+Enter?" This is how the Ctrl+Enter = c-j fact was established.
 
 **HTTP 400 "No models provided" on first run.** `config.yaml` was saved
 with a UTF-8 BOM (common when Windows apps write it). Re-save as UTF-8
-without BOM. `hermes config edit` writes without BOM; manual edits in
+without BOM. `tiyazo config edit` writes without BOM; manual edits in
 Notepad are the usual culprit.
 
 ### `execute_code` / Sandbox
@@ -829,15 +829,15 @@ and logs — avoids shell-escaping backslashes in bash.
 3. In gateway: `/restart`. In CLI: exit and relaunch.
 
 ### Tool not available
-1. `hermes tools` — check if toolset is enabled for your platform
+1. `tiyazo tools` — check if toolset is enabled for your platform
 2. Some tools need env vars (check `.env`)
 3. `/reset` after enabling tools
 
 ### Model/provider issues
 1. `hermes doctor` — check config and dependencies
-2. `hermes auth` — re-authenticate OAuth providers (or `hermes auth add <provider>`)
+2. `tiyazo auth` — re-authenticate OAuth providers (or `tiyazo auth add <provider>`)
 3. Check `.env` has the right API key
-4. **Copilot 403**: `gh auth login` tokens do NOT work for Copilot API. You must use the Copilot-specific OAuth device code flow via `hermes model` → GitHub Copilot.
+4. **Copilot 403**: `gh auth login` tokens do NOT work for Copilot API. You must use the Copilot-specific OAuth device code flow via `tiyazo model` → GitHub Copilot.
 
 ### Changes not taking effect
 - **Tools/skills:** `/reset` starts a new session with updated toolset
@@ -845,8 +845,8 @@ and logs — avoids shell-escaping backslashes in bash.
 - **Code changes:** Restart the CLI or gateway process
 
 ### Skills not showing
-1. `hermes skills list` — verify installed
-2. `hermes skills config` — check platform enablement
+1. `tiyazo skills list` — verify installed
+2. `tiyazo skills config` — check platform enablement
 3. Load explicitly: `/skill name` or `hermes -s name`
 
 ### Gateway issues
@@ -858,7 +858,7 @@ grep -i "failed to send\|error" ~/.tiyazo/logs/gateway.log | tail -20
 Common gateway problems:
 - **Gateway dies on SSH logout**: Enable linger: `sudo loginctl enable-linger $USER`
 - **Gateway dies on WSL2 close**: WSL2 requires `systemd=true` in `/etc/wsl.conf` for systemd services to work. Without it, gateway falls back to `nohup` (dies when session closes).
-- **Gateway crash loop**: Reset the failed state: `systemctl --user reset-failed hermes-gateway`
+- **Gateway crash loop**: Reset the failed state: `systemctl --user reset-failed tiyazo-gateway`
 
 ### Platform-specific issues
 - **Discord bot silent**: Must enable **Message Content Intent** in Bot → Privileged Gateway Intents.
@@ -868,8 +868,8 @@ Common gateway problems:
 ### Auxiliary models not working
 If `auxiliary` tasks (vision, compression, session_search) fail silently, the `auto` provider can't find a backend. Either set `OPENROUTER_API_KEY` or `GOOGLE_API_KEY`, or explicitly configure each auxiliary task's provider:
 ```bash
-hermes config set auxiliary.vision.provider <your_provider>
-hermes config set auxiliary.vision.model <model_name>
+tiyazo config set auxiliary.vision.provider <your_provider>
+tiyazo config set auxiliary.vision.model <model_name>
 ```
 
 ---
@@ -894,17 +894,17 @@ multi-source resolution chain (highest priority first):
 
 | Looking for... | Location |
 |----------------|----------|
-| Config options | `hermes config edit` or [Configuration docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/configuration) |
-| Available tools | `hermes tools list` or [Tools reference](https://tiyazo-agent.nousresearch.com/docs/reference/tools-reference) |
+| Config options | `tiyazo config edit` or [Configuration docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/configuration) |
+| Available tools | `tiyazo tools list` or [Tools reference](https://tiyazo-agent.nousresearch.com/docs/reference/tools-reference) |
 | Slash commands | `/help` in session or [Slash commands reference](https://tiyazo-agent.nousresearch.com/docs/reference/slash-commands) |
-| Skills catalog | `hermes skills browse` or [Skills catalog](https://tiyazo-agent.nousresearch.com/docs/reference/skills-catalog) |
-| Provider setup | `hermes model` or [Providers guide](https://tiyazo-agent.nousresearch.com/docs/integrations/providers) |
-| Platform setup | `hermes gateway setup` or [Messaging docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/messaging/) |
-| MCP servers | `hermes mcp list` or [MCP guide](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/mcp) |
+| Skills catalog | `tiyazo skills browse` or [Skills catalog](https://tiyazo-agent.nousresearch.com/docs/reference/skills-catalog) |
+| Provider setup | `tiyazo model` or [Providers guide](https://tiyazo-agent.nousresearch.com/docs/integrations/providers) |
+| Platform setup | `tiyazo gateway setup` or [Messaging docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/messaging/) |
+| MCP servers | `tiyazo mcp list` or [MCP guide](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/mcp) |
 | Profiles | `hermes profile list` or [Profiles docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/profiles) |
-| Cron jobs | `hermes cron list` or [Cron docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/cron) |
+| Cron jobs | `tiyazo cron list` or [Cron docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/cron) |
 | Memory | `hermes memory status` or [Memory docs](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/memory) |
-| Env variables | `hermes config env-path` or [Env vars reference](https://tiyazo-agent.nousresearch.com/docs/reference/environment-variables) |
+| Env variables | `tiyazo config env-path` or [Env vars reference](https://tiyazo-agent.nousresearch.com/docs/reference/environment-variables) |
 | CLI commands | `hermes --help` or [CLI reference](https://tiyazo-agent.nousresearch.com/docs/reference/cli-commands) |
 | Gateway logs | `~/.tiyazo/logs/gateway.log` |
 | Session files | `hermes sessions browse` (reads state.db) |

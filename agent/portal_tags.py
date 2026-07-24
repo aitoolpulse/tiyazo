@@ -3,13 +3,13 @@
 Every Hermes request that hits the Nous Portal — main agent loop, auxiliary
 client (compression / titles / vision / web_extract / session_search / etc.),
 and any future code path — must carry the same product-attribution tags so
-Nous can attribute usage to Hermes Agent and bucket it by client release.
+Nous can attribute usage to Tiyazo Agent and bucket it by client release.
 
 Tag shape (sent in OpenAI-compatible ``extra_body['tags']``):
 
     [
         "product=tiyazo-agent",
-        "client=hermes-client-v<__version__>",
+        "client=tiyazo-client-v<__version__>",
     ]
 
 The version is sourced live from ``tiyazo_cli.__version__`` so it auto-aligns
@@ -98,9 +98,9 @@ def _hermes_version() -> str:
 def tiyazo_client_tag() -> str:
     """Return the ``client=...`` tag for Nous Portal requests.
 
-    Format: ``client=hermes-client-v<MAJOR>.<MINOR>.<PATCH>``.
+    Format: ``client=tiyazo-client-v<MAJOR>.<MINOR>.<PATCH>``.
     """
-    return f"client=hermes-client-v{_hermes_version()}"
+    return f"client=tiyazo-client-v{_hermes_version()}"
 
 
 def conversation_tag(session_id: str) -> str:

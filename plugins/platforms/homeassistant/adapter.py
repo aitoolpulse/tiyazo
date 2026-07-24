@@ -403,7 +403,7 @@ class HomeAssistantAdapter(BasePlatformAdapter):
             "Content-Type": "application/json",
         }
         payload = {
-            "title": "Hermes Agent",
+            "title": "Tiyazo Agent",
             "message": content[:self.MAX_MESSAGE_LENGTH],
         }
 

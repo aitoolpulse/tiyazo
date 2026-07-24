@@ -158,8 +158,8 @@ def test_state_mismatch_is_rejected(fake_as, tmp_path):
 
 def test_source_tags_the_authorize_link(fake_as):
     endpoints = oauth_flow.resolve_endpoints()
-    url, _ = oauth_flow.begin_authorization(endpoints, source="hermes-cli")
-    assert "source=hermes-cli" in url
+    url, _ = oauth_flow.begin_authorization(endpoints, source="tiyazo-cli")
+    assert "source=tiyazo-cli" in url
     untagged, _ = oauth_flow.begin_authorization(endpoints)
     assert "source=" not in untagged
 
@@ -183,7 +183,7 @@ def test_grant_persists_default_client_id(tmp_path, fake_as, monkeypatch):
     oauth_flow.authorize_via_loopback(
         config_path=config_path,
         host="hermes",
-        source="hermes-cli",
+        source="tiyazo-cli",
         apply_config=False,
         open_url=lambda url: _browser_driver(url),
         timeout=10,
@@ -218,7 +218,7 @@ def test_cli_flow_stores_tokens_without_applying_config(tmp_path, fake_as):
     cred = oauth_flow.authorize_via_loopback(
         config_path=config_path,
         host="hermes",
-        source="hermes-cli",
+        source="tiyazo-cli",
         apply_config=False,
         open_url=lambda url: _browser_driver(url),
         timeout=10,

@@ -269,7 +269,7 @@ def has_azure_identity_credentials(scope: Optional[str] = None,
     Runs ``credential.get_token(scope)`` under a thread-based timeout so
     a slow token service can't hang the caller. Returns False on any
     error — never raises. Use for ``hermes doctor`` /
-    ``hermes auth status`` / wizard preflight.
+    ``tiyazo auth status`` / wizard preflight.
 
     ``allow_install``: when True (default) and ``azure-identity`` is not
     importable, the adapter triggers the standard lazy-install path

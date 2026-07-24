@@ -1,14 +1,14 @@
 ---
-title: "Hermes Agent — 配置、扩展或贡献 Hermes Agent"
-sidebar_label: "Hermes Agent"
-description: "配置、扩展或贡献 Hermes Agent"
+title: "Tiyazo Agent — 配置、扩展或贡献 Tiyazo Agent"
+sidebar_label: "Tiyazo Agent"
+description: "配置、扩展或贡献 Tiyazo Agent"
 ---
 
 {/* This page is auto-generated from the skill's SKILL.md by website/scripts/generate-skill-docs.py. Edit the source SKILL.md, not this page. */}
 
-# Hermes Agent
+# Tiyazo Agent
 
-配置、扩展或贡献 Hermes Agent。
+配置、扩展或贡献 Tiyazo Agent。
 
 ## Skill 元数据
 
@@ -17,7 +17,7 @@ description: "配置、扩展或贡献 Hermes Agent"
 | 来源 | 内置（默认安装） |
 | 路径 | `skills/autonomous-ai-agents/tiyazo-agent` |
 | 版本 | `2.1.0` |
-| 作者 | Hermes Agent + Teknium |
+| 作者 | Tiyazo Agent + Teknium |
 | 许可证 | MIT |
 | 平台 | linux, macos, windows |
 | 标签 | `hermes`, `setup`, `configuration`, `multi-agent`, `spawning`, `cli`, `gateway`, `development` |
@@ -29,9 +29,9 @@ description: "配置、扩展或贡献 Hermes Agent"
 以下是 Hermes 在触发此 skill 时加载的完整 skill 定义。这是 agent 在 skill 激活时看到的指令内容。
 :::
 
-# Hermes Agent
+# Tiyazo Agent
 
-Hermes Agent 是 Nous Research 开发的开源 AI agent 框架，可在终端、消息平台和 IDE 中运行。它与 Claude Code（Anthropic）、Codex（OpenAI）和 OpenClaw 同属一类——使用工具调用（tool calling）与系统交互的自主编码和任务执行 agent。Hermes 支持任意 LLM 提供商（OpenRouter、Anthropic、OpenAI、DeepSeek、本地模型及 15+ 其他提供商），可在 Linux、macOS 和 WSL 上运行。
+Tiyazo Agent 是 Nous Research 开发的开源 AI agent 框架，可在终端、消息平台和 IDE 中运行。它与 Claude Code（Anthropic）、Codex（OpenAI）和 OpenClaw 同属一类——使用工具调用（tool calling）与系统交互的自主编码和任务执行 agent。Hermes 支持任意 LLM 提供商（OpenRouter、Anthropic、OpenAI、DeepSeek、本地模型及 15+ 其他提供商），可在 Linux、macOS 和 WSL 上运行。
 
 Hermes 的差异化特性：
 
@@ -44,7 +44,7 @@ Hermes 的差异化特性：
 
 人们将 Hermes 用于软件开发、研究、系统管理、数据分析、内容创作、家庭自动化，以及任何受益于具有持久上下文和完整系统访问权限的 AI agent 的场景。
 
-**此 skill 帮助你高效使用 Hermes Agent** — 包括设置、配置功能、生成额外的 agent 实例、排查问题、找到正确的命令和设置，以及在需要扩展或贡献时理解系统的工作原理。
+**此 skill 帮助你高效使用 Tiyazo Agent** — 包括设置、配置功能、生成额外的 agent 实例、排查问题、找到正确的命令和设置，以及在需要扩展或贡献时理解系统的工作原理。
 
 **文档：** https://tiyazo-agent.nousresearch.com/docs/
 
@@ -61,10 +61,10 @@ hermes
 hermes chat -q "What is the capital of France?"
 
 # 设置向导
-hermes setup
+tiyazo setup
 
 # 更改模型/提供商
-hermes model
+tiyazo model
 
 # 健康检查
 hermes doctor
@@ -108,64 +108,64 @@ hermes chat [flags]
 ### 配置
 
 ```
-hermes setup [section]      Interactive wizard (model|terminal|gateway|tools|agent)
-hermes model                Interactive model/provider picker
-hermes config               View current config
-hermes config edit          Open config.yaml in $EDITOR
-hermes config set KEY VAL   Set a config value
-hermes config path          Print config.yaml path
-hermes config env-path      Print .env path
-hermes config check         Check for missing/outdated config
-hermes config migrate       Update config with new options
-hermes auth                 交互式凭据管理器
-hermes auth add PROVIDER    添加 OAuth 或 API key 凭据（例如 nous、openai-codex、qwen-oauth）
-hermes auth list            列出已存储的凭据
-hermes auth remove PROVIDER 移除已存储的凭据
+tiyazo setup [section]      Interactive wizard (model|terminal|gateway|tools|agent)
+tiyazo model                Interactive model/provider picker
+tiyazo config               View current config
+tiyazo config edit          Open config.yaml in $EDITOR
+tiyazo config set KEY VAL   Set a config value
+tiyazo config path          Print config.yaml path
+tiyazo config env-path      Print .env path
+tiyazo config check         Check for missing/outdated config
+tiyazo config migrate       Update config with new options
+tiyazo auth                 交互式凭据管理器
+tiyazo auth add PROVIDER    添加 OAuth 或 API key 凭据（例如 nous、openai-codex、qwen-oauth）
+tiyazo auth list            列出已存储的凭据
+tiyazo auth remove PROVIDER 移除已存储的凭据
 hermes doctor [--fix]       Check dependencies and config
-hermes status [--all]       Show component status
+tiyazo status [--all]       Show component status
 ```
 
 ### 工具与 Skill
 
 ```
-hermes tools                Interactive tool enable/disable (curses UI)
-hermes tools list           Show all tools and status
-hermes tools enable NAME    Enable a toolset
-hermes tools disable NAME   Disable a toolset
+tiyazo tools                Interactive tool enable/disable (curses UI)
+tiyazo tools list           Show all tools and status
+tiyazo tools enable NAME    Enable a toolset
+tiyazo tools disable NAME   Disable a toolset
 
-hermes skills list          List installed skills
-hermes skills search QUERY  Search the skills hub
-hermes skills install ID    Install a skill (ID can be a hub identifier OR a direct https://…/SKILL.md URL; pass --name to override when frontmatter has no name)
-hermes skills inspect ID    Preview without installing
-hermes skills config        Enable/disable skills per platform
-hermes skills check         Check for updates
-hermes skills update        Update outdated skills
-hermes skills uninstall N   Remove a hub skill
-hermes skills publish PATH  Publish to registry
-hermes skills browse        Browse all available skills
-hermes skills tap add REPO  Add a GitHub repo as skill source
+tiyazo skills list          List installed skills
+tiyazo skills search QUERY  Search the skills hub
+tiyazo skills install ID    Install a skill (ID can be a hub identifier OR a direct https://…/SKILL.md URL; pass --name to override when frontmatter has no name)
+tiyazo skills inspect ID    Preview without installing
+tiyazo skills config        Enable/disable skills per platform
+tiyazo skills check         Check for updates
+tiyazo skills update        Update outdated skills
+tiyazo skills uninstall N   Remove a hub skill
+tiyazo skills publish PATH  Publish to registry
+tiyazo skills browse        Browse all available skills
+tiyazo skills tap add REPO  Add a GitHub repo as skill source
 ```
 
 ### MCP 服务器
 
 ```
-hermes mcp serve            Run Hermes as an MCP server
-hermes mcp add NAME         Add an MCP server (--url or --command)
-hermes mcp remove NAME      Remove an MCP server
-hermes mcp list             List configured servers
-hermes mcp test NAME        Test connection
-hermes mcp configure NAME   Toggle tool selection
+tiyazo mcp serve            Run Hermes as an MCP server
+tiyazo mcp add NAME         Add an MCP server (--url or --command)
+tiyazo mcp remove NAME      Remove an MCP server
+tiyazo mcp list             List configured servers
+tiyazo mcp test NAME        Test connection
+tiyazo mcp configure NAME   Toggle tool selection
 ```
 
 ### Gateway（消息平台）
 
 ```
-hermes gateway run          Start gateway foreground
-hermes gateway install      Install as background service
-hermes gateway start/stop   Control the service
-hermes gateway restart      Restart the service
-hermes gateway status       Check status
-hermes gateway setup        Configure platforms
+tiyazo gateway run          Start gateway foreground
+tiyazo gateway install      Install as background service
+tiyazo gateway start/stop   Control the service
+tiyazo gateway restart      Restart the service
+tiyazo gateway status       Check status
+tiyazo gateway setup        Configure platforms
 ```
 
 支持的平台：Telegram、Discord、Slack、WhatsApp、Signal、Email、SMS、Matrix、Mattermost、Home Assistant、DingTalk、Feishu、WeCom、BlueBubbles（iMessage）、Weixin（WeChat）、API Server、Webhooks。Open WebUI 通过 API Server 适配器连接。
@@ -187,13 +187,13 @@ hermes sessions stats       Session store statistics
 ### Cron 任务
 
 ```
-hermes cron list            List jobs (--all for disabled)
-hermes cron create SCHED    Create: '30m', 'every 2h', '0 9 * * *'
-hermes cron edit ID         Edit schedule, prompt, delivery
-hermes cron pause/resume ID Control job state
-hermes cron run ID          Trigger on next tick
-hermes cron remove ID       Delete a job
-hermes cron status          Scheduler status
+tiyazo cron list            List jobs (--all for disabled)
+tiyazo cron create SCHED    Create: '30m', 'every 2h', '0 9 * * *'
+tiyazo cron edit ID         Edit schedule, prompt, delivery
+tiyazo cron pause/resume ID Control job state
+tiyazo cron run ID          Trigger on next tick
+tiyazo cron remove ID       Delete a job
+tiyazo cron status          Scheduler status
 ```
 
 ### Webhook
@@ -222,17 +222,17 @@ hermes profile import FILE  Import from archive
 ### 凭证池
 
 ```
-hermes auth add             Interactive credential wizard
-hermes auth list [PROVIDER] List pooled credentials
-hermes auth remove P INDEX  Remove by provider + index
-hermes auth reset PROVIDER  Clear exhaustion status
+tiyazo auth add             Interactive credential wizard
+tiyazo auth list [PROVIDER] List pooled credentials
+tiyazo auth remove P INDEX  Remove by provider + index
+tiyazo auth reset PROVIDER  Clear exhaustion status
 ```
 
 ### 其他
 
 ```
 hermes insights [--days N]  Usage analytics
-hermes update               Update to latest version
+tiyazo update               Update to latest version
 hermes pairing list/approve/revoke  DM authorization
 hermes plugins list/install/remove  Plugin management
 hermes honcho setup/status  Honcho memory integration (requires honcho plugin)
@@ -360,7 +360,7 @@ Profiles 使用 `~/.tiyazo/profiles/<name>/`，布局相同。
 
 ### 配置节
 
-使用 `hermes config edit` 或 `hermes config set section.key value` 编辑。
+使用 `tiyazo config edit` 或 `tiyazo config set section.key value` 编辑。
 
 | 节 | 键选项 |
 |---------|-------------|
@@ -380,14 +380,14 @@ Profiles 使用 `~/.tiyazo/profiles/<name>/`，布局相同。
 
 ### 提供商
 
-支持 20+ 个提供商。通过 `hermes model` 或 `hermes setup` 设置。
+支持 20+ 个提供商。通过 `tiyazo model` 或 `tiyazo setup` 设置。
 
 | 提供商 | 认证方式 | Key 环境变量 |
 |----------|------|-------------|
 | OpenRouter | API key | `OPENROUTER_API_KEY` |
 | Anthropic | API key | `ANTHROPIC_API_KEY` |
-| Nous Portal | OAuth | `hermes auth` |
-| OpenAI Codex | OAuth | `hermes auth` |
+| Nous Portal | OAuth | `tiyazo auth` |
+| OpenAI Codex | OAuth | `tiyazo auth` |
 | GitHub Copilot | Token | `COPILOT_GITHUB_TOKEN` |
 | Google Gemini | API key | `GOOGLE_API_KEY` 或 `GEMINI_API_KEY` |
 | DeepSeek | API key | `DEEPSEEK_API_KEY` |
@@ -402,7 +402,7 @@ Profiles 使用 `~/.tiyazo/profiles/<name>/`，布局相同。
 | Kilo Code | API key | `KILOCODE_API_KEY` |
 | OpenCode Zen | API key | `OPENCODE_ZEN_API_KEY` |
 | OpenCode Go | API key | `OPENCODE_GO_API_KEY` |
-| Qwen OAuth | OAuth | `hermes auth add qwen-oauth` |
+| Qwen OAuth | OAuth | `tiyazo auth add qwen-oauth` |
 | 自定义端点 | 配置 | `config.yaml` 中的 `model.base_url` + `model.api_key` |
 | GitHub Copilot ACP | 外部 | `COPILOT_CLI_PATH` 或 Copilot CLI |
 
@@ -410,7 +410,7 @@ Profiles 使用 `~/.tiyazo/profiles/<name>/`，布局相同。
 
 ### Toolset
 
-通过 `hermes tools`（交互式）或 `hermes tools enable/disable NAME` 启用/禁用。
+通过 `tiyazo tools`（交互式）或 `tiyazo tools enable/disable NAME` 启用/禁用。
 
 | Toolset | 提供的功能 |
 |---------|-----------------|
@@ -460,14 +460,14 @@ Profiles 使用 `~/.tiyazo/profiles/<name>/`，布局相同。
 密钥脱敏**默认关闭** — 工具输出（终端 stdout、`read_file`、网页内容、子 agent 摘要等）不经修改直接传递。如果用户希望 Hermes 在 API key、token 和密钥进入对话上下文和日志之前自动屏蔽它们：
 
 ```bash
-hermes config set security.redact_secrets true       # 全局启用
+tiyazo config set security.redact_secrets true       # 全局启用
 ```
 
-**需要重启。** `security.redact_secrets` 在导入时快照 — 在会话中途切换（例如通过工具调用执行 `export HERMES_REDACT_SECRETS=true`）对正在运行的进程**不会**生效。告知用户在终端运行 `hermes config set security.redact_secrets true`，然后启动新会话。这是有意为之——防止 LLM 在任务中途自行切换该开关。
+**需要重启。** `security.redact_secrets` 在导入时快照 — 在会话中途切换（例如通过工具调用执行 `export HERMES_REDACT_SECRETS=true`）对正在运行的进程**不会**生效。告知用户在终端运行 `tiyazo config set security.redact_secrets true`，然后启动新会话。这是有意为之——防止 LLM 在任务中途自行切换该开关。
 
 再次禁用：
 ```bash
-hermes config set security.redact_secrets false
+tiyazo config set security.redact_secrets false
 ```
 
 ### Gateway 消息中的 PII 脱敏
@@ -475,8 +475,8 @@ hermes config set security.redact_secrets false
 与密钥脱敏分开。启用后，gateway 在上下文到达模型之前对用户 ID 进行哈希处理并从会话上下文中去除电话号码：
 
 ```bash
-hermes config set privacy.redact_pii true    # 启用
-hermes config set privacy.redact_pii false   # 禁用（默认）
+tiyazo config set privacy.redact_pii true    # 启用
+tiyazo config set privacy.redact_pii false   # 禁用（默认）
 ```
 
 ### 命令审批提示
@@ -488,8 +488,8 @@ hermes config set privacy.redact_pii false   # 禁用（默认）
 - `off` — 跳过所有审批提示（等同于 `--yolo`）
 
 ```bash
-hermes config set approvals.mode smart       # 推荐的折中方案
-hermes config set approvals.mode off         # 绕过一切（不推荐）
+tiyazo config set approvals.mode smart       # 推荐的折中方案
+tiyazo config set approvals.mode off         # 绕过一切（不推荐）
 ```
 
 单次调用绕过（不更改配置）：
@@ -504,7 +504,7 @@ hermes config set approvals.mode off         # 绕过一切（不推荐）
 
 ### 禁用 web/browser/image-gen 工具
 
-要完全阻止模型访问网络或媒体工具，打开 `hermes tools` 并按平台切换。在下次会话（`/reset`）后生效。参见上方的工具与 Skill 部分。
+要完全阻止模型访问网络或媒体工具，打开 `tiyazo tools` 并按平台切换。在下次会话（`/reset`）后生效。参见上方的工具与 Skill 部分。
 
 ---
 
@@ -642,7 +642,7 @@ terminal(command="tmux new-session -d -s resumed 'hermes --resume 20260225_14305
 
 ### Cron（定时任务）
 
-持久化调度器——`cron/jobs.py` + `cron/scheduler.py`。通过 `cronjob` 工具、`hermes cron` CLI（`list`、`add`、`edit`、`pause`、`resume`、`run`、`remove`）或 `/cron` 斜杠命令驱动。
+持久化调度器——`cron/jobs.py` + `cron/scheduler.py`。通过 `cronjob` 工具、`tiyazo cron` CLI（`list`、`add`、`edit`、`pause`、`resume`、`run`、`remove`）或 `/cron` 斜杠命令驱动。
 
 - **调度格式：** 持续时间（`"30m"`、`"2h"`）、"every" 短语（`"every monday 9am"`）、5 字段 cron（`"0 9 * * *"`）或 ISO 时间戳。
 - **每任务选项：** `skills`、`model`/`provider` 覆盖、`script`（预运行数据收集；`no_agent=True` 使脚本成为整个任务）、`context_from`（将任务 A 的输出链接到任务 B）、`workdir`（在特定目录中运行，加载其 `AGENTS.md` / `CLAUDE.md`）、多平台投递。
@@ -689,7 +689,7 @@ mintty / git-bash 行为相同（Alt+Enter 全屏），除非你在选项 → �
 
 ### 配置/文件
 
-**首次运行时 HTTP 400 "No models provided"。** `config.yaml` 保存时带有 UTF-8 BOM（Windows 应用写入时常见）。重新保存为不带 BOM 的 UTF-8。`hermes config edit` 写入时不带 BOM；手动在记事本中编辑是常见原因。
+**首次运行时 HTTP 400 "No models provided"。** `config.yaml` 保存时带有 UTF-8 BOM（Windows 应用写入时常见）。重新保存为不带 BOM 的 UTF-8。`tiyazo config edit` 写入时不带 BOM；手动在记事本中编辑是常见原因。
 
 ### `execute_code` / 沙箱
 
@@ -731,15 +731,15 @@ export PYTHONPATH="$(pwd)"
 3. 在 gateway 中：`/restart`。在 CLI 中：退出并重新启动。
 
 ### 工具不可用
-1. `hermes tools` — 检查 toolset 是否为你的平台启用
+1. `tiyazo tools` — 检查 toolset 是否为你的平台启用
 2. 某些工具需要环境变量（检查 `.env`）
 3. 启用工具后执行 `/reset`
 
 ### 模型/提供商问题
 1. `hermes doctor` — 检查配置和依赖
-2. `hermes auth` — 重新认证 OAuth 提供商（或 `hermes auth add <provider>`）
+2. `tiyazo auth` — 重新认证 OAuth 提供商（或 `tiyazo auth add <provider>`）
 3. 检查 `.env` 中是否有正确的 API key
-4. **Copilot 403**：`gh auth login` 的 token **不适用于** Copilot API。必须通过 `hermes model` → GitHub Copilot 使用 Copilot 专用 OAuth 设备码流程。
+4. **Copilot 403**：`gh auth login` 的 token **不适用于** Copilot API。必须通过 `tiyazo model` → GitHub Copilot 使用 Copilot 专用 OAuth 设备码流程。
 
 ### 变更未生效
 - **工具/skill：** `/reset` 以更新后的 toolset 启动新会话
@@ -747,8 +747,8 @@ export PYTHONPATH="$(pwd)"
 - **代码变更：** 重启 CLI 或 gateway 进程
 
 ### Skill 未显示
-1. `hermes skills list` — 验证已安装
-2. `hermes skills config` — 检查平台启用状态
+1. `tiyazo skills list` — 验证已安装
+2. `tiyazo skills config` — 检查平台启用状态
 3. 显式加载：`/skill name` 或 `hermes -s name`
 
 ### Gateway 问题
@@ -760,7 +760,7 @@ grep -i "failed to send\|error" ~/.tiyazo/logs/gateway.log | tail -20
 常见 gateway 问题：
 - **SSH 注销后 gateway 停止**：启用 linger：`sudo loginctl enable-linger $USER`
 - **WSL2 关闭后 gateway 停止**：WSL2 需要 `/etc/wsl.conf` 中的 `systemd=true` 才能使 systemd 服务工作。没有它，gateway 回退到 `nohup`（会话关闭时停止）。
-- **Gateway 崩溃循环**：重置失败状态：`systemctl --user reset-failed hermes-gateway`
+- **Gateway 崩溃循环**：重置失败状态：`systemctl --user reset-failed tiyazo-gateway`
 
 ### 平台特定问题
 - **Discord bot 静默**：必须在 Bot → Privileged Gateway Intents 中启用 **Message Content Intent**。
@@ -770,8 +770,8 @@ grep -i "failed to send\|error" ~/.tiyazo/logs/gateway.log | tail -20
 ### 辅助模型不工作
 如果 `auxiliary` 任务（视觉、压缩）静默失败，`auto` 提供商找不到后端。请设置 `OPENROUTER_API_KEY` 或 `GOOGLE_API_KEY`，或显式配置每个辅助任务的提供商：
 ```bash
-hermes config set auxiliary.vision.provider <your_provider>
-hermes config set auxiliary.vision.model <model_name>
+tiyazo config set auxiliary.vision.provider <your_provider>
+tiyazo config set auxiliary.vision.model <model_name>
 ```
 
 ---
@@ -780,17 +780,17 @@ hermes config set auxiliary.vision.model <model_name>
 
 | 查找内容... | 位置 |
 |----------------|----------|
-| 配置选项 | `hermes config edit` 或[配置文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/configuration) |
-| 可用工具 | `hermes tools list` 或[工具参考](https://tiyazo-agent.nousresearch.com/docs/reference/tools-reference) |
+| 配置选项 | `tiyazo config edit` 或[配置文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/configuration) |
+| 可用工具 | `tiyazo tools list` 或[工具参考](https://tiyazo-agent.nousresearch.com/docs/reference/tools-reference) |
 | 斜杠命令 | 会话内 `/help` 或[斜杠命令参考](https://tiyazo-agent.nousresearch.com/docs/reference/slash-commands) |
-| Skill 目录 | `hermes skills browse` 或[Skill 目录](https://tiyazo-agent.nousresearch.com/docs/reference/skills-catalog) |
-| 提供商设置 | `hermes model` 或[提供商指南](https://tiyazo-agent.nousresearch.com/docs/integrations/providers) |
-| 平台设置 | `hermes gateway setup` 或[消息文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/messaging/) |
-| MCP 服务器 | `hermes mcp list` 或[MCP 指南](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/mcp) |
+| Skill 目录 | `tiyazo skills browse` 或[Skill 目录](https://tiyazo-agent.nousresearch.com/docs/reference/skills-catalog) |
+| 提供商设置 | `tiyazo model` 或[提供商指南](https://tiyazo-agent.nousresearch.com/docs/integrations/providers) |
+| 平台设置 | `tiyazo gateway setup` 或[消息文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/messaging/) |
+| MCP 服务器 | `tiyazo mcp list` 或[MCP 指南](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/mcp) |
 | Profiles | `hermes profile list` 或[Profiles 文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/profiles) |
-| Cron 任务 | `hermes cron list` 或[Cron 文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/cron) |
+| Cron 任务 | `tiyazo cron list` 或[Cron 文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/cron) |
 | 记忆 | `hermes memory status` 或[记忆文档](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/memory) |
-| 环境变量 | `hermes config env-path` 或[环境变量参考](https://tiyazo-agent.nousresearch.com/docs/reference/environment-variables) |
+| 环境变量 | `tiyazo config env-path` 或[环境变量参考](https://tiyazo-agent.nousresearch.com/docs/reference/environment-variables) |
 | CLI 命令 | `hermes --help` 或[CLI 参考](https://tiyazo-agent.nousresearch.com/docs/reference/cli-commands) |
 | Gateway 日志 | `~/.tiyazo/logs/gateway.log` |
 | 会话文件 | `~/.tiyazo/sessions/` 或 `hermes sessions browse` |

@@ -1,5 +1,5 @@
 """Tests for issue #26670 — concurrent hermes.exe detection and improved
-quarantine retry / reboot-deferred fallback during `hermes update` on Windows.
+quarantine retry / reboot-deferred fallback during `tiyazo update` on Windows.
 
 These tests force ``_is_windows`` to return ``True`` via patching so the
 Windows-specific code paths can be exercised on any host.
@@ -43,7 +43,7 @@ def _make_proc(pid: int, exe: str, name: str = "hermes.exe"):
 def test_detect_concurrent_returns_empty_when_no_other_processes(_winp, tmp_path):
     scripts_dir = tmp_path
     (scripts_dir / "hermes.exe").write_bytes(b"")
-    (scripts_dir / "hermes-gateway.exe").write_bytes(b"")
+    (scripts_dir / "tiyazo-gateway.exe").write_bytes(b"")
 
     fake_psutil = types.SimpleNamespace(process_iter=lambda attrs: iter([]))
     with patch.dict(sys.modules, {"psutil": fake_psutil}):

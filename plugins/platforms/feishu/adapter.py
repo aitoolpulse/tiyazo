@@ -5100,7 +5100,7 @@ class FeishuAdapter(BasePlatformAdapter):
 #
 # Device-code flow: user scans a QR code with Feishu/Lark mobile app and the
 # platform creates a fully configured bot application automatically.
-# Called by `hermes gateway setup` via _setup_feishu() in tiyazo_cli/gateway.py.
+# Called by `tiyazo gateway setup` via _setup_feishu() in tiyazo_cli/gateway.py.
 # =============================================================================
 
 

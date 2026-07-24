@@ -1,16 +1,16 @@
 ---
 sidebar_position: 1
-title: "通过 Nous Portal 运行 Hermes Agent"
+title: "通过 Nous Portal 运行 Tiyazo Agent"
 description: "完整操作指南：订阅、配置、切换模型、启用 gateway 工具并验证路由"
 ---
 
-# 通过 Nous Portal 运行 Hermes Agent
+# 通过 Nous Portal 运行 Tiyazo Agent
 
-本指南带你从头到尾完成在 [Nous Portal](https://portal.nousresearch.com) 订阅下运行 Hermes Agent 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [Nous Portal 集成页面](/integrations/nous-portal)。本页是操作步骤脚本。
+本指南带你从头到尾完成在 [Nous Portal](https://portal.nousresearch.com) 订阅下运行 Tiyazo Agent 的全过程——从注册账号到验证每个工具的路由是否正确。如果你只想了解 Portal 的概述及订阅内容，请参阅 [Nous Portal 集成页面](/integrations/nous-portal)。本页是操作步骤脚本。
 
 ## 前提条件
 
-- 已安装 Hermes Agent（[快速入门](/getting-started/quickstart)）
+- 已安装 Tiyazo Agent（[快速入门](/getting-started/quickstart)）
 - 在你正在配置的机器上有可用的浏览器（或 SSH 端口转发——参见 [OAuth over SSH](/guides/oauth-over-ssh)）
 - 约 5 分钟时间
 
@@ -25,7 +25,7 @@ description: "完整操作指南：订阅、配置、切换模型、启用 gatew
 ## 2. 运行一键配置
 
 ```bash
-hermes setup --portal
+tiyazo setup --portal
 ```
 
 这条命令会完成五件事：
@@ -45,11 +45,11 @@ OAuth 需要浏览器，但 loopback 回调运行在 Hermes 所在的机器上�
 ```bash
 # 方案 A：SSH 端口转发（推荐）
 ssh -N -L 8642:127.0.0.1:8642 user@remote-host    # 在本地终端执行
-hermes setup --portal                              # 在远程机器上执行，在本地浏览器中打开打印出的 URL
+tiyazo setup --portal                              # 在远程机器上执行，在本地浏览器中打开打印出的 URL
 
 # 方案 B：设备码登录（适用于 Cloud Shell、Codespaces、EC2 Instance Connect）
-hermes auth add nous --type oauth
-# 然后重新运行 `hermes setup --portal` 以连接 provider + gateway
+tiyazo auth add nous --type oauth
+# 然后重新运行 `tiyazo setup --portal` 以连接 provider + gateway
 ```
 
 完整操作说明（包括 ProxyJump 链、mosh/tmux 和 ControlMaster 注意事项）请参阅 [OAuth over SSH / 远程主机](/guides/oauth-over-ssh)。
@@ -88,14 +88,14 @@ hermes chat
 尝试一个同时调用模型和 Tool Gateway 的请求：
 
 ```
-Hey, search the web for "Hermes Agent release notes" and summarize the top 3 hits.
+Hey, search the web for "Tiyazo Agent release notes" and summarize the top 3 hits.
 ```
 
 你应该看到 Hermes 调用 `web_search`（通过 gateway 由 Firecrawl 提供支持）并返回摘要。如果搜索正常执行且响应内容合理，说明配置完成——Portal 已端到端连通。
 
 ## 5. 选择你实际需要的模型
 
-`hermes setup --portal` 会在设置过程中让你选择模型，但订阅的意义在于可以访问完整的模型目录——随时可在会话中使用 `/model` 切换：
+`tiyazo setup --portal` 会在设置过程中让你选择模型，但订阅的意义在于可以访问完整的模型目录——随时可在会话中使用 `/model` 切换：
 
 ```bash
 /model anthropic/claude-sonnet-4.6     # 最佳通用 agentic 模型
@@ -115,12 +115,12 @@ Hey, search the web for "Hermes Agent release notes" and summarize the top 3 hit
 
 ```bash
 # 在终端中，在任何会话之外执行
-hermes config set model.default anthropic/claude-sonnet-4.6
+tiyazo config set model.default anthropic/claude-sonnet-4.6
 ```
 
 ### 不要在 agent 任务中使用 Hermes-4
 
-Hermes-4-70B 和 Hermes-4-405B 在 Portal 上以大幅折扣提供，但它们是**对话/推理模型**，并非针对工具调用优化的模型。它们在多步骤 agent 循环中表现不佳。请通过[订阅代理](/user-guide/features/subscription-proxy)从非 agent 工具中将它们用于对话或研究工作。对于 Hermes Agent 本身，请坚持使用上述前沿 agentic 模型。
+Hermes-4-70B 和 Hermes-4-405B 在 Portal 上以大幅折扣提供，但它们是**对话/推理模型**，并非针对工具调用优化的模型。它们在多步骤 agent 循环中表现不佳。请通过[订阅代理](/user-guide/features/subscription-proxy)从非 agent 工具中将它们用于对话或研究工作。对于 Tiyazo Agent 本身，请坚持使用上述前沿 agentic 模型。
 
 Portal 的[信息页面](https://portal.nousresearch.com/info)也有此说明——这是 Nous 官方指导，并非仅代表 Hermes 一方的意见。
 
@@ -129,7 +129,7 @@ Portal 的[信息页面](https://portal.nousresearch.com/info)也有此说明—
 gateway 是按工具选择启用的，而非全部开启或全部关闭。如果你已有 Browserbase 账号并希望继续使用，同时将网页搜索和图像生成路由至 Nous，这是支持的：
 
 ```bash
-hermes tools
+tiyazo tools
 # → Web search       → "Nous Subscription"     （推荐）
 # → Image generation → "Nous Subscription"     （推荐）
 # → Browser          → "Browserbase"           （你自己的密钥）
@@ -149,7 +149,7 @@ hermes portal tools
 由于 Tool Gateway 包含 OpenAI TTS，无需单独的 OpenAI 密钥即可使用[语音模式](/user-guide/features/voice-mode)：
 
 ```bash
-hermes setup voice
+tiyazo setup voice
 # → 为 TTS 选择 "Nous Subscription"
 # → 选择语音转文字后端（本地 faster-whisper 免费，无需配置）
 ```
@@ -161,7 +161,7 @@ hermes setup voice
 Portal 订阅对 [cron 定时任务](/user-guide/features/cron)和[批处理](/user-guide/features/batch-processing)的支持方式与交互式对话相同——OAuth refresh token 会自动复用。无需额外配置，直接安排 cron 任务，费用将计入你的订阅。
 
 ```bash
-hermes cron add "Daily AI news summary" "every day at 9am" \
+tiyazo cron add "Daily AI news summary" "every day at 9am" \
   "Search the web for top AI news and summarize the 5 most important stories"
 ```
 
@@ -175,7 +175,7 @@ hermes cron add "Daily AI news summary" "every day at 9am" \
 
 ## 故障排查
 
-### 运行 `hermes setup --portal` 后，`hermes portal info` 显示"not logged in"
+### 运行 `tiyazo setup --portal` 后，`hermes portal info` 显示"not logged in"
 
 OAuth 流程未完成。重新运行：
 
@@ -190,13 +190,13 @@ hermes portal
 本地配置发生了偏移。OAuth 成功，但 `model.provider` 仍指向其他 provider。修复方法：
 
 ```bash
-hermes config set model.provider nous
+tiyazo config set model.provider nous
 ```
 
 或以交互方式：
 
 ```bash
-hermes model
+tiyazo model
 # 选择 Nous Portal
 ```
 
@@ -207,7 +207,7 @@ hermes model
 按工具的配置覆盖了 gateway 设置。运行：
 
 ```bash
-hermes tools
+tiyazo tools
 # 对需要通过 gateway 路由的工具选择 "Nous Subscription"
 ```
 
@@ -218,7 +218,7 @@ hermes tools
 你的 Portal refresh token 已失效（密码更改、手动撤销、会话过期）。该 token 现已在本地被隔离，以防 Hermes 无限重试。重新登录即可：
 
 ```bash
-hermes auth add nous
+tiyazo auth add nous
 ```
 
 成功重新登录后，隔离状态会自动解除。
@@ -245,7 +245,7 @@ Portal 目录镜像了 OpenRouter 的模型列表（300+ 个）。如果某个�
 ### 想要撤销并重新开始
 
 ```bash
-hermes auth logout nous       # 清除本地 refresh token
+tiyazo auth logout nous       # 清除本地 refresh token
 # 然后重新运行 setup，或在 Portal 网页界面取消订阅
 ```
 

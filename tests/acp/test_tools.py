@@ -454,18 +454,18 @@ class TestBuildToolComplete:
         result = build_tool_complete(
             "tc-skill-manage",
             "skill_manage",
-            '{"success":true,"message":"Patched references/hermes-acp-zed-rendering.md in skill \'tiyazo-agent-operations\' (1 replacement)."}',
+            '{"success":true,"message":"Patched references/tiyazo-acp-zed-rendering.md in skill \'tiyazo-agent-operations\' (1 replacement)."}',
             function_args={
                 "action": "patch",
                 "name": "tiyazo-agent-operations",
-                "file_path": "references/hermes-acp-zed-rendering.md",
+                "file_path": "references/tiyazo-acp-zed-rendering.md",
             },
         )
         text = result.content[0].content.text
         assert "**✅ Skill updated**" in text
         assert "`patch`" in text
         assert "`tiyazo-agent-operations`" in text
-        assert "references/hermes-acp-zed-rendering.md" in text
+        assert "references/tiyazo-acp-zed-rendering.md" in text
         assert "{\"success\"" not in text
         assert result.raw_output is None
 

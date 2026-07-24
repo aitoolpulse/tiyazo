@@ -1,10 +1,10 @@
 <p align="center">
-  <img src="assets/banner.png" alt="Hermes Agent" width="100%">
+  <img src="assets/banner.png" alt="Tiyazo Agent" width="100%">
 </p>
 
-# Hermes Agent ☤
+# Tiyazo Agent ☤
 <p align="center">
-  <a href="https://tiyazo-agent.nousresearch.com/">Hermes Agent</a> | <a href="https://tiyazo-agent.nousresearch.com/">Hermes Desktop</a>
+  <a href="https://tiyazo-agent.nousresearch.com/">Tiyazo Agent</a> | <a href="https://tiyazo-agent.nousresearch.com/">Hermes Desktop</a>
 </p>
 <p align="center">
   <a href="https://tiyazo-agent.nousresearch.com/docs/"><img src="https://img.shields.io/badge/Docs-hermes--agent.nousresearch.com-FFD700?style=for-the-badge" alt="Documentation"></a>
@@ -18,7 +18,7 @@
 
 **The self-improving AI agent built by [Nous Research](https://nousresearch.com).** It's the only agent with a built-in learning loop — it creates skills from experience, improves them during use, nudges itself to persist knowledge, searches its own past conversations, and builds a deepening model of who you are across sessions. Run it on a $5 VPS, a GPU cluster, or serverless infrastructure that costs nearly nothing when idle. It's not tied to your laptop — talk to it from Telegram while it works on a cloud VM.
 
-Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://tiyazo-agent.nousresearch.com/docs/integrations/providers). Switch with `hermes model` — no code changes, no lock-in.
+Use any model you want — [Nous Portal](https://portal.nousresearch.com), OpenRouter, OpenAI, your own endpoint, and [many others](https://tiyazo-agent.nousresearch.com/docs/integrations/providers). Switch with `tiyazo model` — no code changes, no lock-in.
 
 <table>
 <tr><td><b>A real terminal interface</b></td><td>Full TUI with multiline editing, slash-command autocomplete, conversation history, interrupt-and-redirect, and streaming tool output.</td></tr>
@@ -106,14 +106,14 @@ For more context, see the upstream Astral reports: [astral-sh/uv#13553](https://
 
 ```bash
 hermes              # Interactive CLI — start a conversation
-hermes model        # Choose your LLM provider and model
-hermes tools        # Configure which tools are enabled
-hermes config set   # Set individual config values
-hermes config get   # Print individual config values
-hermes gateway      # Start the messaging gateway (Telegram, Discord, etc.)
-hermes setup        # Run the full setup wizard (configures everything at once)
+tiyazo model        # Choose your LLM provider and model
+tiyazo tools        # Configure which tools are enabled
+tiyazo config set   # Set individual config values
+tiyazo config get   # Print individual config values
+tiyazo gateway      # Start the messaging gateway (Telegram, Discord, etc.)
+tiyazo setup        # Run the full setup wizard (configures everything at once)
 hermes claw migrate # Migrate from OpenClaw (if coming from OpenClaw)
-hermes update       # Update to the latest version
+tiyazo update       # Update to the latest version
 hermes doctor       # Diagnose any issues
 ```
 
@@ -131,7 +131,7 @@ Hermes works with whatever provider you want — that's not changing. But if you
 One command from a fresh install:
 
 ```bash
-hermes setup --portal
+tiyazo setup --portal
 ```
 
 That logs you in via OAuth, sets Nous as your provider, and turns on the Tool Gateway. Check what's wired up any time with `hermes portal info`. Full details on the [Tool Gateway docs page](https://tiyazo-agent.nousresearch.com/docs/user-guide/features/tool-gateway).
@@ -146,7 +146,7 @@ Hermes has two entry points: start the terminal UI with `hermes`, or run the gat
 
 | Action                         | CLI                                           | Messaging platforms                                                              |
 | ------------------------------ | --------------------------------------------- | -------------------------------------------------------------------------------- |
-| Start chatting                 | `hermes`                                      | Run `hermes gateway setup` + `hermes gateway start`, then send the bot a message |
+| Start chatting                 | `hermes`                                      | Run `tiyazo gateway setup` + `tiyazo gateway start`, then send the bot a message |
 | Start fresh conversation       | `/new` or `/reset`                            | `/new` or `/reset`                                                               |
 | Change model                   | `/model [provider:model]`                     | `/model [provider:model]`                                                        |
 | Set a personality              | `/personality [name]`                         | `/personality [name]`                                                            |
@@ -188,7 +188,7 @@ All documentation lives at **[tiyazo-agent.nousresearch.com/docs](https://tiyazo
 
 If you're coming from OpenClaw, Hermes can automatically import your settings, memories, skills, and API keys.
 
-**During first-time setup:** The setup wizard (`hermes setup`) automatically detects `~/.openclaw` and offers to migrate before configuration begins.
+**During first-time setup:** The setup wizard (`tiyazo setup`) automatically detects `~/.openclaw` and offers to migrate before configuration begins.
 
 **Anytime after install:**
 
@@ -220,7 +220,7 @@ We welcome contributions! See the [Contributing Guide](https://tiyazo-agent.nous
 
 Quick start for contributors — use the standard installer, then work from the
 full git checkout it creates at `$TIYAZO_HOME/tiyazo-agent` (usually
-`~/.tiyazo/tiyazo-agent`). This matches the layout used by `hermes update`, the
+`~/.tiyazo/tiyazo-agent`). This matches the layout used by `tiyazo update`, the
 managed venv, lazy dependencies, gateway, and docs tooling.
 
 ```bash
@@ -253,7 +253,7 @@ scripts/run_tests.sh
 - 📚 [Skills Hub](https://agentskills.io)
 - 🐛 [Issues](https://github.com/aitoolpulse/tiyazo/issues)
 - 🔌 [computer-use-linux](https://github.com/avifenesh/computer-use-linux) — Linux desktop-control MCP server for Hermes and other MCP hosts, with AT-SPI accessibility trees, Wayland/X11 input, screenshots, and compositor window targeting.
-- 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run Hermes Agent and OpenClaw on the same WeChat account.
+- 🔌 [HermesClaw](https://github.com/AaronWong1999/hermesclaw) — Community WeChat bridge: Run Tiyazo Agent and OpenClaw on the same WeChat account.
 
 ---
 

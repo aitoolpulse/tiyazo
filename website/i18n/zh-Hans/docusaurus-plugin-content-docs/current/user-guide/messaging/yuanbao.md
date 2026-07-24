@@ -1,7 +1,7 @@
 ---
 sidebar_position: 16
 title: "Yuanbao"
-description: "通过 WebSocket gateway 将 Hermes Agent 连接到元宝企业消息平台"
+description: "通过 WebSocket gateway 将 Tiyazo Agent 连接到元宝企业消息平台"
 ---
 
 # Yuanbao
@@ -38,7 +38,7 @@ pip install websockets httpx aiofiles
 配置元宝最简便的方式是通过交互式向导：
 
 ```bash
-hermes gateway setup
+tiyazo gateway setup
 ```
 
 在提示时选择 **Yuanbao**。向导将：
@@ -79,7 +79,7 @@ YUANBAO_ALLOWED_USERS=user_account_1,user_account_2
 ### 4. 启动 Gateway
 
 ```bash
-hermes gateway
+tiyazo gateway
 ```
 
 适配器将连接到元宝 WebSocket gateway，使用 HMAC 签名进行认证，并开始处理消息。
@@ -302,7 +302,7 @@ platforms:
 启用 debug 日志以排查连接问题：
 
 ```bash
-HERMES_LOG_LEVEL=debug hermes gateway
+HERMES_LOG_LEVEL=debug tiyazo gateway
 ```
 
 ## 与其他功能集成

@@ -1,17 +1,17 @@
 ---
 sidebar_position: 1
 title: "Nous Portal"
-description: "一个订阅，300+ 前沿模型，以及 Tool Gateway —— 运行 Hermes Agent 的推荐方式"
+description: "一个订阅，300+ 前沿模型，以及 Tool Gateway —— 运行 Tiyazo Agent 的推荐方式"
 ---
 
 # Nous Portal
 
-[Nous Portal](https://portal.nousresearch.com) 是 Nous Research 的统一订阅网关，也是**运行 Hermes Agent 的推荐方式**。一次 OAuth 登录，即可替代原本需要手动配置的各模型厂商独立账号、API 密钥和计费关系。
+[Nous Portal](https://portal.nousresearch.com) 是 Nous Research 的统一订阅网关，也是**运行 Tiyazo Agent 的推荐方式**。一次 OAuth 登录，即可替代原本需要手动配置的各模型厂商独立账号、API 密钥和计费关系。
 
 如果你只有时间配置一件事，就配置这个。最快路径：
 
 ```bash
-hermes setup --portal
+tiyazo setup --portal
 ```
 
 这条命令会完成 Portal OAuth 认证，让你选择一个 Nous 模型，在 `config.yaml` 中将 Nous 设为推理提供商，并开启 Tool Gateway。完成后即可立即运行 `hermes chat`。
@@ -42,7 +42,7 @@ Portal 代理了来自整个生态系统的精选 agentic 模型目录——统�
 
 ### Nous Tool Gateway
 
-同一订阅还解锁了 [Tool Gateway](/user-guide/features/tool-gateway)，将 Hermes Agent 的工具调用路由至 Nous 托管的基础设施。五个后端，一次登录：
+同一订阅还解锁了 [Tool Gateway](/user-guide/features/tool-gateway)，将 Tiyazo Agent 的工具调用路由至 Nous 托管的基础设施。五个后端，一次登录：
 
 | 工具 | 合作方 | 功能说明 |
 |------|---------|--------------|
@@ -68,7 +68,7 @@ Portal 代理了来自整个生态系统的精选 agentic 模型目录——统�
 
 Nous Research 自家的 **Hermes 4** 系列（Hermes-4-70B、Hermes-4-405B）通过 Portal 提供，享有大幅折扣。这些是**前沿混合推理对话模型**——在数学、科学、指令遵循、schema 遵从、角色扮演和长文写作方面表现出色。
 
-但**不建议在 Hermes Agent 内部使用它们**。Hermes 4 针对对话和推理进行了调优，而非 agent 所依赖的高频工具调用循环。请将它们用于研究工作流，或通过[订阅代理](/user-guide/features/subscription-proxy)从其他工具调用——但在 agent 场景下，请从目录中选择前沿 agentic 模型：
+但**不建议在 Tiyazo Agent 内部使用它们**。Hermes 4 针对对话和推理进行了调优，而非 agent 所依赖的高频工具调用循环。请将它们用于研究工作流，或通过[订阅代理](/user-guide/features/subscription-proxy)从其他工具调用——但在 agent 场景下，请从目录中选择前沿 agentic 模型：
 
 ```bash
 /model anthropic/claude-sonnet-4.6     # 最佳通用 agentic 模型
@@ -84,7 +84,7 @@ Portal 自身的[模型信息页](https://portal.nousresearch.com/info)也有相
 ### 全新安装——一条命令
 
 ```bash
-hermes setup --portal
+tiyazo setup --portal
 ```
 
 一次性完成全部配置：
@@ -103,12 +103,12 @@ hermes setup --portal
 如果你已经配置了 OpenRouter、Anthropic 或其他提供商，想在此基础上添加 Portal：
 
 ```bash
-hermes model
+tiyazo model
 # 从提供商列表中选择 "Nous Portal"
 # 浏览器打开，登录，完成
 ```
 
-你现有的提供商配置保持不变。可以在会话中途用 `/model` 切换，或在会话间用 `hermes model` 切换——Portal 成为你的可用提供商之一，而非唯一选项。
+你现有的提供商配置保持不变。可以在会话中途用 `/model` 切换，或在会话间用 `tiyazo model` 切换——Portal 成为你的可用提供商之一，而非唯一选项。
 
 ### 无头环境 / SSH / 远程配置
 
@@ -129,7 +129,7 @@ hermes portal tools      # 详细的 Tool Gateway 目录及每个工具的路由
 hermes portal open       # 在浏览器中打开订阅管理页面
 ```
 
-`hermes portal`（不带子命令）是 `hermes auth add nous --type oauth` 的易记别名——它会登录、让你选择 Nous 模型、把 Nous 设为推理服务商，并提供 Tool Gateway 启用选项（与 `hermes setup --portal` 等价，与首次快速设置走的是同一套 Nous 流程）。
+`hermes portal`（不带子命令）是 `tiyazo auth add nous --type oauth` 的易记别名——它会登录、让你选择 Nous 模型、把 Nous 设为推理服务商，并提供 Tool Gateway 启用选项（与 `tiyazo setup --portal` 等价，与首次快速设置走的是同一套 Nous 流程）。
 
 `hermes portal info` 给出高层概览：
 
@@ -169,15 +169,15 @@ hermes portal open       # 在浏览器中打开订阅管理页面
 在会话外（完整配置向导，适合添加新提供商时使用）：
 
 ```bash
-hermes model
+tiyazo model
 ```
 
 ### 将 gateway 与自有后端混用
 
-如果你已有 Browserbase 账号并希望继续使用，同时通过 Nous 路由网页搜索和图像生成，这是支持的。使用 `hermes tools` 为每个工具单独选择后端：
+如果你已有 Browserbase 账号并希望继续使用，同时通过 Nous 路由网页搜索和图像生成，这是支持的。使用 `tiyazo tools` 为每个工具单独选择后端：
 
 ```bash
-hermes tools
+tiyazo tools
 # → 网页搜索       → "Nous Subscription"
 # → 图像生成       → "Nous Subscription"
 # → 浏览器         → "Browserbase"（你的现有密钥）
@@ -195,7 +195,7 @@ Tool Gateway 是按工具单独选择启用的，而非全部或全不。完整�
 
 ## 配置参考
 
-运行 `hermes setup --portal` 后，`~/.tiyazo/config.yaml` 将如下所示：
+运行 `tiyazo setup --portal` 后，`~/.tiyazo/config.yaml` 将如下所示：
 
 ```yaml
 model:
@@ -226,7 +226,7 @@ OAuth refresh token 单独存储在 `~/.tiyazo/auth.json`（不在 `config.yaml`
 
 Hermes 在每次推理调用时从存储的 Portal refresh token 生成短期 JWT，而非复用长期 API 密钥。令牌生命周期完全自动管理——刷新、生成、在瞬时 401 时重试——你无需关心这些细节。
 
-如果 Portal 使 refresh token 失效（修改密码、手动撤销、会话过期），失效的 refresh token 会被**本地隔离**，Hermes 停止重放该令牌，你不会看到一连串相同的 401 错误。下一次调用会显示清晰的"需要重新认证"提示。运行 `hermes auth add nous` 重新登录；隔离状态在下次成功登录时自动清除。
+如果 Portal 使 refresh token 失效（修改密码、手动撤销、会话过期），失效的 refresh token 会被**本地隔离**，Hermes 停止重放该令牌，你不会看到一连串相同的 401 错误。下一次调用会显示清晰的"需要重新认证"提示。运行 `tiyazo auth add nous` 重新登录；隔离状态在下次成功登录时自动清除。
 
 ## 故障排查
 
@@ -238,11 +238,11 @@ Hermes 在每次推理调用时从存储的 Portal refresh token 生成短期 JW
 hermes portal
 ```
 
-或使用 `hermes model` 重新选择 Nous Portal。
+或使用 `tiyazo model` 重新选择 Nous Portal。
 
 ### 会话中途收到"需要重新认证"提示
 
-你的 Portal refresh token 已失效（修改密码、手动撤销或会话过期）。运行 `hermes auth add nous`，下一次请求将使用新凭证。旧令牌的隔离状态在成功重新登录后自动清除。
+你的 Portal refresh token 已失效（修改密码、手动撤销或会话过期）。运行 `tiyazo auth add nous`，下一次请求将使用新凭证。旧令牌的隔离状态在成功重新登录后自动清除。
 
 ### 想使用 Portal 未暴露的特定提供商模型
 
@@ -256,7 +256,7 @@ Portal 通过 OpenRouter 代理，因此 OpenRouter 支持的所有模型通常�
 
 ### 账单未出现在我的 Portal 账号中
 
-先检查 `hermes portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using Nous as inference provider`），说明本地配置已偏离。运行 `hermes model`，选择 Nous Portal，下一次请求将通过你的订阅路由。
+先检查 `hermes portal info`——如果显示你正在使用其他提供商（`Model: currently openrouter` 而非 `using Nous as inference provider`），说明本地配置已偏离。运行 `tiyazo model`，选择 Nous Portal，下一次请求将通过你的订阅路由。
 
 ## 另请参阅
 

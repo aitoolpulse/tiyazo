@@ -463,15 +463,15 @@ class TestDisabledToolsetsPlatformBundle:
     must not remove core tools from other enabled toolsets."""
 
     def test_disabling_platform_bundle_preserves_core_tools(self):
-        """Disabling hermes-yuanbao should not strip core tools from hermes-telegram."""
+        """Disabling hermes-yuanbao should not strip core tools from tiyazo-telegram."""
         from model_tools import get_tool_definitions
 
         tools_telegram = get_tool_definitions(
-            enabled_toolsets=["hermes-telegram"],
+            enabled_toolsets=["tiyazo-telegram"],
             quiet_mode=True,
         )
         tools_telegram_no_yuanbao = get_tool_definitions(
-            enabled_toolsets=["hermes-telegram"],
+            enabled_toolsets=["tiyazo-telegram"],
             disabled_toolsets=["hermes-yuanbao"],
             quiet_mode=True,
         )
@@ -485,12 +485,12 @@ class TestDisabledToolsetsPlatformBundle:
         )
 
     def test_disabling_platform_bundle_removes_own_tools(self):
-        """Disabling hermes-discord should remove discord-specific tools."""
+        """Disabling tiyazo-discord should remove discord-specific tools."""
         from model_tools import get_tool_definitions
 
         tools = get_tool_definitions(
-            enabled_toolsets=["hermes-discord"],
-            disabled_toolsets=["hermes-discord"],
+            enabled_toolsets=["tiyazo-discord"],
+            disabled_toolsets=["tiyazo-discord"],
             quiet_mode=True,
         )
         names = {t["function"]["name"] for t in tools}
@@ -501,11 +501,11 @@ class TestDisabledToolsetsPlatformBundle:
         from model_tools import get_tool_definitions
 
         tools_normal = get_tool_definitions(
-            enabled_toolsets=["hermes-telegram"],
+            enabled_toolsets=["tiyazo-telegram"],
             quiet_mode=True,
         )
         tools_no_web = get_tool_definitions(
-            enabled_toolsets=["hermes-telegram"],
+            enabled_toolsets=["tiyazo-telegram"],
             disabled_toolsets=["web"],
             quiet_mode=True,
         )
@@ -522,7 +522,7 @@ class TestDisabledToolsetsPlatformBundle:
 
 
     def test_disabling_bundle_removes_platform_tools_but_keeps_core(self):
-        """Disabling hermes-discord (when enabled) removes discord/discord_admin
+        """Disabling tiyazo-discord (when enabled) removes discord/discord_admin
         from the resolved delta but keeps core tools — via bundle_non_core_tools."""
         from toolsets import bundle_non_core_tools, _HERMES_CORE_TOOLS
 

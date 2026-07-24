@@ -104,7 +104,7 @@ hermes chat -p coder -q "hello"    # 可在任意位置使用
 ```bash
 hermes profile use coder
 hermes chat                   # 现在指向 coder
-hermes tools                  # 配置 coder 的工具
+tiyazo tools                  # 配置 coder 的工具
 hermes profile use default    # 切换回默认
 ```
 
@@ -172,8 +172,8 @@ nano ~/.tiyazo/profiles/assistant/.env
 ### 持久化服务
 
 ```bash
-coder gateway install         # 创建 hermes-gateway-coder systemd/launchd 服务
-assistant gateway install     # 创建 hermes-gateway-assistant 服务
+coder gateway install         # 创建 tiyazo-gateway-coder systemd/launchd 服务
+assistant gateway install     # 创建 tiyazo-gateway-assistant 服务
 ```
 
 每个 profile 拥有独立的服务名称，各自独立运行。
@@ -203,10 +203,10 @@ coder config set terminal.cwd /absolute/path/to/project
 
 ## 更新
 
-`hermes update` 拉取一次代码（共享），并自动将新的内置技能同步到**所有** profile：
+`tiyazo update` 拉取一次代码（共享），并自动将新的内置技能同步到**所有** profile：
 
 ```bash
-hermes update
+tiyazo update
 # → Code updated (12 commits)
 # → Skills synced: default (up to date), coder (+2 new), assistant (+2 new)
 ```

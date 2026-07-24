@@ -1,12 +1,12 @@
 ---
 sidebar_position: 15
 title: "Google Vertex AI"
-description: "Use Hermes Agent with Gemini on Google Cloud Vertex AI — OAuth2 service account or ADC, GCP billing and quotas, no static API key"
+description: "Use Tiyazo Agent with Gemini on Google Cloud Vertex AI — OAuth2 service account or ADC, GCP billing and quotas, no static API key"
 ---
 
 # Google Vertex AI
 
-Hermes Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike the [Google AI Studio provider](/guides/google-gemini) (which uses a static API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account rather than an AI Studio key.
+Tiyazo Agent supports **Gemini models on Google Cloud Vertex AI** through Vertex's OpenAI-compatible endpoint. Unlike the [Google AI Studio provider](/guides/google-gemini) (which uses a static API key against `generativelanguage.googleapis.com`), Vertex gives you **enterprise-grade rate limits and GCP billing/credits**, and is the right choice when you want Gemini usage to draw on your Google Cloud account rather than an AI Studio key.
 
 :::info Vertex authenticates with OAuth2, not an API key
 Vertex has **no static API key** for the standard endpoint. Every request needs a short-lived **OAuth2 access token** (≈1 hour TTL) minted from either a service-account JSON or Application Default Credentials (ADC). Hermes mints and **auto-refreshes** these tokens for you — you never paste a token by hand. This is why pasting a temporary token into a custom provider's `api_key` field does not work: it expires mid-session.
@@ -30,7 +30,7 @@ echo "VERTEX_CREDENTIALS_PATH=/path/to/service-account.json" >> ~/.tiyazo/.env
 gcloud auth application-default login
 
 # Select Vertex as your provider
-hermes model
+tiyazo model
 # → Choose "More providers..." → "Google Vertex AI"
 # → Enter your GCP project ID (or leave blank to use the one in your credentials)
 # → Choose a region (default: global)
@@ -84,7 +84,7 @@ vertex:
 
 ## Available Models
 
-Vertex requires the `google/` vendor prefix on model IDs. The `hermes model` picker offers:
+Vertex requires the `google/` vendor prefix on model IDs. The `tiyazo model` picker offers:
 
 | Model | ID |
 |-------|----|
@@ -106,7 +106,7 @@ The Gemini 3.x preview models are served through the `global` endpoint. Regional
 /model google/gemini-3-flash-preview
 ```
 
-`/model` switches among already-configured providers and models; it does not collect new credentials. Configure Vertex with `hermes model` first.
+`/model` switches among already-configured providers and models; it does not collect new credentials. Configure Vertex with `tiyazo model` first.
 
 ## Reasoning / Thinking
 

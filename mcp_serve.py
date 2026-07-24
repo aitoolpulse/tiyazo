@@ -13,8 +13,8 @@ Matches OpenClaw's 9-tool MCP channel bridge surface:
 Plus: channels_list (Hermes-specific extra)
 
 Usage:
-    hermes mcp serve
-    hermes mcp serve --verbose
+    tiyazo mcp serve
+    tiyazo mcp serve --verbose
 
 MCP client config (e.g. claude_desktop_config.json):
     {
@@ -551,7 +551,7 @@ def create_mcp_server(event_bridge: Optional[EventBridge] = None) -> "FastMCP":
     mcp = FastMCP(
         "hermes",
         instructions=(
-            "Hermes Agent messaging bridge. Use these tools to interact with "
+            "Tiyazo Agent messaging bridge. Use these tools to interact with "
             "conversations across Telegram, Discord, Slack, WhatsApp, Signal, "
             "Matrix, and other connected platforms."
         ),

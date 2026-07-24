@@ -1,12 +1,12 @@
 ---
 sidebar_position: 11
 title: "ACP Editor Integration"
-description: "Use Hermes Agent inside ACP-compatible editors such as VS Code, Zed, and JetBrains"
+description: "Use Tiyazo Agent inside ACP-compatible editors such as VS Code, Zed, and JetBrains"
 ---
 
 # ACP Editor Integration
 
-Hermes Agent can run as an ACP server, letting ACP-compatible editors talk to Hermes over stdio and render:
+Tiyazo Agent can run as an ACP server, letting ACP-compatible editors talk to Hermes over stdio and render:
 
 - chat messages
 - tool activity
@@ -19,7 +19,7 @@ ACP is a good fit when you want Hermes to behave like an editor-native coding ag
 
 ## What Hermes exposes in ACP mode
 
-Hermes runs with a curated `hermes-acp` toolset designed for editor workflows. It includes:
+Hermes runs with a curated `tiyazo-acp` toolset designed for editor workflows. It includes:
 
 - file tools: `read_file`, `write_file`, `patch`, `search_files`
 - terminal tools: `terminal`, `process`
@@ -42,13 +42,13 @@ pip install -e '.[acp]'
 This installs the `agent-client-protocol` dependency and enables:
 
 - `hermes acp`
-- `hermes-acp`
+- `tiyazo-acp`
 - `python -m acp_adapter`
 
 For Zed registry installs, Zed launches Hermes through the official ACP Registry entry. That entry uses a `uvx` distribution that runs:
 
 ```bash
-uvx --from 'tiyazo-agent[acp]==<version>' hermes-acp
+uvx --from 'tiyazo-agent[acp]==<version>' tiyazo-acp
 ```
 
 Make sure `uv` is available on `PATH` before using the registry install path.
@@ -62,7 +62,7 @@ hermes acp
 ```
 
 ```bash
-hermes-acp
+tiyazo-acp
 ```
 
 ```bash
@@ -108,7 +108,7 @@ Install the [ACP Client](https://marketplace.visualstudio.com/items?itemName=for
 To connect:
 
 1. Open the ACP Client panel from the Activity Bar.
-2. Select **Hermes Agent** from the built-in agent list.
+2. Select **Tiyazo Agent** from the built-in agent list.
 3. Connect and start chatting.
 
 If you want to define Hermes manually, add it through VS Code settings under `acp.agents`:
@@ -116,7 +116,7 @@ If you want to define Hermes manually, add it through VS Code settings under `ac
 ```json
 {
   "acp.agents": {
-    "Hermes Agent": {
+    "Tiyazo Agent": {
       "command": "hermes",
       "args": ["acp"]
     }
@@ -130,13 +130,13 @@ Zed v0.221.x and newer installs external agents through the official ACP Registr
 
 1. Open the Agent Panel.
 2. Click **Add Agent**, or run the `zed: acp registry` command.
-3. Search for **Hermes Agent**.
+3. Search for **Tiyazo Agent**.
 4. Install it and start a new Hermes external-agent thread.
 
 Prerequisites:
 
-- Configure Hermes provider credentials first with `hermes model`, or set them in `~/.tiyazo/.env` / `~/.tiyazo/config.yaml`.
-- Install `uv` so the registry launcher can run `uvx --from 'tiyazo-agent[acp]==<version>' hermes-acp`.
+- Configure Hermes provider credentials first with `tiyazo model`, or set them in `~/.tiyazo/.env` / `~/.tiyazo/config.yaml`.
+- Install `uv` so the registry launcher can run `uvx --from 'tiyazo-agent[acp]==<version>' tiyazo-acp`.
 
 For local development before the registry entry is available, use a custom agent server in Zed settings:
 
@@ -174,7 +174,7 @@ The upstream registry PR copies those files into the top-level `tiyazo-agent/` d
 The registry entry uses a `uvx` distribution that points directly at the `tiyazo-agent` PyPI release:
 
 ```text
-uvx --from 'tiyazo-agent[acp]==<version>' hermes-acp
+uvx --from 'tiyazo-agent[acp]==<version>' tiyazo-acp
 ```
 
 The registry CI verifies that the pinned version exists on PyPI, so the manifest's `version` and uvx `package` pin must always match `pyproject.toml`. `scripts/release.py` keeps them in lockstep automatically.
@@ -239,7 +239,7 @@ The ACP bridge maps these options onto Hermes' internal approval semantics — `
 
 Check:
 
-- In Zed, open the ACP Registry with `zed: acp registry` and search for **Hermes Agent**.
+- In Zed, open the ACP Registry with `zed: acp registry` and search for **Tiyazo Agent**.
 - For manual/local development, verify the custom `agent_servers` command points to `hermes acp`.
 - Hermes is installed and on your PATH.
 - The ACP extra is installed (`pip install -e '.[acp]'`).
@@ -253,7 +253,7 @@ Try these checks:
 hermes acp --version
 hermes acp --check
 hermes doctor
-hermes status
+tiyazo status
 ```
 
 ### Missing credentials
@@ -261,14 +261,14 @@ hermes status
 ACP mode uses Hermes' existing provider setup. Configure credentials with:
 
 ```bash
-hermes model
+tiyazo model
 ```
 
 or by editing `~/.tiyazo/.env`. Registry clients can also trigger Hermes' terminal auth flow, which runs the same interactive provider/model setup.
 
 ### Zed registry launcher cannot find uv
 
-Install `uv` from the official uv installation docs, then retry the Hermes Agent thread from Zed.
+Install `uv` from the official uv installation docs, then retry the Tiyazo Agent thread from Zed.
 
 ## See also
 

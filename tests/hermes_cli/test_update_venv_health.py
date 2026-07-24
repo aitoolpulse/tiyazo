@@ -1,6 +1,6 @@
 """Tests for the Windows half-updated-venv hardening (July 2026 incident).
 
-Covers three additions to ``hermes update``:
+Covers three additions to ``tiyazo update``:
 
 1. ``_venv_core_imports_healthy`` — the venv health probe that lets an
    "Already up to date" checkout still repair a broken dependency install.
@@ -207,7 +207,7 @@ def test_format_venv_holders_message_flags_desktop_backend(tmp_path):
     assert "101" in msg
     assert "desktop app" in msg.lower()
     assert "gateway" in msg
-    assert "hermes update" in msg
+    assert "tiyazo update" in msg
     assert "--force-venv" in msg
 
 

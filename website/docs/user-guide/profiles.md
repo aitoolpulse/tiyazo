@@ -25,7 +25,7 @@ That's it. `coder` is now its own Hermes profile with its own config, memory, an
 ## Creating a profile
 
 :::tip
-Quickest setup: run `hermes setup --portal` inside the new profile to wire up models + tools at once. See [Nous Portal](/integrations/nous-portal).
+Quickest setup: run `tiyazo setup --portal` inside the new profile to wire up models + tools at once. See [Nous Portal](/integrations/nous-portal).
 :::
 
 ### Blank profile
@@ -108,7 +108,7 @@ hermes chat -p coder -q "hello"    # works in any position
 ```bash
 hermes profile use coder
 hermes chat                   # now targets coder
-hermes tools                  # configures coder's tools
+tiyazo tools                  # configures coder's tools
 hermes profile use default    # switch back
 ```
 
@@ -176,8 +176,8 @@ If two profiles accidentally use the same bot token, the second gateway will be 
 ### Persistent services
 
 ```bash
-coder gateway install         # creates hermes-gateway-coder systemd/launchd service
-assistant gateway install     # creates hermes-gateway-assistant service
+coder gateway install         # creates tiyazo-gateway-coder systemd/launchd service
+assistant gateway install     # creates tiyazo-gateway-assistant service
 ```
 
 Each profile gets its own service name. They run independently.
@@ -221,10 +221,10 @@ to edit a profile from the dashboard, use the switcher instead.
 
 ## Updating
 
-`hermes update` pulls code once (shared) and syncs new bundled skills to **all** profiles automatically:
+`tiyazo update` pulls code once (shared) and syncs new bundled skills to **all** profiles automatically:
 
 ```bash
-hermes update
+tiyazo update
 # → Code updated (12 commits)
 # → Skills synced: default (up to date), coder (+2 new), assistant (+2 new)
 ```

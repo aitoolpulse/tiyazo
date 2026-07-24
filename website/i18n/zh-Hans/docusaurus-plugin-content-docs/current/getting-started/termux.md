@@ -1,12 +1,12 @@
 ---
 sidebar_position: 3
 title: "Android / Termux"
-description: "通过 Termux 在 Android 手机上直接运行 Hermes Agent"
+description: "通过 Termux 在 Android 手机上直接运行 Tiyazo Agent"
 ---
 
 # 在 Android 上通过 Termux 运行 Hermes
 
-这是在 Android 手机上通过 [Termux](https://termux.dev/) 直接运行 Hermes Agent 的已验证路径。
+这是在 Android 手机上通过 [Termux](https://termux.dev/) 直接运行 Tiyazo Agent 的已验证路径。
 
 它为你提供手机上可用的本地 CLI，以及目前已知可在 Android 上干净安装的核心扩展功能。
 
@@ -135,7 +135,7 @@ hermes
 ### 配置模型
 
 ```bash
-hermes model
+tiyazo model
 ```
 
 或直接在 `~/.tiyazo/.env` 中设置密钥。
@@ -143,7 +143,7 @@ hermes model
 ### 稍后重新运行完整的交互式设置向导
 
 ```bash
-hermes setup
+tiyazo setup
 ```
 
 ### 手动安装可选的 Node 依赖

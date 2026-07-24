@@ -9,7 +9,7 @@ Pick one:
 
 ```bash
 # Interactive: walks you through credentials + SDK install + enable
-hermes tools  # → Langfuse Observability
+tiyazo tools  # → Langfuse Observability
 
 # Manual
 pip install langfuse
@@ -18,7 +18,7 @@ hermes plugins enable observability/langfuse
 
 ## Required credentials
 
-Set these in `~/.tiyazo/.env` (or via `hermes tools`):
+Set these in `~/.tiyazo/.env` (or via `tiyazo tools`):
 
 ```bash
 HERMES_LANGFUSE_PUBLIC_KEY=pk-lf-...

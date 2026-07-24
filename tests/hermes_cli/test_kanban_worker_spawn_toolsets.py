@@ -50,7 +50,7 @@ platform_toolsets:
     - terminal
     - web
 toolsets:
-  - hermes-cli
+  - tiyazo-cli
 agent:
   disabled_toolsets: []
 """.lstrip(),
@@ -182,7 +182,7 @@ platform_toolsets:
     - terminal
     - web
 toolsets:
-  - hermes-cli
+  - tiyazo-cli
 """.lstrip(),
         encoding="utf-8",
     )

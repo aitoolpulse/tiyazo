@@ -1,6 +1,6 @@
 {
   "id": "tiyazo-agent",
-  "name": "Hermes Agent",
+  "name": "Tiyazo Agent",
   "version": "0.19.0",
   "description": "Self-improving open-source AI agent by Nous Research with ACP editor integration, persistent memory, skills, and rich tool support.",
   "repository": "https://github.com/aitoolpulse/tiyazo",
@@ -10,7 +10,7 @@
   "distribution": {
     "uvx": {
       "package": "tiyazo-agent[acp]==0.19.0",
-      "args": ["hermes-acp"]
+      "args": ["tiyazo-acp"]
     }
   }
 }

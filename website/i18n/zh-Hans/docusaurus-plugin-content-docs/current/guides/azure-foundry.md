@@ -1,12 +1,12 @@
 ---
 sidebar_position: 15
 title: "Microsoft Foundry"
-description: "将 Hermes Agent 与 Microsoft Foundry 配合使用——OpenAI 风格与 Anthropic 风格端点、传输协议与已部署模型的自动检测"
+description: "将 Tiyazo Agent 与 Microsoft Foundry 配合使用——OpenAI 风格与 Anthropic 风格端点、传输协议与已部署模型的自动检测"
 ---
 
 # Microsoft Foundry
 
-Hermes Agent 的 `azure-foundry` provider 支持 Microsoft Foundry（原 Azure AI Foundry）和 Azure OpenAI。单个 Foundry 资源可以托管两种不同传输格式的模型：
+Tiyazo Agent 的 `azure-foundry` provider 支持 Microsoft Foundry（原 Azure AI Foundry）和 Azure OpenAI。单个 Foundry 资源可以托管两种不同传输格式的模型：
 
 - **OpenAI 风格** — 在 `https://<resource>.openai.azure.com/openai/v1` 等端点上执行 `POST /v1/chat/completions`。用于 GPT-4.x、GPT-5.x、Llama、Mistral 及大多数开放权重模型。
 - **Anthropic 风格** — 在 `https://<resource>.services.ai.azure.com/anthropic` 等端点上执行 `POST /v1/messages`。当 Microsoft Foundry 通过 Anthropic Messages API 格式提供 Claude 模型时使用。
@@ -22,7 +22,7 @@ Hermes Agent 的 `azure-foundry` provider 支持 Microsoft Foundry（原 Azure A
 ## 快速开始
 
 ```bash
-hermes model
+tiyazo model
 # → 选择 "Azure Foundry"
 # → 输入你的端点 URL
 # → 选择认证方式：
@@ -86,7 +86,7 @@ az role assignment create \
 ### 一次性设置（Hermes 侧）
 
 ```bash
-hermes model
+tiyazo model
 # → 选择 "Azure Foundry"
 # → 输入你的端点 URL
 # → 认证方式：2（Microsoft Entra ID）
@@ -146,7 +146,7 @@ Entra 模式下不会将任何密钥写入 `~/.tiyazo/.env`——`azure-identity
 **本地开发：**
 ```bash
 az login
-hermes model   # 选择 Azure Foundry → Entra ID
+tiyazo model   # 选择 Azure Foundry → Entra ID
 hermes         # 使用你的 az login 令牌
 ```
 
@@ -177,7 +177,7 @@ hermes         # 使用你的 az login 令牌
 
 当 `model.auth_mode: entra_id` 时，`hermes doctor` 会对 `DefaultAzureCredential` 运行 10 秒探测，报告哪个内部凭据成功（环境变量是否存在、托管标识端点是否可达等）。
 
-`hermes auth` 显示结构化状态块：
+`tiyazo auth` 显示结构化状态块：
 
 ```
 azure-foundry (Microsoft Entra ID):
@@ -282,7 +282,7 @@ Hermes 能做的：
 | 变量 | 用途 |
 |----------|---------|
 | `AZURE_FOUNDRY_API_KEY` | Microsoft Foundry / Azure OpenAI 的主 API 密钥（api_key 模式） |
-| `AZURE_FOUNDRY_BASE_URL` | 端点 URL（通过 `hermes model` 设置；环境变量作为回退） |
+| `AZURE_FOUNDRY_BASE_URL` | 端点 URL（通过 `tiyazo model` 设置；环境变量作为回退） |
 | `AZURE_ANTHROPIC_KEY` | 由 `provider: anthropic` + Azure base URL 使用（`ANTHROPIC_API_KEY` 的替代） |
 | `AZURE_TENANT_ID` | 服务主体流程的 Entra ID 租户 |
 | `AZURE_CLIENT_ID` | Entra ID 客户端 ID（服务主体、工作负载标识或用户分配的托管标识） |
@@ -306,7 +306,7 @@ Azure 在 `/chat/completions` 上提供 gpt-5.x，而非 `/responses`。当 URL 
 端点拒绝了 `/models` 探测和 Anthropic Messages 探测。这对于防火墙后或设有 IP 白名单的私有端点是正常现象。回退到手动选择 API 模式并输入部署名称——一切仍然正常工作，Hermes 只是无法预填选择器。
 
 **选择了错误的传输协议。**
-再次运行 `hermes model`，向导将重新探测。如果探测仍然选择了错误的模式，可以直接编辑 `config.yaml`：
+再次运行 `tiyazo model`，向导将重新探测。如果探测仍然选择了错误的模式，可以直接编辑 `config.yaml`：
 
 ```yaml
 model:

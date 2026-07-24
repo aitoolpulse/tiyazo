@@ -1,12 +1,12 @@
 ---
 sidebar_position: 15
 title: "Microsoft Foundry"
-description: "Use Hermes Agent with Microsoft Foundry — OpenAI-style and Anthropic-style endpoints, auto-detection of transport and deployed models"
+description: "Use Tiyazo Agent with Microsoft Foundry — OpenAI-style and Anthropic-style endpoints, auto-detection of transport and deployed models"
 ---
 
 # Microsoft Foundry
 
-Hermes Agent's `azure-foundry` provider supports Microsoft Foundry (formerly Azure AI Foundry) and Azure OpenAI. A single Foundry resource can host models with two different wire formats:
+Tiyazo Agent's `azure-foundry` provider supports Microsoft Foundry (formerly Azure AI Foundry) and Azure OpenAI. A single Foundry resource can host models with two different wire formats:
 
 - **OpenAI-style** — `POST /v1/chat/completions` on endpoints like `https://<resource>.openai.azure.com/openai/v1`. Used for GPT-4.x, GPT-5.x, Llama, Mistral, and most open-weight models.
 - **Anthropic-style** — `POST /v1/messages` on endpoints like `https://<resource>.services.ai.azure.com/anthropic`. Used when Microsoft Foundry serves Claude models via the Anthropic Messages API format.
@@ -22,7 +22,7 @@ The setup wizard probes your endpoint and auto-detects which transport it uses, 
 ## Quick Start
 
 ```bash
-hermes model
+tiyazo model
 # → Select "Azure Foundry"
 # → Enter your endpoint URL
 # → Choose Authentication:
@@ -86,7 +86,7 @@ az role assignment create \
 ### One-time setup (Hermes side)
 
 ```bash
-hermes model
+tiyazo model
 # → Select "Azure Foundry"
 # → Enter your endpoint URL
 # → Authentication: 2 (Microsoft Entra ID)
@@ -146,7 +146,7 @@ Interactive browser credential is excluded by default for unattended Hermes runs
 **Local development:**
 ```bash
 az login
-hermes model   # pick Azure Foundry → Entra ID
+tiyazo model   # pick Azure Foundry → Entra ID
 hermes         # uses your az login token
 ```
 
@@ -177,7 +177,7 @@ Export `AZURE_AUTHORITY_HOST` (e.g. `https://login.microsoftonline.us` for Azure
 
 `hermes doctor` runs a 10 s probe against `DefaultAzureCredential` when `model.auth_mode: entra_id`, reporting which inner credential won (env vars present, managed identity endpoint reachable, etc.).
 
-`hermes auth` shows a structured status block:
+`tiyazo auth` shows a structured status block:
 
 ```
 azure-foundry (Microsoft Entra ID):
@@ -282,7 +282,7 @@ You can always type a deployment name directly — Hermes does not validate agai
 | Variable | Purpose |
 |----------|---------|
 | `AZURE_FOUNDRY_API_KEY` | Primary API key for Microsoft Foundry / Azure OpenAI (api_key mode) |
-| `AZURE_FOUNDRY_BASE_URL` | Endpoint URL (set via `hermes model`; env var is used as a fallback) |
+| `AZURE_FOUNDRY_BASE_URL` | Endpoint URL (set via `tiyazo model`; env var is used as a fallback) |
 | `AZURE_ANTHROPIC_KEY` | Used by `provider: anthropic` + Azure base URL (alternative to `ANTHROPIC_API_KEY`) |
 | `AZURE_TENANT_ID` | Entra ID tenant for service-principal flows |
 | `AZURE_CLIENT_ID` | Entra ID client ID (service principal, workload identity, or user-assigned managed identity) |
@@ -306,7 +306,7 @@ This is the malformed-URL bug from pre-fix Azure Anthropic setups. Upgrade Herme
 The endpoint rejected both the `/models` probe and the Anthropic Messages probe. This is normal for private endpoints behind a firewall or with an IP allow-list. Fall back to manual API mode selection and type your deployment name — everything still works, Hermes just can't prefill the picker.
 
 **Wrong transport picked.**
-Run `hermes model` again and the wizard will re-probe. If the probe still picks the wrong mode, you can edit `config.yaml` directly:
+Run `tiyazo model` again and the wizard will re-probe. If the probe still picks the wrong mode, you can edit `config.yaml` directly:
 
 ```yaml
 model:

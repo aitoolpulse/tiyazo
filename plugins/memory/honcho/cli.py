@@ -207,7 +207,7 @@ def cmd_sync(args) -> None:
 def sync_honcho_profiles_quiet() -> int:
     """Sync Honcho host blocks for all profiles. Returns count of newly created blocks.
 
-    Called from `hermes update` -- no output, no exceptions.
+    Called from `tiyazo update` -- no output, no exceptions.
     """
     try:
         from tiyazo_cli.profiles import list_profiles
@@ -653,7 +653,7 @@ def cmd_setup(args) -> None:
             try:
                 cred = authorize_via_loopback(
                     config_path=write_path,
-                    source="hermes-cli",
+                    source="tiyazo-cli",
                     apply_config=False,
                     open_url=_open,
                 )
@@ -937,7 +937,7 @@ def cmd_setup(args) -> None:
         print("  Memory provider set to 'honcho' in config.yaml")
     except Exception as e:
         print(f"  Could not auto-enable in config.yaml: {e}")
-        print("  Run: hermes config set memory.provider honcho")
+        print("  Run: tiyazo config set memory.provider honcho")
 
     # --- Test connection ---
     print("  Testing connection... ", end="", flush=True)

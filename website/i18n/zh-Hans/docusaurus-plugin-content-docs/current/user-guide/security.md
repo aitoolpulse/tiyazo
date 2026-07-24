@@ -6,7 +6,7 @@ description: "安全模型、危险命令审批、用户授权、容器隔离及
 
 # 安全
 
-Hermes Agent 采用纵深防御安全模型。本页涵盖所有安全边界——从命令审批到容器隔离，再到消息平台上的用户授权。
+Tiyazo Agent 采用纵深防御安全模型。本页涵盖所有安全边界——从命令审批到容器隔离，再到消息平台上的用户授权。
 
 ## 概述
 
@@ -190,7 +190,7 @@ command_allowlist:
 这些模式在启动时加载，并在所有后续会话中静默批准。
 
 :::tip
-使用 `hermes config edit` 查看或删除永久允许列表中的模式。
+使用 `tiyazo config edit` 查看或删除永久允许列表中的模式。
 :::
 
 ## 用户授权（Gateway）
@@ -576,7 +576,7 @@ Tirith 的判定与审批流程集成：安全命令直接通过，可疑和被�
 7. **设置 `MESSAGING_CWD`** — 不要让 Agent 在敏感目录中操作
 8. **以非 root 用户运行** — 切勿以 root 身份运行 gateway
 9. **监控日志** — 检查 `~/.tiyazo/logs/` 中的未授权访问尝试
-10. **保持更新** — 定期运行 `hermes update` 以获取安全补丁
+10. **保持更新** — 定期运行 `tiyazo update` 以获取安全补丁
 
 ### 保护 API 密钥
 
@@ -640,7 +640,7 @@ hermes doctor --ack <advisory-id>
 
 1. 后端模块在其首次导入路径的顶部调用 `ensure("feature.name")`。
 2. 若依赖缺失，`ensure` 检查 `config.yaml` 中的 `security.allow_lazy_installs`（默认 `true`），并为允许列表中的规格运行 venv 作用域的 `pip install`。
-3. 若安装失败或用户已禁用懒加载安装，调用会抛出 `FeatureUnavailable`，附带实际的 pip stderr 和指向 `hermes tools` 的提示。
+3. 若安装失败或用户已禁用懒加载安装，调用会抛出 `FeatureUnavailable`，附带实际的 pip stderr 和指向 `tiyazo tools` 的提示。
 
 `tools/lazy_deps.py` 强制执行的安全保证：
 
@@ -660,4 +660,4 @@ security:
   allow_lazy_installs: false
 ```
 
-禁用后，需要可选依赖的后端会提示用户手动运行安装（`pip install …`）或通过 `hermes tools` 选择其他后端。
+禁用后，需要可选依赖的后端会提示用户手动运行安装（`pip install …`）或通过 `tiyazo tools` 选择其他后端。
